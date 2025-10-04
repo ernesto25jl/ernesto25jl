@@ -1,0 +1,241 @@
+{
+  "total_tests": 12,
+  "passed_tests": 10,
+  "failed_tests": 2,
+  "success_rate": 83.33333333333334,
+  "failed_test_details": [
+    {
+      "test_name": "Chat Functionality",
+      "success": false,
+      "details": "Status: 500",
+      "response_data": "{\"detail\":\"Error processing chat: Failed to generate chat completion: litellm.BadRequestError: OpenAIException - Budget has been exceeded! Current cost: 0.00496875, Max budget: 0.001\"}",
+      "timestamp": "2025-10-04T23:58:41.241458"
+    },
+    {
+      "test_name": "Crisis Support",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='coupleai-help.preview.emergentagent.com', port=443): Read timed out. (read timeout=30)",
+      "response_data": null,
+      "timestamp": "2025-10-04T23:59:14.396718"
+    }
+  ],
+  "passed_test_names": [
+    "Backend Connection",
+    "Create general_counseling Session",
+    "Create argument_analysis Session",
+    "Create crisis_support Session",
+    "Get User Sessions",
+    "Get Session Detail",
+    "Audio Transcription (STT)",
+    "Text-to-Speech (TTS)",
+    "Audio Analysis",
+    "Get Available Voices"
+  ],
+  "all_results": [
+    {
+      "test_name": "Backend Connection",
+      "success": true,
+      "details": "Status: 200, Message: CoupleAI - Relationship Counseling Platform",
+      "response_data": {
+        "message": "CoupleAI - Relationship Counseling Platform"
+      },
+      "timestamp": "2025-10-04T23:58:39.427934"
+    },
+    {
+      "test_name": "Create general_counseling Session",
+      "success": true,
+      "details": "Created session ID: d7488232-3b01-4fd5-98a8-4ea8c3d3e7db",
+      "response_data": {
+        "id": "d7488232-3b01-4fd5-98a8-4ea8c3d3e7db",
+        "user_id": "test_user_001",
+        "session_type": "general_counseling",
+        "title": "Test General Counseling Session",
+        "created_at": "2025-10-04T23:58:39.481926Z",
+        "updated_at": "2025-10-04T23:58:39.481929Z",
+        "status": "active",
+        "messages": [],
+        "analysis_results": null,
+        "recommendations": []
+      },
+      "timestamp": "2025-10-04T23:58:39.486485"
+    },
+    {
+      "test_name": "Create argument_analysis Session",
+      "success": true,
+      "details": "Created session ID: ee5f0718-973f-48cc-aec8-a7ff73dac2d5",
+      "response_data": {
+        "id": "ee5f0718-973f-48cc-aec8-a7ff73dac2d5",
+        "user_id": "test_user_001",
+        "session_type": "argument_analysis",
+        "title": "Test Argument Analysis Session",
+        "created_at": "2025-10-04T23:58:39.527906Z",
+        "updated_at": "2025-10-04T23:58:39.527910Z",
+        "status": "active",
+        "messages": [],
+        "analysis_results": null,
+        "recommendations": []
+      },
+      "timestamp": "2025-10-04T23:58:39.533198"
+    },
+    {
+      "test_name": "Create crisis_support Session",
+      "success": true,
+      "details": "Created session ID: ded38ec5-9581-4af5-ae4d-05f1fc419546",
+      "response_data": {
+        "id": "ded38ec5-9581-4af5-ae4d-05f1fc419546",
+        "user_id": "test_user_001",
+        "session_type": "crisis_support",
+        "title": "Test Crisis Support Session",
+        "created_at": "2025-10-04T23:58:39.569632Z",
+        "updated_at": "2025-10-04T23:58:39.569636Z",
+        "status": "active",
+        "messages": [],
+        "analysis_results": null,
+        "recommendations": []
+      },
+      "timestamp": "2025-10-04T23:58:39.574253"
+    },
+    {
+      "test_name": "Get User Sessions",
+      "success": true,
+      "details": "Found 3 sessions",
+      "response_data": [
+        {
+          "id": "d7488232-3b01-4fd5-98a8-4ea8c3d3e7db",
+          "user_id": "test_user_001",
+          "session_type": "general_counseling",
+          "title": "Test General Counseling Session",
+          "created_at": "2025-10-04T23:58:39.481926Z",
+          "updated_at": "2025-10-04T23:58:39.481929Z",
+          "status": "active",
+          "messages": [],
+          "analysis_results": null,
+          "recommendations": []
+        },
+        {
+          "id": "ee5f0718-973f-48cc-aec8-a7ff73dac2d5",
+          "user_id": "test_user_001",
+          "session_type": "argument_analysis",
+          "title": "Test Argument Analysis Session",
+          "created_at": "2025-10-04T23:58:39.527906Z",
+          "updated_at": "2025-10-04T23:58:39.527910Z",
+          "status": "active",
+          "messages": [],
+          "analysis_results": null,
+          "recommendations": []
+        },
+        {
+          "id": "ded38ec5-9581-4af5-ae4d-05f1fc419546",
+          "user_id": "test_user_001",
+          "session_type": "crisis_support",
+          "title": "Test Crisis Support Session",
+          "created_at": "2025-10-04T23:58:39.569632Z",
+          "updated_at": "2025-10-04T23:58:39.569636Z",
+          "status": "active",
+          "messages": [],
+          "analysis_results": null,
+          "recommendations": []
+        }
+      ],
+      "timestamp": "2025-10-04T23:58:39.609680"
+    },
+    {
+      "test_name": "Get Session Detail",
+      "success": true,
+      "details": "Session: Test General Counseling Session, Type: general_counseling",
+      "response_data": {
+        "id": "d7488232-3b01-4fd5-98a8-4ea8c3d3e7db",
+        "user_id": "test_user_001",
+        "session_type": "general_counseling",
+        "title": "Test General Counseling Session",
+        "created_at": "2025-10-04T23:58:39.481926Z",
+        "updated_at": "2025-10-04T23:58:39.481929Z",
+        "status": "active",
+        "messages": [],
+        "analysis_results": null,
+        "recommendations": []
+      },
+      "timestamp": "2025-10-04T23:58:39.650692"
+    },
+    {
+      "test_name": "Chat Functionality",
+      "success": false,
+      "details": "Status: 500",
+      "response_data": "{\"detail\":\"Error processing chat: Failed to generate chat completion: litellm.BadRequestError: OpenAIException - Budget has been exceeded! Current cost: 0.00496875, Max budget: 0.001\"}",
+      "timestamp": "2025-10-04T23:58:41.241458"
+    },
+    {
+      "test_name": "Audio Transcription (STT)",
+      "success": true,
+      "details": "Transcription: [Audio transcription would appear here - ElevenLab... (Mocked response as expected)",
+      "response_data": {
+        "transcribed_text": "[Audio transcription would appear here - ElevenLabs STT integration pending API key]",
+        "filename": "test_audio.wav"
+      },
+      "timestamp": "2025-10-04T23:58:41.304955"
+    },
+    {
+      "test_name": "Text-to-Speech (TTS)",
+      "success": true,
+      "details": "Audio URL type: data:audio/mpeg;base... (Mocked response as expected)",
+      "response_data": {
+        "audio_url": "data:audio/mpeg;base64,placeholder",
+        "text": "Hello, this is a test of the text-to-speech functionality.",
+        "voice_id": "21m00Tcm4TlVGMLaFGOy"
+      },
+      "timestamp": "2025-10-04T23:58:41.371103"
+    },
+    {
+      "test_name": "Audio Analysis",
+      "success": true,
+      "details": "Analysis keys: ['tone', 'patterns', 'triggers', 'strategies', 'health_score', 'full_analysis'], Health Score: 7",
+      "response_data": {
+        "tone": "Analysis completed",
+        "patterns": [
+          "Detailed analysis provided"
+        ],
+        "triggers": [
+          "Various factors identified"
+        ],
+        "strategies": [
+          "```json\n{\n  \"tone\": \"Concerned, potentially frustrated. The phrase \\\"communication issues\\\" indicates awareness of a problem and a desire for resolution, but also suggests existing difficulty.\",\n  \"pa..."
+        ],
+        "health_score": 7,
+        "full_analysis": "```json\n{\n  \"tone\": \"Concerned, potentially frustrated. The phrase \\\"communication issues\\\" indicates awareness of a problem and a desire for resolution, but also suggests existing difficulty.\",\n  \"patterns\": [\n    \"Acknowledgment of a problem: The text explicitly states there are 'communication issues'.\",\n    \"Vague complaint: The statement is general and lacks specific examples, which can hinder productive discussion.\",\n    \"Expressing feeling of disconnect: 'Not understanding each other' indicates a lack of empathy or clarity in communication.\"\n  ],\n  \"triggers\": [\n    \"Lack of clarity in expressing needs or feelings.\",\n    \"Feeling unheard or dismissed by the partner.\",\n    \"Frustration stemming from repeated misinterpretations.\",\n    \"Unresolved past communication issues.\"\n  ],\n  \"strategies\": [\n    \"Active listening: Focus intently on what the partner is saying without interrupting or formulating a response until they are finished.\",\n    \"Empathy building: Try to understand the partner's perspective, even if you don't agree with it. Use phrases like, 'I understand you feel...' or 'It sounds like you're saying...'\",\n    \"Specific examples: Instead of general complaints, provide concrete examples of situations where communication broke down.  For example, 'Yesterday, when I said X, you responded with Y, and I felt Z.'\",\n    \"\\\"I\\\" statements: Frame concerns using \\\"I\\\" statements to avoid blaming the partner.  For example, 'I feel misunderstood when...' instead of 'You never listen to me.'\",\n    \"Clarification questions: Ask open-ended questions to ensure understanding.  For example, 'Can you tell me more about what you mean by X?'\",\n    \"Take breaks: If the conversation becomes too heated, agree to take a break and revisit the topic later when both partners are calmer.\"\n  ],\n  \"health_score\": 5\n}\n```"
+      },
+      "timestamp": "2025-10-04T23:58:44.346458"
+    },
+    {
+      "test_name": "Crisis Support",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='coupleai-help.preview.emergentagent.com', port=443): Read timed out. (read timeout=30)",
+      "response_data": null,
+      "timestamp": "2025-10-04T23:59:14.396718"
+    },
+    {
+      "test_name": "Get Available Voices",
+      "success": true,
+      "details": "Found 3 voices, First voice: Dr. Sarah (Warm Female)",
+      "response_data": {
+        "voices": [
+          {
+            "voice_id": "21m00Tcm4TlVGMLaFGOy",
+            "name": "Dr. Sarah (Warm Female)",
+            "gender": "female"
+          },
+          {
+            "voice_id": "AZnzlk1XvdvUeBnXmlld",
+            "name": "Dr. Michael (Calm Male)",
+            "gender": "male"
+          },
+          {
+            "voice_id": "EXAVITQu4vr4xnSDxMaL",
+            "name": "Dr. Emma (Professional Female)",
+            "gender": "female"
+          }
+        ]
+      },
+      "timestamp": "2025-10-04T23:59:23.366551"
+    }
+  ]
+}
