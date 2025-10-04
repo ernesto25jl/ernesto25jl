@@ -1,50 +1,676 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, useEffect, useRef } from 'react';
+import '@/App.css';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import axios from 'axios';
+import { ReactMediaRecorder } from 'react-media-recorder';
+import { useDropzone } from 'react-dropzone';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Progress } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
+import { toast } from 'sonner';
+import { 
+  Heart, 
+  MessageCircle, 
+  Mic, 
+  MicOff, 
+  Phone, 
+  Upload, 
+  Play, 
+  Pause, 
+  BarChart3, 
+  Users, 
+  AlertTriangle, 
+  CheckCircle, 
+  Clock, 
+  Volume2,
+  FileAudio,
+  Brain,
+  Shield,
+  Lightbulb
+} from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
+// Main Dashboard Component
+const Dashboard = ({ currentUser, onSessionSelect }) => {
+  const [sessions, setSessions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchSessions();
+  }, []);
+
+  const fetchSessions = async () => {
     try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+      const response = await axios.get(`${API}/sessions/${currentUser}`);
+      setSessions(response.data);
+    } catch (error) {
+      console.error('Error fetching sessions:', error);
+      toast.error('Failed to load sessions');
+    } finally {
+      setLoading(false);
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const createSession = async (type, title) => {
+    try {
+      const response = await axios.post(`${API}/sessions`, {
+        user_id: currentUser,
+        session_type: type,
+        title
+      });
+      setSessions([response.data, ...sessions]);
+      toast.success('Session created successfully');
+      onSessionSelect(response.data);
+    } catch (error) {
+      console.error('Error creating session:', error);
+      toast.error('Failed to create session');
+    }
+  };
+
+  const SessionCard = ({ session }) => {
+    const getTypeColor = (type) => {
+      switch (type) {
+        case 'crisis_support': return 'bg-red-500';
+        case 'argument_analysis': return 'bg-orange-500';
+        default: return 'bg-blue-500';
+      }
+    };
+
+    const getTypeIcon = (type) => {
+      switch (type) {
+        case 'crisis_support': return <Shield className="w-4 h-4" />;
+        case 'argument_analysis': return <BarChart3 className="w-4 h-4" />;
+        default: return <MessageCircle className="w-4 h-4" />;
+      }
+    };
+
+    return (
+      <Card 
+        className="cursor-pointer hover:shadow-lg transition-all duration-200 border-l-4"
+        style={{ borderLeftColor: getTypeColor(session.session_type).replace('bg-', '#') }}
+        onClick={() => onSessionSelect(session)}
+        data-testid={`session-card-${session.id}`}
+      >
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {getTypeIcon(session.session_type)}
+              <CardTitle className="text-lg">{session.title}</CardTitle>
+            </div>
+            <Badge variant="secondary" className="text-xs">
+              {session.session_type.replace('_', ' ')}
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between text-sm text-gray-600">
+            <span>Messages: {session.messages?.length || 0}</span>
+            <span>{new Date(session.created_at).toLocaleDateString()}</span>
+          </div>
+          {session.analysis_results && (
+            <div className="mt-3">
+              <div className="flex items-center gap-2">
+                <Brain className="w-4 h-4 text-purple-600" />
+                <span className="text-sm font-medium">Analysis Complete</span>
+              </div>
+              {session.analysis_results.health_score && (
+                <Progress value={session.analysis_results.health_score * 10} className="mt-2" />
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    );
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-rose-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading your sessions...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
+      <div className="container mx-auto px-6 py-8">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-3 rounded-2xl">
+              <Heart className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+              CoupleAI
+            </h1>
+          </div>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Your AI-powered relationship counseling companion. Get personalized guidance, analyze conversations, and build stronger connections.
+          </p>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <Card 
+            className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-blue-50 to-indigo-50"
+            onClick={() => createSession('general_counseling', `Counseling Session ${new Date().toLocaleDateString()}`)}
+            data-testid="create-counseling-session"
+          >
+            <CardContent className="p-8 text-center">
+              <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-4 rounded-2xl w-fit mx-auto mb-4">
+                <MessageCircle className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Start Counseling</h3>
+              <p className="text-gray-600">Begin a guided conversation with our AI counselor</p>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-orange-50 to-red-50"
+            onClick={() => createSession('argument_analysis', `Argument Analysis ${new Date().toLocaleDateString()}`)}
+            data-testid="create-argument-analysis"
+          >
+            <CardContent className="p-8 text-center">
+              <div className="bg-gradient-to-r from-orange-500 to-red-600 p-4 rounded-2xl w-fit mx-auto mb-4">
+                <BarChart3 className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Analyze Conversation</h3>
+              <p className="text-gray-600">Upload or record a conversation for AI analysis</p>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-red-50 to-rose-50"
+            onClick={() => createSession('crisis_support', `Crisis Support ${new Date().toLocaleDateString()}`)}
+            data-testid="create-crisis-support"
+          >
+            <CardContent className="p-8 text-center">
+              <div className="bg-gradient-to-r from-red-500 to-rose-600 p-4 rounded-2xl w-fit mx-auto mb-4">
+                <Shield className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Crisis Support</h3>
+              <p className="text-gray-600">Get immediate help during relationship crises</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Recent Sessions */}
+        <div>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-bold text-gray-900">Recent Sessions</h2>
+            <Badge variant="outline" className="px-3 py-1">
+              {sessions.length} total sessions
+            </Badge>
+          </div>
+          
+          {sessions.length === 0 ? (
+            <Card className="text-center py-12">
+              <CardContent>
+                <Users className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-2">No sessions yet</h3>
+                <p className="text-gray-600 mb-6">Start your first session to begin your relationship journey</p>
+                <Button 
+                  onClick={() => createSession('general_counseling', 'My First Session')}
+                  className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700"
+                  data-testid="first-session-btn"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  Start Your First Session
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+              {sessions.map((session) => (
+                <SessionCard key={session.id} session={session} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };
 
+// Session Detail Component
+const SessionDetail = ({ session, onBack }) => {
+  const [messages, setMessages] = useState(session.messages || []);
+  const [newMessage, setNewMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [analysis, setAnalysis] = useState(session.analysis_results);
+  const messagesEndRef = useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const sendMessage = async () => {
+    if (!newMessage.trim()) return;
+
+    setIsLoading(true);
+    try {
+      const response = await axios.post(`${API}/chat`, {
+        session_id: session.id,
+        message: newMessage,
+        sender: 'user'
+      });
+      
+      setMessages(prev => [...prev, 
+        { user: newMessage, timestamp: new Date().toISOString() },
+        { ai: response.data.message, timestamp: response.data.timestamp }
+      ]);
+      setNewMessage('');
+      toast.success('Message sent');
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast.error('Failed to send message');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
+  const AudioRecorder = () => {
+    const { getRootProps, getInputProps, isDragActive } = useDropzone({
+      accept: {
+        'audio/*': ['.mp3', '.wav', '.m4a', '.ogg']
+      },
+      onDrop: handleAudioUpload
+    });
+
+    async function handleAudioUpload(files) {
+      const file = files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('audio_file', file);
+
+      try {
+        const response = await axios.post(`${API}/stt/transcribe`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        
+        setNewMessage(response.data.transcribed_text);
+        toast.success('Audio transcribed successfully');
+      } catch (error) {
+        console.error('Error transcribing audio:', error);
+        toast.error('Failed to transcribe audio');
+      }
+    }
+
+    return (
+      <div className="space-y-4">
+        <ReactMediaRecorder
+          audio
+          render={({ status, startRecording, stopRecording, mediaBlobUrl }) => (
+            <div className="flex items-center gap-2">
+              <Button
+                onClick={isRecording ? stopRecording : startRecording}
+                variant={isRecording ? "destructive" : "outline"}
+                size="sm"
+                className={isRecording ? "animate-pulse" : ""}
+                data-testid="record-audio-btn"
+              >
+                {isRecording ? <MicOff className="w-4 h-4 mr-2" /> : <Mic className="w-4 h-4 mr-2" />}
+                {isRecording ? 'Stop Recording' : 'Start Recording'}
+              </Button>
+              
+              {mediaBlobUrl && (
+                <Button size="sm" variant="outline" data-testid="play-recording-btn">
+                  <Play className="w-4 h-4 mr-2" />
+                  <audio src={mediaBlobUrl} controls className="max-w-xs" />
+                </Button>
+              )}
+            </div>
+          )}
+        />
+        
+        <div 
+          {...getRootProps()} 
+          className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors ${
+            isDragActive ? 'border-rose-400 bg-rose-50' : 'border-gray-300 hover:border-rose-400'
+          }`}
+          data-testid="audio-upload-zone"
+        >
+          <input {...getInputProps()} />
+          <FileAudio className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+          <p className="text-sm text-gray-600">
+            {isDragActive ? 'Drop audio file here...' : 'Drag & drop audio files, or click to select'}
+          </p>
+          <p className="text-xs text-gray-500 mt-1">Supports MP3, WAV, M4A, OGG</p>
+        </div>
+      </div>
+    );
+  };
+
+  const runAnalysis = async () => {
+    try {
+      const conversationText = messages.map(m => 
+        `${m.user ? 'User: ' + m.user : ''}${m.ai ? 'AI: ' + m.ai : ''}`
+      ).join('\n');
+      
+      const response = await axios.post(`${API}/analyze/audio`, {
+        session_id: session.id,
+        analysis_type: session.session_type.split('_')[0],
+        transcribed_text: conversationText
+      });
+      
+      setAnalysis(response.data);
+      toast.success('Analysis completed');
+    } catch (error) {
+      console.error('Error running analysis:', error);
+      toast.error('Failed to run analysis');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
+      <div className="container mx-auto px-6 py-8 max-w-6xl">
+        <div className="mb-6">
+          <Button onClick={onBack} variant="outline" className="mb-4" data-testid="back-to-dashboard">
+            ← Back to Dashboard
+          </Button>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">{session.title}</h1>
+              <p className="text-gray-600 mt-1">
+                {session.session_type.replace('_', ' ')} • Created {new Date(session.created_at).toLocaleDateString()}
+              </p>
+            </div>
+            <Badge 
+              variant="outline" 
+              className={`px-3 py-1 ${
+                session.status === 'active' ? 'border-green-500 text-green-700' : 'border-gray-500'
+              }`}
+            >
+              {session.status}
+            </Badge>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Chat Area */}
+          <div className="lg:col-span-2">
+            <Card className="h-[600px] flex flex-col">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageCircle className="w-5 h-5" />
+                  Conversation
+                </CardTitle>
+              </CardHeader>
+              
+              <CardContent className="flex-1 flex flex-col">
+                <div className="flex-1 overflow-y-auto mb-4 space-y-4" data-testid="chat-messages">
+                  {messages.length === 0 ? (
+                    <div className="flex items-center justify-center h-full text-gray-500">
+                      <div className="text-center">
+                        <MessageCircle className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                        <p>Start your conversation...</p>
+                      </div>
+                    </div>
+                  ) : (
+                    messages.map((message, index) => (
+                      <div key={index} className="space-y-2">
+                        {message.user && (
+                          <div className="flex justify-end">
+                            <div className="bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-2xl rounded-tr-md px-4 py-2 max-w-md">
+                              <p>{message.user}</p>
+                            </div>
+                          </div>
+                        )}
+                        {message.ai && (
+                          <div className="flex justify-start">
+                            <div className="bg-white border rounded-2xl rounded-tl-md px-4 py-2 max-w-md shadow-sm">
+                              <p className="text-gray-800">{message.ai}</p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                <Separator className="my-4" />
+                
+                {/* Message Input */}
+                <div className="space-y-4">
+                  <div className="flex gap-2">
+                    <Textarea
+                      value={newMessage}
+                      onChange={(e) => setNewMessage(e.target.value)}
+                      onKeyPress={handleKeyPress}
+                      placeholder="Type your message here..."
+                      className="flex-1 min-h-[60px] resize-none"
+                      disabled={isLoading}
+                      data-testid="message-input"
+                    />
+                    <Button
+                      onClick={sendMessage}
+                      disabled={isLoading || !newMessage.trim()}
+                      className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700"
+                      data-testid="send-message-btn"
+                    >
+                      {isLoading ? (
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
+                      ) : (
+                        'Send'
+                      )}
+                    </Button>
+                  </div>
+                  
+                  <Tabs defaultValue="audio" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                      <TabsTrigger value="audio">Audio Input</TabsTrigger>
+                      <TabsTrigger value="analysis">Analysis</TabsTrigger>
+                    </TabsList>
+                    
+                    <TabsContent value="audio">
+                      <AudioRecorder />
+                    </TabsContent>
+                    
+                    <TabsContent value="analysis">
+                      <Button
+                        onClick={runAnalysis}
+                        variant="outline"
+                        className="w-full"
+                        data-testid="run-analysis-btn"
+                      >
+                        <Brain className="w-4 h-4 mr-2" />
+                        Run AI Analysis
+                      </Button>
+                    </TabsContent>
+                  </Tabs>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Analysis Panel */}
+          <div className="space-y-6">
+            {analysis && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Brain className="w-5 h-5 text-purple-600" />
+                    AI Analysis
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {analysis.health_score && (
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium">Relationship Health</span>
+                        <Badge variant={analysis.health_score >= 7 ? "default" : "destructive"}>
+                          {analysis.health_score}/10
+                        </Badge>
+                      </div>
+                      <Progress value={analysis.health_score * 10} className="h-2" />
+                    </div>
+                  )}
+                  
+                  {analysis.tone && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Emotional Tone</h4>
+                      <p className="text-sm text-gray-600">{analysis.tone}</p>
+                    </div>
+                  )}
+                  
+                  {analysis.strategies && (
+                    <div>
+                      <h4 className="font-semibold mb-2 flex items-center gap-2">
+                        <Lightbulb className="w-4 h-4" />
+                        Strategies
+                      </h4>
+                      <ul className="space-y-1">
+                        {(Array.isArray(analysis.strategies) ? analysis.strategies : [analysis.strategies]).slice(0, 3).map((strategy, idx) => (
+                          <li key={idx} className="text-sm text-gray-600 flex items-start gap-2">
+                            <CheckCircle className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                            {strategy}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
+            
+            {session.session_type === 'crisis_support' && (
+              <Card className="border-red-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-red-700">
+                    <AlertTriangle className="w-5 h-5" />
+                    Crisis Support
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Alert>
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertDescription>
+                      If you're in immediate danger, please contact emergency services or a crisis hotline.
+                    </AlertDescription>
+                  </Alert>
+                  
+                  <Button 
+                    className="w-full mt-4 bg-red-600 hover:bg-red-700" 
+                    data-testid="emergency-help-btn"
+                  >
+                    <Phone className="w-4 h-4 mr-2" />
+                    Get Emergency Help
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+            
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="w-5 h-5" />
+                  Session Info
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Started:</span>
+                  <span>{new Date(session.created_at).toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Messages:</span>
+                  <span>{messages.length}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Type:</span>
+                  <Badge variant="outline">{session.session_type.replace('_', ' ')}</Badge>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Main App Component
 function App() {
+  const [currentUser] = useState('user_001'); // In production, get from auth
+  const [currentSession, setCurrentSession] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate loading
+    setTimeout(() => setIsLoading(false), 1000);
+    
+    // Test backend connection
+    const testConnection = async () => {
+      try {
+        const response = await axios.get(`${API}/`);
+        console.log('Backend connected:', response.data);
+      } catch (error) {
+        console.error('Backend connection failed:', error);
+        toast.error('Unable to connect to backend services');
+      }
+    };
+    testConnection();
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-6 rounded-3xl mb-6 w-fit mx-auto">
+            <Heart className="w-16 h-16 text-white animate-pulse" />
+          </div>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent mb-4">
+            CoupleAI
+          </h1>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-rose-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading your relationship companion...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={
+            currentSession ? (
+              <SessionDetail 
+                session={currentSession} 
+                onBack={() => setCurrentSession(null)} 
+              />
+            ) : (
+              <Dashboard 
+                currentUser={currentUser} 
+                onSessionSelect={setCurrentSession} 
+              />
+            )
+          } />
         </Routes>
       </BrowserRouter>
     </div>

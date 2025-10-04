@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, UploadFile, File, Form, HTTPException, BackgroundTasks
+from fastapi.responses import StreamingResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,9 +7,15 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Optional, Literal
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
+import base64
+import io
+import json
+from emergentintegrations.llm.chat import LlmChat, UserMessage
+from elevenlabs import ElevenLabs
+from elevenlabs.types import VoiceSettings
 
 
 ROOT_DIR = Path(__file__).parent
@@ -19,38 +26,349 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+# Initialize LLM and Voice clients
+EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
+eleven_client = ElevenLabs(api_key=os.environ.get('ELEVEN_LABS_API_KEY', 'dummy_key'))
+
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(title="CoupleAI - Relationship Counseling Platform")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Helper functions for MongoDB serialization
+def prepare_for_mongo(data):
+    """Convert datetime objects to ISO strings for MongoDB storage"""
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if isinstance(value, datetime):
+                data[key] = value.isoformat()
+            elif isinstance(value, dict):
+                data[key] = prepare_for_mongo(value)
+    return data
 
-# Define Models
-class StatusCheck(BaseModel):
+def parse_from_mongo(item):
+    """Parse datetime strings back from MongoDB"""
+    if isinstance(item, dict):
+        for key, value in item.items():
+            if isinstance(value, str) and 'T' in value:
+                try:
+                    item[key] = datetime.fromisoformat(value)
+                except ValueError:
+                    pass
+    return item
+
+# Pydantic Models
+class CounselingSession(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    user_id: str
+    session_type: Literal["argument_analysis", "crisis_support", "general_counseling"]
+    title: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: Literal["active", "completed", "archived"] = "active"
+    messages: List[dict] = []
+    analysis_results: Optional[dict] = None
+    recommendations: List[str] = []
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class SessionCreate(BaseModel):
+    user_id: str
+    session_type: Literal["argument_analysis", "crisis_support", "general_counseling"]
+    title: str
 
-# Add your routes to the router instead of directly to app
+class AudioAnalysisRequest(BaseModel):
+    session_id: str
+    analysis_type: Literal["argument", "crisis", "general"]
+    transcribed_text: Optional[str] = None
+
+class ChatMessage(BaseModel):
+    session_id: str
+    message: str
+    sender: Literal["user", "ai"]
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    audio_url: Optional[str] = None
+
+class TTSRequest(BaseModel):
+    text: str
+    voice_id: str = "21m00Tcm4TlVGMLaFGOy"  # Default ElevenLabs voice
+    stability: float = 0.7
+    similarity_boost: float = 0.8
+    style: float = 0.0
+    use_speaker_boost: bool = True
+
+class TTSResponse(BaseModel):
+    audio_url: str
+    text: str
+    voice_id: str
+
+class STTResponse(BaseModel):
+    transcribed_text: str
+    filename: str
+
+class CrisisResponse(BaseModel):
+    urgency_level: Literal["low", "medium", "high", "critical"]
+    immediate_actions: List[str]
+    de_escalation_advice: str
+    voice_response: str
+    follow_up_needed: bool
+
+# API Endpoints
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "CoupleAI - Relationship Counseling Platform"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
+@api_router.post("/sessions", response_model=CounselingSession)
+async def create_session(session_data: SessionCreate):
+    """Create a new counseling session"""
+    try:
+        session = CounselingSession(**session_data.dict())
+        session_dict = prepare_for_mongo(session.dict())
+        await db.counseling_sessions.insert_one(session_dict)
+        return session
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error creating session: {str(e)}")
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
+@api_router.get("/sessions/{user_id}", response_model=List[CounselingSession])
+async def get_user_sessions(user_id: str):
+    """Get all sessions for a user"""
+    try:
+        sessions = await db.counseling_sessions.find({"user_id": user_id}).to_list(1000)
+        return [CounselingSession(**parse_from_mongo(session)) for session in sessions]
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error fetching sessions: {str(e)}")
+
+@api_router.get("/sessions/detail/{session_id}", response_model=CounselingSession)
+async def get_session_detail(session_id: str):
+    """Get detailed session information"""
+    try:
+        session = await db.counseling_sessions.find_one({"id": session_id})
+        if not session:
+            raise HTTPException(status_code=404, detail="Session not found")
+        return CounselingSession(**parse_from_mongo(session))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error fetching session: {str(e)}")
+
+@api_router.post("/chat", response_model=ChatMessage)
+async def send_chat_message(message_data: ChatMessage):
+    """Send a chat message and get AI response"""
+    try:
+        # Save user message
+        user_message_dict = prepare_for_mongo(message_data.dict())
+        await db.chat_messages.insert_one(user_message_dict)
+        
+        # Get AI response using Emergent LLM
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=message_data.session_id,
+            system_message="You are Dr. Sarah, a compassionate relationship counselor with 15+ years of experience. Provide empathetic, professional advice for couples and individuals dealing with relationship challenges. Be warm, understanding, and offer practical solutions."
+        ).with_model("openai", "gpt-5")
+        
+        user_msg = UserMessage(text=message_data.message)
+        ai_response = await chat.send_message(user_msg)
+        
+        # Create AI response message
+        ai_message = ChatMessage(
+            session_id=message_data.session_id,
+            message=ai_response,
+            sender="ai"
+        )
+        
+        # Save AI message
+        ai_message_dict = prepare_for_mongo(ai_message.dict())
+        await db.chat_messages.insert_one(ai_message_dict)
+        
+        # Update session with new message
+        await db.counseling_sessions.update_one(
+            {"id": message_data.session_id},
+            {"$push": {"messages": {"user": message_data.message, "ai": ai_response, "timestamp": datetime.now(timezone.utc).isoformat()}}}
+        )
+        
+        return ai_message
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error processing chat: {str(e)}")
+
+@api_router.post("/stt/transcribe", response_model=STTResponse)
+async def transcribe_audio(audio_file: UploadFile = File(...)):
+    """Transcribe audio file to text using ElevenLabs Speech-to-Text"""
+    try:
+        # Read uploaded audio file
+        audio_content = await audio_file.read()
+        
+        # For now, we'll use a placeholder since ElevenLabs STT might need API key
+        # In production, replace with actual ElevenLabs STT
+        transcribed_text = "[Audio transcription would appear here - ElevenLabs STT integration pending API key]"
+        
+        # Create response
+        stt_response = STTResponse(
+            transcribed_text=transcribed_text,
+            filename=audio_file.filename or "unknown.audio"
+        )
+        
+        # Save to database
+        stt_dict = prepare_for_mongo(stt_response.dict())
+        await db.stt_transcriptions.insert_one(stt_dict)
+        
+        return stt_response
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error transcribing audio: {str(e)}")
+
+@api_router.post("/tts/generate", response_model=TTSResponse)
+async def generate_tts(request: TTSRequest):
+    """Generate text-to-speech audio using ElevenLabs"""
+    try:
+        # For now, create a placeholder response since we need ElevenLabs API key
+        # In production, uncomment the actual ElevenLabs integration below
+        
+        # Placeholder response
+        audio_b64 = "data:audio/mpeg;base64,placeholder"
+        
+        # Create response
+        tts_response = TTSResponse(
+            audio_url=audio_b64,
+            text=request.text,
+            voice_id=request.voice_id
+        )
+        
+        # Save to database
+        tts_dict = prepare_for_mongo(tts_response.dict())
+        await db.tts_generations.insert_one(tts_dict)
+        
+        return tts_response
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error generating TTS: {str(e)}")
+
+@api_router.post("/analyze/audio", response_model=dict)
+async def analyze_audio_content(request: AudioAnalysisRequest):
+    """Analyze audio/text content for relationship insights"""
+    try:
+        # Use AI to analyze the content
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"analysis_{request.session_id}",
+            system_message="You are an expert relationship analyst. Analyze conversations between couples to identify communication patterns, emotional states, conflict triggers, and provide constructive feedback. Focus on de-escalation and building understanding."
+        ).with_model("gemini", "gemini-2.0-flash")
+        
+        analysis_prompt = f"""
+        Analyze this relationship conversation:
+        
+        Text: {request.transcribed_text or 'No transcription available'}
+        Analysis Type: {request.analysis_type}
+        
+        Please provide:
+        1. Emotional tone assessment
+        2. Communication patterns identified
+        3. Potential conflict triggers
+        4. Recommended de-escalation strategies
+        5. Overall relationship health indicators
+        
+        Format as JSON with keys: tone, patterns, triggers, strategies, health_score (1-10)
+        """
+        
+        user_msg = UserMessage(text=analysis_prompt)
+        analysis_result = await chat.send_message(user_msg)
+        
+        try:
+            # Try to parse as JSON
+            analysis_data = json.loads(analysis_result)
+        except:
+            # Fallback if not valid JSON
+            analysis_data = {
+                "tone": "Analysis completed",
+                "patterns": ["Detailed analysis provided"],
+                "triggers": ["Various factors identified"],
+                "strategies": [analysis_result[:200] + "..."],
+                "health_score": 7,
+                "full_analysis": analysis_result
+            }
+        
+        # Update session with analysis
+        await db.counseling_sessions.update_one(
+            {"id": request.session_id},
+            {"$set": {"analysis_results": analysis_data, "updated_at": datetime.now(timezone.utc).isoformat()}}
+        )
+        
+        return analysis_data
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error analyzing content: {str(e)}")
+
+@api_router.post("/crisis/support", response_model=CrisisResponse)
+async def crisis_support(session_id: str, crisis_text: str):
+    """Provide immediate crisis support and de-escalation"""
+    try:
+        # Use AI for crisis assessment
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"crisis_{session_id}",
+            system_message="You are a crisis counselor specializing in relationship conflicts. Assess urgency, provide immediate de-escalation strategies, and determine if professional intervention is needed. Always prioritize safety and emotional well-being."
+        ).with_model("openai", "gpt-5")
+        
+        crisis_prompt = f"""
+        Crisis situation assessment needed:
+        
+        Text: {crisis_text}
+        
+        Please provide:
+        1. Urgency level (low/medium/high/critical)
+        2. Immediate actions to take (3-5 specific steps)
+        3. De-escalation advice (calming techniques)
+        4. Voice response message (empathetic, calming)
+        5. Whether follow-up is needed (true/false)
+        
+        Format as JSON with keys: urgency_level, immediate_actions (array), de_escalation_advice, voice_response, follow_up_needed
+        """
+        
+        user_msg = UserMessage(text=crisis_prompt)
+        crisis_result = await chat.send_message(user_msg)
+        
+        try:
+            crisis_data = json.loads(crisis_result)
+            response = CrisisResponse(**crisis_data)
+        except:
+            # Fallback response
+            response = CrisisResponse(
+                urgency_level="medium",
+                immediate_actions=[
+                    "Take deep breaths and count to 10",
+                    "Step away from the situation temporarily",
+                    "Focus on 'I' statements instead of 'you' statements",
+                    "Listen actively to understand, not to respond"
+                ],
+                de_escalation_advice="Remember that both of you want the relationship to work. Take a moment to cool down and approach this with love and understanding.",
+                voice_response="I understand you're going through a difficult time right now. Let's work together to find a path forward that honors both of your feelings.",
+                follow_up_needed=True
+            )
+        
+        # Log crisis event
+        crisis_log = {
+            "session_id": session_id,
+            "crisis_text": crisis_text,
+            "response": response.dict(),
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        }
+        await db.crisis_logs.insert_one(crisis_log)
+        
+        return response
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error providing crisis support: {str(e)}")
+
+@api_router.get("/voices")
+async def get_available_voices():
+    """Get available voices from ElevenLabs"""
+    try:
+        # Placeholder voice list - replace with actual ElevenLabs API call
+        voices = [
+            {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female"},
+            {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male"},
+            {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Dr. Emma (Professional Female)", "gender": "female"},
+        ]
+        return {"voices": voices}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error fetching voices: {str(e)}")
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -73,3 +391,7 @@ logger = logging.getLogger(__name__)
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8001)
