@@ -154,7 +154,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
       <div className="container mx-auto px-6 py-8 relative z-10">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-3 rounded-2xl">
+            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-2xl">
               <Heart className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
