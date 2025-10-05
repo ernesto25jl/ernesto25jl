@@ -556,8 +556,10 @@ const SessionDetail = ({ session, onBack }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
-      <div className="container mx-auto px-6 py-8 max-w-6xl">
+    <div className="min-h-screen relative">
+      {/* Background overlay for better readability */}
+      <div className="absolute inset-0 bg-gradient-to-br from-rose-50/95 via-pink-50/90 to-orange-50/95"></div>
+      <div className="container mx-auto px-6 py-8 max-w-6xl relative z-10">
         <div className="mb-6">
           <Button onClick={onBack} variant="outline" className="mb-4" data-testid="back-to-dashboard">
             ← Back to Dashboard
