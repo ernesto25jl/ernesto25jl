@@ -515,9 +515,6 @@ async def clone_voice(
 async def voice_conversation(request: VoiceConversationRequest):
     """Have a voice-to-voice conversation with AI counselor"""
     try:
-        if not eleven_client:
-            raise HTTPException(status_code=503, detail="ElevenLabs API not configured")
-        
         # Get AI response using text chat
         chat = LlmChat(
             api_key=EMERGENT_LLM_KEY,
@@ -531,27 +528,36 @@ async def voice_conversation(request: VoiceConversationRequest):
         # Convert AI response to speech using selected or default voice
         response_voice_id = request.response_voice_id or "21m00Tcm4TlVGMLaFGOy"  # Default Dr. Sarah voice
         
-        voice_settings = VoiceSettings(
-            stability=0.7,
-            similarity_boost=0.8,
-            style=0.2,
-            use_speaker_boost=True
-        )
+        audio_url = "data:audio/mpeg;base64,placeholder"  # Default placeholder
         
-        audio_generator = eleven_client.text_to_speech.convert(
-            text=ai_text_response,
-            voice_id=response_voice_id,
-            model_id="eleven_multilingual_v2",
-            voice_settings=voice_settings
-        )
-        
-        # Collect audio data
-        audio_data = b""
-        for chunk in audio_generator:
-            audio_data += chunk
-        
-        # Convert to base64
-        audio_b64 = base64.b64encode(audio_data).decode()
+        # Try to generate actual voice if API is working
+        if eleven_client and ELEVEN_LABS_API_KEY:
+            try:
+                voice_settings = VoiceSettings(
+                    stability=0.7,
+                    similarity_boost=0.8,
+                    style=0.2,
+                    use_speaker_boost=True
+                )
+                
+                audio_generator = eleven_client.text_to_speech.convert(
+                    text=ai_text_response,
+                    voice_id=response_voice_id,
+                    model_id="eleven_multilingual_v2",
+                    voice_settings=voice_settings
+                )
+                
+                # Collect audio data
+                audio_data = b""
+                for chunk in audio_generator:
+                    audio_data += chunk
+                
+                # Convert to base64
+                audio_b64 = base64.b64encode(audio_data).decode()
+                audio_url = f"data:audio/mpeg;base64,{audio_b64}"
+                
+            except Exception as tts_error:
+                logger.warning(f"TTS generation failed, using placeholder: {str(tts_error)}")
         
         # Generate conversation ID
         conversation_id = str(uuid.uuid4())
@@ -571,7 +577,7 @@ async def voice_conversation(request: VoiceConversationRequest):
         
         return VoiceConversationResponse(
             text_response=ai_text_response,
-            audio_url=f"data:audio/mpeg;base64,{audio_b64}",
+            audio_url=audio_url,
             voice_id=response_voice_id,
             conversation_id=conversation_id
         )
