@@ -517,7 +517,7 @@ const SessionDetail = ({ session, onBack }) => {
         <Button
           onClick={cloneVoice}
           disabled={isCloning || !voiceName.trim() || cloneFiles.length === 0}
-          className="w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700"
+          className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700"
         >
           {isCloning ? (
             <>
