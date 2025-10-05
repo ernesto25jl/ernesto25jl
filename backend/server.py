@@ -160,8 +160,8 @@ async def send_chat_message(message_data: ChatMessage):
         chat = LlmChat(
             api_key=EMERGENT_LLM_KEY,
             session_id=message_data.session_id,
-            system_message="You are Dr. Sarah, a compassionate relationship counselor with 15+ years of experience. Provide empathetic, professional advice for couples and individuals dealing with relationship challenges. Be warm, understanding, and offer practical solutions."
-        ).with_model("openai", "gpt-5")
+            system_message="You are Dr. Sarah, a relationship counselor. Provide helpful, empathetic advice for couples."
+        ).with_model("openai", "gpt-4o-mini")
         
         user_msg = UserMessage(text=message_data.message)
         ai_response = await chat.send_message(user_msg)
