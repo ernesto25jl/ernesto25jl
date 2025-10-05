@@ -232,8 +232,8 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
             </Card>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-              {sessions.map((session) => (
-                <SessionCard key={session.id} session={session} />
+              {sessions.map((session, index) => (
+                <SessionCard key={session.id || `session-${index}`} session={session} />
               ))}
             </div>
           )}
