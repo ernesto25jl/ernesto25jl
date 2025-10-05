@@ -216,12 +216,20 @@ async def send_chat_message(message_data: ChatMessage):
 async def transcribe_audio(audio_file: UploadFile = File(...)):
     """Transcribe audio file to text using ElevenLabs Speech-to-Text"""
     try:
+        if not eleven_client:
+            raise HTTPException(status_code=503, detail="ElevenLabs API not configured")
+        
         # Read uploaded audio file
         audio_content = await audio_file.read()
         
-        # For now, we'll use a placeholder since ElevenLabs STT might need API key
-        # In production, replace with actual ElevenLabs STT
-        transcribed_text = "[Audio transcription would appear here - ElevenLabs STT integration pending API key]"
+        # Transcribe using ElevenLabs Speech-to-Text
+        transcription_response = eleven_client.speech_to_text.convert(
+            file=io.BytesIO(audio_content),
+            model_id="scribe_v1"
+        )
+        
+        # Extract text from the response
+        transcribed_text = transcription_response.text if hasattr(transcription_response, 'text') else str(transcription_response)
         
         # Create response
         stt_response = STTResponse(
@@ -236,6 +244,7 @@ async def transcribe_audio(audio_file: UploadFile = File(...)):
         return stt_response
         
     except Exception as e:
+        logger.error(f"Error transcribing audio: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error transcribing audio: {str(e)}")
 
 @api_router.post("/tts/generate", response_model=TTSResponse)
