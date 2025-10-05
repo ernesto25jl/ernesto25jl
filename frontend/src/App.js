@@ -255,6 +255,11 @@ const SessionDetail = ({ session, onBack }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [analysis, setAnalysis] = useState(session.analysis_results);
+  const [availableVoices, setAvailableVoices] = useState([]);
+  const [selectedVoice, setSelectedVoice] = useState('21m00Tcm4TlVGMLaFGOy'); // Default Dr. Sarah
+  const [isVoiceMode, setIsVoiceMode] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState(null);
+  const [clonedVoices, setClonedVoices] = useState([]);
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
