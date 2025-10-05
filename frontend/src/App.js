@@ -295,18 +295,50 @@ const SessionDetail = ({ session, onBack }) => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${API}/chat`, {
-        session_id: session.id,
-        message: newMessage,
-        sender: 'user'
-      });
+      if (isVoiceMode) {
+        // Send voice conversation request
+        const response = await axios.post(`${API}/conversation/voice`, {
+          session_id: session.id,
+          voice_id: selectedVoice,
+          text_message: newMessage,
+          response_voice_id: selectedVoice
+        });
+        
+        setMessages(prev => [...prev, 
+          { user: newMessage, timestamp: new Date().toISOString() },
+          { 
+            ai: response.data.text_response, 
+            timestamp: new Date().toISOString(),
+            audioUrl: response.data.audio_url,
+            voiceId: response.data.voice_id
+          }
+        ]);
+
+        // Auto-play the voice response
+        if (response.data.audio_url && response.data.audio_url !== "data:audio/mpeg;base64,placeholder") {
+          const audio = new Audio(response.data.audio_url);
+          setCurrentAudio(audio);
+          audio.play().catch(e => console.log('Audio play failed:', e));
+        }
+        
+        toast.success('Voice message sent');
+      } else {
+        // Regular text chat
+        const response = await axios.post(`${API}/chat`, {
+          session_id: session.id,
+          message: newMessage,
+          sender: 'user'
+        });
+        
+        setMessages(prev => [...prev, 
+          { user: newMessage, timestamp: new Date().toISOString() },
+          { ai: response.data.message, timestamp: response.data.timestamp }
+        ]);
+        
+        toast.success('Message sent');
+      }
       
-      setMessages(prev => [...prev, 
-        { user: newMessage, timestamp: new Date().toISOString() },
-        { ai: response.data.message, timestamp: response.data.timestamp }
-      ]);
       setNewMessage('');
-      toast.success('Message sent');
     } catch (error) {
       console.error('Error sending message:', error);
       toast.error('Failed to send message');
