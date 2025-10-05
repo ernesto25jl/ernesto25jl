@@ -736,7 +736,7 @@ const SessionDetail = ({ session, onBack }) => {
           {/* Analysis Panel */}
           <div className="space-y-6">
             {analysis && (
-              <Card>
+              <Card className="bg-white/95 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Brain className="w-5 h-5 text-purple-600" />
