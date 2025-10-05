@@ -414,38 +414,35 @@ async def crisis_support(session_id: str, crisis_text: str):
 async def get_available_voices():
     """Get available voices from ElevenLabs"""
     try:
-        if not eleven_client:
-            # Return default voices if ElevenLabs not configured
-            voices = [
-                {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female", "type": "preset"},
-                {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male", "type": "preset"},
-                {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Dr. Emma (Professional Female)", "gender": "female", "type": "preset"},
-            ]
-        else:
-            # Get actual voices from ElevenLabs
-            voices_response = eleven_client.voices.get_all()
-            voices = []
-            
-            # Add preset voices
-            preset_voices = [
-                {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female", "type": "preset"},
-                {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male", "type": "preset"},
-            ]
-            voices.extend(preset_voices)
-            
-            # Add cloned voices
-            for voice in voices_response.voices:
+        # Always return default voices for now due to API key permissions
+        voices = [
+            {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female", "type": "preset"},
+            {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male", "type": "preset"},
+            {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Dr. Emma (Professional Female)", "gender": "female", "type": "preset"},
+        ]
+        
+        # Try to add cloned voices from database
+        try:
+            cloned_voices = await db.cloned_voices.find().to_list(1000)
+            for voice in cloned_voices:
                 voices.append({
-                    "voice_id": voice.voice_id,
-                    "name": voice.name,
-                    "category": voice.category,
-                    "type": "cloned" if voice.category == "cloned" else "preset"
+                    "voice_id": voice["voice_id"],
+                    "name": voice["voice_name"],
+                    "type": "cloned"
                 })
+        except Exception as db_error:
+            logger.warning(f"Could not fetch cloned voices from DB: {str(db_error)}")
         
         return {"voices": voices}
     except Exception as e:
         logger.error(f"Error fetching voices: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Error fetching voices: {str(e)}")
+        # Return minimal default voices on any error
+        return {
+            "voices": [
+                {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female", "type": "preset"},
+                {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male", "type": "preset"},
+            ]
+        }
 
 @api_router.post("/voices/clone", response_model=VoiceCloneResponse)
 async def clone_voice(
