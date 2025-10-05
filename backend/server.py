@@ -113,6 +113,29 @@ class CrisisResponse(BaseModel):
     voice_response: str
     follow_up_needed: bool
 
+class VoiceCloneRequest(BaseModel):
+    voice_name: str
+    description: Optional[str] = None
+    user_id: str
+
+class VoiceCloneResponse(BaseModel):
+    voice_id: str
+    voice_name: str
+    status: str
+    message: str
+
+class VoiceConversationRequest(BaseModel):
+    session_id: str
+    voice_id: str
+    text_message: str
+    response_voice_id: Optional[str] = None
+
+class VoiceConversationResponse(BaseModel):
+    text_response: str
+    audio_url: str
+    voice_id: str
+    conversation_id: str
+
 # API Endpoints
 @api_router.get("/")
 async def root():
