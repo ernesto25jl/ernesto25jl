@@ -28,7 +28,8 @@ db = client[os.environ['DB_NAME']]
 
 # Initialize LLM and Voice clients
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
-eleven_client = ElevenLabs(api_key=os.environ.get('ELEVEN_LABS_API_KEY', 'dummy_key'))
+ELEVEN_LABS_API_KEY = os.environ.get('ELEVEN_LABS_API_KEY')
+eleven_client = ElevenLabs(api_key=ELEVEN_LABS_API_KEY) if ELEVEN_LABS_API_KEY else None
 
 # Create the main app without a prefix
 app = FastAPI(title="CoupleAI - Relationship Counseling Platform")
