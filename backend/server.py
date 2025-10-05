@@ -414,15 +414,172 @@ async def crisis_support(session_id: str, crisis_text: str):
 async def get_available_voices():
     """Get available voices from ElevenLabs"""
     try:
-        # Placeholder voice list - replace with actual ElevenLabs API call
-        voices = [
-            {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female"},
-            {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male"},
-            {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Dr. Emma (Professional Female)", "gender": "female"},
-        ]
+        if not eleven_client:
+            # Return default voices if ElevenLabs not configured
+            voices = [
+                {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female", "type": "preset"},
+                {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male", "type": "preset"},
+                {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Dr. Emma (Professional Female)", "gender": "female", "type": "preset"},
+            ]
+        else:
+            # Get actual voices from ElevenLabs
+            voices_response = eleven_client.voices.get_all()
+            voices = []
+            
+            # Add preset voices
+            preset_voices = [
+                {"voice_id": "21m00Tcm4TlVGMLaFGOy", "name": "Dr. Sarah (Warm Female)", "gender": "female", "type": "preset"},
+                {"voice_id": "AZnzlk1XvdvUeBnXmlld", "name": "Dr. Michael (Calm Male)", "gender": "male", "type": "preset"},
+            ]
+            voices.extend(preset_voices)
+            
+            # Add cloned voices
+            for voice in voices_response.voices:
+                voices.append({
+                    "voice_id": voice.voice_id,
+                    "name": voice.name,
+                    "category": voice.category,
+                    "type": "cloned" if voice.category == "cloned" else "preset"
+                })
+        
         return {"voices": voices}
     except Exception as e:
+        logger.error(f"Error fetching voices: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error fetching voices: {str(e)}")
+
+@api_router.post("/voices/clone", response_model=VoiceCloneResponse)
+async def clone_voice(
+    files: List[UploadFile] = File(...),
+    voice_name: str = Form(...),
+    description: str = Form(""),
+    user_id: str = Form(...)
+):
+    """Clone a voice using uploaded audio samples"""
+    try:
+        if not eleven_client:
+            raise HTTPException(status_code=503, detail="ElevenLabs API not configured")
+        
+        if len(files) == 0:
+            raise HTTPException(status_code=400, detail="At least one audio file is required")
+        
+        # Process audio files
+        audio_files = []
+        for file in files:
+            if not file.content_type or not file.content_type.startswith('audio/'):
+                raise HTTPException(status_code=400, detail=f"File {file.filename} is not a valid audio file")
+            
+            audio_content = await file.read()
+            audio_files.append((file.filename, io.BytesIO(audio_content), file.content_type))
+        
+        # Clone voice using ElevenLabs IVC (Instant Voice Cloning)
+        voice = eleven_client.voices.clone(
+            name=voice_name,
+            files=[(filename, file_content) for filename, file_content, _ in audio_files],
+            description=description
+        )
+        
+        # Save voice info to database
+        voice_data = {
+            "voice_id": voice.voice_id,
+            "voice_name": voice_name,
+            "user_id": user_id,
+            "description": description,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "status": "created",
+            "file_count": len(files)
+        }
+        
+        await db.cloned_voices.insert_one(voice_data)
+        
+        return VoiceCloneResponse(
+            voice_id=voice.voice_id,
+            voice_name=voice_name,
+            status="success",
+            message=f"Voice '{voice_name}' successfully cloned with {len(files)} audio samples"
+        )
+        
+    except Exception as e:
+        logger.error(f"Error cloning voice: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error cloning voice: {str(e)}")
+
+@api_router.post("/conversation/voice", response_model=VoiceConversationResponse)
+async def voice_conversation(request: VoiceConversationRequest):
+    """Have a voice-to-voice conversation with AI counselor"""
+    try:
+        if not eleven_client:
+            raise HTTPException(status_code=503, detail="ElevenLabs API not configured")
+        
+        # Get AI response using text chat
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=request.session_id,
+            system_message="You are Dr. Sarah, a relationship counselor. Provide helpful, empathetic advice. Keep responses conversational and under 150 words for voice interaction."
+        ).with_model("openai", "gpt-4o-mini")
+        
+        user_msg = UserMessage(text=request.text_message)
+        ai_text_response = await chat.send_message(user_msg)
+        
+        # Convert AI response to speech using selected or default voice
+        response_voice_id = request.response_voice_id or "21m00Tcm4TlVGMLaFGOy"  # Default Dr. Sarah voice
+        
+        voice_settings = VoiceSettings(
+            stability=0.7,
+            similarity_boost=0.8,
+            style=0.2,
+            use_speaker_boost=True
+        )
+        
+        audio_generator = eleven_client.text_to_speech.convert(
+            text=ai_text_response,
+            voice_id=response_voice_id,
+            model_id="eleven_multilingual_v2",
+            voice_settings=voice_settings
+        )
+        
+        # Collect audio data
+        audio_data = b""
+        for chunk in audio_generator:
+            audio_data += chunk
+        
+        # Convert to base64
+        audio_b64 = base64.b64encode(audio_data).decode()
+        
+        # Generate conversation ID
+        conversation_id = str(uuid.uuid4())
+        
+        # Save conversation to database
+        conversation_data = {
+            "conversation_id": conversation_id,
+            "session_id": request.session_id,
+            "user_voice_id": request.voice_id,
+            "ai_voice_id": response_voice_id,
+            "user_message": request.text_message,
+            "ai_response": ai_text_response,
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        }
+        
+        await db.voice_conversations.insert_one(conversation_data)
+        
+        return VoiceConversationResponse(
+            text_response=ai_text_response,
+            audio_url=f"data:audio/mpeg;base64,{audio_b64}",
+            voice_id=response_voice_id,
+            conversation_id=conversation_id
+        )
+        
+    except Exception as e:
+        logger.error(f"Error in voice conversation: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error in voice conversation: {str(e)}")
+
+@api_router.get("/voices/cloned/{user_id}")
+async def get_user_cloned_voices(user_id: str):
+    """Get all cloned voices for a user"""
+    try:
+        cloned_voices = await db.cloned_voices.find({"user_id": user_id}).to_list(1000)
+        return {"cloned_voices": cloned_voices}
+    except Exception as e:
+        logger.error(f"Error fetching cloned voices: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error fetching cloned voices: {str(e)}")
 
 # Include the router in the main app
 app.include_router(api_router)
