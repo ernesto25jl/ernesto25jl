@@ -650,14 +650,48 @@ const SessionDetail = ({ session, onBack }) => {
                     </Button>
                   </div>
                   
+                  {/* Voice Mode Toggle */}
+                  <div className="flex items-center gap-2 mb-4">
+                    <Button
+                      onClick={() => setIsVoiceMode(!isVoiceMode)}
+                      variant={isVoiceMode ? "default" : "outline"}
+                      size="sm"
+                      className={isVoiceMode ? "bg-gradient-to-r from-purple-500 to-pink-600" : ""}
+                    >
+                      <Waves className="w-4 h-4 mr-2" />
+                      {isVoiceMode ? 'Voice Mode ON' : 'Enable Voice Mode'}
+                    </Button>
+                    
+                    {isVoiceMode && (
+                      <select 
+                        value={selectedVoice} 
+                        onChange={(e) => setSelectedVoice(e.target.value)}
+                        className="px-3 py-1 border rounded-md text-sm"
+                      >
+                        <option value="21m00Tcm4TlVGMLaFGOy">Dr. Sarah (Warm Female)</option>
+                        <option value="AZnzlk1XvdvUeBnXmlld">Dr. Michael (Calm Male)</option>
+                        {clonedVoices.map(voice => (
+                          <option key={voice.voice_id} value={voice.voice_id}>
+                            {voice.voice_name} (Cloned)
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
+                  
                   <Tabs defaultValue="audio" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2">
+                    <TabsList className="grid w-full grid-cols-3">
                       <TabsTrigger value="audio">Audio Input</TabsTrigger>
+                      <TabsTrigger value="voice-clone">Voice Clone</TabsTrigger>
                       <TabsTrigger value="analysis">Analysis</TabsTrigger>
                     </TabsList>
                     
                     <TabsContent value="audio">
                       <AudioRecorder />
+                    </TabsContent>
+                    
+                    <TabsContent value="voice-clone">
+                      <VoiceCloning />
                     </TabsContent>
                     
                     <TabsContent value="analysis">
