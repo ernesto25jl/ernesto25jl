@@ -491,7 +491,7 @@ const SessionDetail = ({ session, onBack }) => {
           }`}
         >
           <input {...getCloneInputProps()} />
-          <UserVoice className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+          <User className="w-8 h-8 mx-auto mb-2 text-gray-400" />
           <p className="text-sm text-gray-600">
             {isCloneDragActive ? 'Drop voice samples here...' : 'Upload voice samples (2-5 files recommended)'}
           </p>
