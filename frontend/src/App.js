@@ -228,7 +228,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
                 <p className="text-gray-600 mb-6">Start your first session to begin your relationship journey</p>
                 <Button 
                   onClick={() => createSession('general_counseling', 'My First Session')}
-                  className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700"
+                  className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
                   data-testid="first-session-btn"
                 >
                   <MessageCircle className="w-4 h-4 mr-2" />
