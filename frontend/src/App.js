@@ -784,7 +784,7 @@ const SessionDetail = ({ session, onBack }) => {
             )}
             
             {session.session_type === 'crisis_support' && (
-              <Card className="border-red-200">
+              <Card className="border-red-200 bg-white/95 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-red-700">
                     <AlertTriangle className="w-5 h-5" />
