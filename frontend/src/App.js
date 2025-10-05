@@ -678,7 +678,7 @@ const SessionDetail = ({ session, onBack }) => {
                       onClick={() => setIsVoiceMode(!isVoiceMode)}
                       variant={isVoiceMode ? "default" : "outline"}
                       size="sm"
-                      className={isVoiceMode ? "bg-gradient-to-r from-purple-500 to-pink-600" : ""}
+                      className={isVoiceMode ? "bg-gradient-to-r from-purple-500 to-indigo-600" : ""}
                     >
                       <Waves className="w-4 h-4 mr-2" />
                       {isVoiceMode ? 'Voice Mode ON' : 'Enable Voice Mode'}
