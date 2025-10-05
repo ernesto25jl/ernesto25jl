@@ -613,6 +613,25 @@ const SessionDetail = ({ session, onBack }) => {
                           <div className="flex justify-start">
                             <div className="bg-white border rounded-2xl rounded-tl-md px-4 py-2 max-w-md shadow-sm">
                               <p className="text-gray-800">{message.ai}</p>
+                              {message.audioUrl && message.audioUrl !== "data:audio/mpeg;base64,placeholder" && (
+                                <div className="mt-2 flex items-center gap-2">
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      const audio = new Audio(message.audioUrl);
+                                      audio.play();
+                                    }}
+                                    className="flex items-center gap-1"
+                                  >
+                                    <Volume2 className="w-3 h-3" />
+                                    Play Voice Response
+                                  </Button>
+                                  <span className="text-xs text-gray-500">
+                                    {availableVoices.find(v => v.voice_id === message.voiceId)?.name || 'AI Voice'}
+                                  </span>
+                                </div>
+                              )}
                             </div>
                           </div>
                         )}
