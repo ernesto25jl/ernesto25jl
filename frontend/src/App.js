@@ -99,7 +99,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
 
     return (
       <Card 
-        className="cursor-pointer hover:shadow-lg transition-all duration-200 border-l-4"
+        className="cursor-pointer hover:shadow-lg transition-all duration-200 border-l-4 bg-white/95 backdrop-blur-sm"
         style={{ borderLeftColor: getTypeColor(session.session_type).replace('bg-', '#') }}
         onClick={() => onSessionSelect(session)}
         data-testid={`session-card-${session.id}`}
