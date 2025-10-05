@@ -860,7 +860,7 @@ const SessionDetail = ({ session, onBack }) => {
               </CardContent>
             </Card>
             
-            <Card>
+            <Card className="bg-white/95 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Clock className="w-5 h-5" />
