@@ -268,7 +268,27 @@ const SessionDetail = ({ session, onBack }) => {
 
   useEffect(() => {
     scrollToBottom();
+    fetchVoices();
+    fetchClonedVoices();
   }, [messages]);
+
+  const fetchVoices = async () => {
+    try {
+      const response = await axios.get(`${API}/voices`);
+      setAvailableVoices(response.data.voices);
+    } catch (error) {
+      console.error('Error fetching voices:', error);
+    }
+  };
+
+  const fetchClonedVoices = async () => {
+    try {
+      const response = await axios.get(`${API}/voices/cloned/${session.user_id || 'user_001'}`);
+      setClonedVoices(response.data.cloned_voices);
+    } catch (error) {
+      console.error('Error fetching cloned voices:', error);
+    }
+  };
 
   const sendMessage = async () => {
     if (!newMessage.trim()) return;
