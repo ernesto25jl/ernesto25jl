@@ -524,7 +524,7 @@ const SessionDetail = ({ session, onBack }) => {
             </>
           ) : (
             <>
-              <UserVoice className="w-4 h-4 mr-2" />
+              <User className="w-4 h-4 mr-2" />
               Clone Voice
             </>
           )}
