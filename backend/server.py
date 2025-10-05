@@ -248,8 +248,8 @@ async def analyze_audio_content(request: AudioAnalysisRequest):
         chat = LlmChat(
             api_key=EMERGENT_LLM_KEY,
             session_id=f"analysis_{request.session_id}",
-            system_message="You are an expert relationship analyst. Analyze conversations between couples to identify communication patterns, emotional states, conflict triggers, and provide constructive feedback. Focus on de-escalation and building understanding."
-        ).with_model("gemini", "gemini-2.0-flash")
+            system_message="You are a relationship analyst. Analyze conversations and provide insights."
+        ).with_model("openai", "gpt-4o-mini")
         
         analysis_prompt = f"""
         Analyze this relationship conversation:
