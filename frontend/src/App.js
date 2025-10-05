@@ -148,8 +148,10 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
-      <div className="container mx-auto px-6 py-8">
+    <div className="min-h-screen relative">
+      {/* Background overlay for better readability */}
+      <div className="absolute inset-0 bg-gradient-to-br from-rose-50/95 via-pink-50/90 to-orange-50/95"></div>
+      <div className="container mx-auto px-6 py-8 relative z-10">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-3 rounded-2xl">
