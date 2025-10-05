@@ -810,7 +810,7 @@ const SessionDetail = ({ session, onBack }) => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <UserVoice className="w-5 h-5 text-purple-600" />
+                  <User className="w-5 h-5 text-purple-600" />
                   Voice Settings
                 </CardTitle>
               </CardHeader>
