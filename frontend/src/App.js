@@ -924,7 +924,7 @@ function App() {
         {/* Background overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50/95 via-slate-50/90 to-orange-50/95"></div>
         <div className="text-center relative z-10">
-          <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-6 rounded-3xl mb-6 w-fit mx-auto">
+          <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 rounded-3xl mb-6 w-fit mx-auto">
             <Heart className="w-16 h-16 text-white animate-pulse" />
           </div>
           <h1 className="text-4xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent mb-4">
