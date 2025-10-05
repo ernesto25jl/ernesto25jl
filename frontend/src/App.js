@@ -427,6 +427,113 @@ const SessionDetail = ({ session, onBack }) => {
     );
   };
 
+  const VoiceCloning = () => {
+    const [isCloning, setIsCloning] = useState(false);
+    const [voiceName, setVoiceName] = useState('');
+    const [cloneFiles, setCloneFiles] = useState([]);
+
+    const { getRootProps: getCloneRootProps, getInputProps: getCloneInputProps, isDragActive: isCloneDragActive } = useDropzone({
+      accept: {
+        'audio/*': ['.mp3', '.wav', '.m4a', '.ogg']
+      },
+      onDrop: (files) => setCloneFiles(files),
+      multiple: true
+    });
+
+    const cloneVoice = async () => {
+      if (!voiceName.trim() || cloneFiles.length === 0) {
+        toast.error('Please provide a voice name and at least one audio file');
+        return;
+      }
+
+      setIsCloning(true);
+      try {
+        const formData = new FormData();
+        formData.append('voice_name', voiceName);
+        formData.append('description', `Cloned voice: ${voiceName}`);
+        formData.append('user_id', session.user_id || 'user_001');
+        
+        cloneFiles.forEach((file, index) => {
+          formData.append('files', file);
+        });
+
+        const response = await axios.post(`${API}/voices/clone`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+
+        toast.success(`Voice "${voiceName}" cloned successfully!`);
+        setVoiceName('');
+        setCloneFiles([]);
+        fetchClonedVoices(); // Refresh the list
+      } catch (error) {
+        console.error('Error cloning voice:', error);
+        toast.error('Failed to clone voice');
+      } finally {
+        setIsCloning(false);
+      }
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-2">Voice Name</label>
+          <Input
+            value={voiceName}
+            onChange={(e) => setVoiceName(e.target.value)}
+            placeholder="e.g., My Voice, Partner's Voice"
+            className="mb-3"
+          />
+        </div>
+
+        <div 
+          {...getCloneRootProps()} 
+          className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors ${
+            isCloneDragActive ? 'border-purple-400 bg-purple-50' : 'border-gray-300 hover:border-purple-400'
+          }`}
+        >
+          <input {...getCloneInputProps()} />
+          <UserVoice className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+          <p className="text-sm text-gray-600">
+            {isCloneDragActive ? 'Drop voice samples here...' : 'Upload voice samples (2-5 files recommended)'}
+          </p>
+          <p className="text-xs text-gray-500 mt-1">
+            Best quality: 10-30 seconds each, clear speech, no background noise
+          </p>
+        </div>
+
+        {cloneFiles.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Selected files ({cloneFiles.length}):</p>
+            {cloneFiles.map((file, index) => (
+              <div key={index} className="flex items-center justify-between bg-gray-50 p-2 rounded">
+                <span className="text-sm">{file.name}</span>
+                <span className="text-xs text-gray-500">{(file.size / 1024 / 1024).toFixed(2)}MB</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <Button
+          onClick={cloneVoice}
+          disabled={isCloning || !voiceName.trim() || cloneFiles.length === 0}
+          className="w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700"
+        >
+          {isCloning ? (
+            <>
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+              Cloning Voice...
+            </>
+          ) : (
+            <>
+              <UserVoice className="w-4 h-4 mr-2" />
+              Clone Voice
+            </>
+          )}
+        </Button>
+      </div>
+    );
+  };
+
   const runAnalysis = async () => {
     try {
       const conversationText = messages.map(m => 
