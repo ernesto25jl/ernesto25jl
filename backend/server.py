@@ -303,8 +303,8 @@ async def crisis_support(session_id: str, crisis_text: str):
         chat = LlmChat(
             api_key=EMERGENT_LLM_KEY,
             session_id=f"crisis_{session_id}",
-            system_message="You are a crisis counselor specializing in relationship conflicts. Assess urgency, provide immediate de-escalation strategies, and determine if professional intervention is needed. Always prioritize safety and emotional well-being."
-        ).with_model("openai", "gpt-5")
+            system_message="You are a crisis counselor. Provide de-escalation strategies and assess urgency."
+        ).with_model("openai", "gpt-4o-mini")
         
         crisis_prompt = f"""
         Crisis situation assessment needed:
