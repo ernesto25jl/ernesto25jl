@@ -920,8 +920,10 @@ function App() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen relative flex items-center justify-center">
+        {/* Background overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-rose-50/95 via-pink-50/90 to-orange-50/95"></div>
+        <div className="text-center relative z-10">
           <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-6 rounded-3xl mb-6 w-fit mx-auto">
             <Heart className="w-16 h-16 text-white animate-pulse" />
           </div>
