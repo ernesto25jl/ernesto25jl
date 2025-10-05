@@ -221,7 +221,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
           </div>
           
           {sessions.length === 0 ? (
-            <Card className="text-center py-12">
+            <Card className="text-center py-12 bg-white/95 backdrop-blur-sm">
               <CardContent>
                 <Users className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                 <h3 className="text-xl font-semibold mb-2">No sessions yet</h3>
