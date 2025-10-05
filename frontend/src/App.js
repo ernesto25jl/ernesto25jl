@@ -157,7 +157,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
             <div className="bg-gradient-to-r from-rose-500 to-pink-600 p-3 rounded-2xl">
               <Heart className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
               CoupleAI
             </h1>
           </div>
