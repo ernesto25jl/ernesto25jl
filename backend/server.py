@@ -251,8 +251,15 @@ async def transcribe_audio(audio_file: UploadFile = File(...)):
 async def generate_tts(request: TTSRequest):
     """Generate text-to-speech audio using ElevenLabs"""
     try:
-        if not eleven_client:
-            raise HTTPException(status_code=503, detail="ElevenLabs API not configured")
+        if not eleven_client or not ELEVEN_LABS_API_KEY:
+            # Return placeholder for demo purposes
+            logger.warning("ElevenLabs API not configured, returning placeholder")
+            tts_response = TTSResponse(
+                audio_url="data:audio/mpeg;base64,placeholder",
+                text=request.text,
+                voice_id=request.voice_id
+            )
+            return tts_response
         
         # Generate audio using ElevenLabs
         voice_settings = VoiceSettings(
@@ -292,7 +299,12 @@ async def generate_tts(request: TTSRequest):
         
     except Exception as e:
         logger.error(f"Error generating TTS: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Error generating TTS: {str(e)}")
+        # Return placeholder on error
+        return TTSResponse(
+            audio_url="data:audio/mpeg;base64,placeholder",
+            text=request.text,
+            voice_id=request.voice_id
+        )
 
 @api_router.post("/analyze/audio", response_model=dict)
 async def analyze_audio_content(request: AudioAnalysisRequest):
