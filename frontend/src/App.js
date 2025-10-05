@@ -661,7 +661,7 @@ const SessionDetail = ({ session, onBack }) => {
                     <Button
                       onClick={sendMessage}
                       disabled={isLoading || !newMessage.trim()}
-                      className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700"
+                      className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
                       data-testid="send-message-btn"
                     >
                       {isLoading ? (
