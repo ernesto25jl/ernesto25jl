@@ -807,6 +807,56 @@ const SessionDetail = ({ session, onBack }) => {
               </Card>
             )}
             
+            {/* Voice Settings */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <UserVoice className="w-5 h-5 text-purple-600" />
+                  Voice Settings
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Voice Mode:</span>
+                  <Badge variant={isVoiceMode ? "default" : "outline"}>
+                    {isVoiceMode ? 'ON' : 'OFF'}
+                  </Badge>
+                </div>
+                
+                <div>
+                  <label className="text-sm font-medium mb-2 block">AI Counselor Voice</label>
+                  <select 
+                    value={selectedVoice} 
+                    onChange={(e) => setSelectedVoice(e.target.value)}
+                    className="w-full px-3 py-2 border rounded-md text-sm"
+                    disabled={!isVoiceMode}
+                  >
+                    <option value="21m00Tcm4TlVGMLaFGOy">Dr. Sarah (Warm Female)</option>
+                    <option value="AZnzlk1XvdvUeBnXmlld">Dr. Michael (Calm Male)</option>
+                    {clonedVoices.map(voice => (
+                      <option key={voice.voice_id} value={voice.voice_id}>
+                        {voice.voice_name} (Cloned)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {clonedVoices.length > 0 && (
+                  <div>
+                    <h4 className="text-sm font-medium mb-2">Your Cloned Voices</h4>
+                    <div className="space-y-2">
+                      {clonedVoices.slice(0, 3).map(voice => (
+                        <div key={voice.voice_id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                          <span className="text-sm">{voice.voice_name}</span>
+                          <Badge variant="outline" className="text-xs">Cloned</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+            
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -826,6 +876,12 @@ const SessionDetail = ({ session, onBack }) => {
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Type:</span>
                   <Badge variant="outline">{session.session_type.replace('_', ' ')}</Badge>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Voice Mode:</span>
+                  <Badge variant={isVoiceMode ? "default" : "secondary"}>
+                    {isVoiceMode ? 'Active' : 'Text Only'}
+                  </Badge>
                 </div>
               </CardContent>
             </Card>
