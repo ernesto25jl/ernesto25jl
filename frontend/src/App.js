@@ -927,7 +927,7 @@ function App() {
           <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 rounded-3xl mb-6 w-fit mx-auto">
             <Heart className="w-16 h-16 text-white animate-pulse" />
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
             CoupleAI
           </h1>
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-rose-600 mx-auto"></div>
