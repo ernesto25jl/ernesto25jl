@@ -183,7 +183,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
 
           <Card 
             className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-orange-50/95 to-red-50/95 backdrop-blur-sm"
-            onClick={() => createSession('argument_analysis', `Argument Analysis ${new Date().toLocaleDateString()}`)}
+            onClick={() => createSession('argument_analysis', 'Argument Analysis')}
             data-testid="create-argument-analysis"
           >
             <CardContent className="p-8 text-center">
