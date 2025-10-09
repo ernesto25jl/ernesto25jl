@@ -197,7 +197,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
 
           <Card 
             className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-red-50/95 to-orange-50/95 backdrop-blur-sm"
-            onClick={() => createSession('crisis_support', `Crisis Support ${new Date().toLocaleDateString()}`)}
+            onClick={() => createSession('crisis_support', 'Crisis Support')}
             data-testid="create-crisis-support"
           >
             <CardContent className="p-8 text-center">
