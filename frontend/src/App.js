@@ -567,7 +567,7 @@ const SessionDetail = ({ session, onBack }) => {
             <div>
               <h1 className="text-3xl font-bold text-gray-900">{session.title}</h1>
               <p className="text-gray-600 mt-1">
-                {session.session_type.replace('_', ' ')} • Created {new Date(session.created_at).toLocaleDateString()}
+                {session.session_type.replace('_', ' ')}
               </p>
             </div>
             <Badge 
