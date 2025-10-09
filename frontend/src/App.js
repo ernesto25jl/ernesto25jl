@@ -118,7 +118,6 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
         <CardContent>
           <div className="flex items-center justify-between text-sm text-gray-600">
             <span>Messages: {session.messages?.length || 0}</span>
-            <span>{new Date(session.created_at).toLocaleDateString()}</span>
           </div>
           {session.analysis_results && (
             <div className="mt-3">
