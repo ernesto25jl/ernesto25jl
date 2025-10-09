@@ -867,10 +867,7 @@ const SessionDetail = ({ session, onBack }) => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Started:</span>
-                  <span>{new Date(session.created_at).toLocaleString()}</span>
-                </div>
+                {/* Date removed as requested */}
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Messages:</span>
                   <span>{messages.length}</span>
