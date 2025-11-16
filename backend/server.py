@@ -16,6 +16,13 @@ import json
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 from elevenlabs import ElevenLabs
 from elevenlabs.types import VoiceSettings
+from twilio.rest import Client
+from twilio.twiml.voice_response import VoiceResponse, Connect
+from twilio.request_validator import RequestValidator
+import audioop
+import soxr
+import librosa
+import soundfile as sf
 
 
 ROOT_DIR = Path(__file__).parent
