@@ -212,6 +212,20 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
               <p className="text-gray-600">Get immediate help during relationship crises</p>
             </CardContent>
           </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-green-50/95 to-emerald-50/95 backdrop-blur-sm"
+            onClick={() => setShowPhoneDialog(true)}
+            data-testid="phone-assistant"
+          >
+            <CardContent className="p-8 text-center">
+              <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-4 rounded-2xl w-fit mx-auto mb-4">
+                <PhoneCall className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Phone Assistant</h3>
+              <p className="text-gray-600">AI calls on your behalf with cloned voice</p>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Recent Sessions */}
