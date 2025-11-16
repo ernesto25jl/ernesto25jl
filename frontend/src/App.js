@@ -47,6 +47,294 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Phone Assistant Dialog Component
+const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
+  const [activeTab, setActiveTab] = useState('call');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [message, setMessage] = useState('');
+  const [selectedVoice, setSelectedVoice] = useState('21m00Tcm4TlVGMLaFGOy');
+  const [availableVoices, setAvailableVoices] = useState([]);
+  const [callHistory, setCallHistory] = useState([]);
+  const [assistantConfig, setAssistantConfig] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchVoices();
+      fetchCallHistory();
+      fetchAssistantConfig();
+    }
+  }, [isOpen]);
+
+  const fetchVoices = async () => {
+    try {
+      const response = await axios.get(`${API}/voices`);
+      setAvailableVoices(response.data.voices);
+    } catch (error) {
+      console.error('Error fetching voices:', error);
+    }
+  };
+
+  const fetchCallHistory = async () => {
+    try {
+      const response = await axios.get(`${API}/phone/calls/${currentUser}`);
+      setCallHistory(response.data.calls || []);
+    } catch (error) {
+      console.error('Error fetching call history:', error);
+    }
+  };
+
+  const fetchAssistantConfig = async () => {
+    try {
+      const response = await axios.get(`${API}/phone/assistant/config/${currentUser}`);
+      setAssistantConfig(response.data);
+    } catch (error) {
+      console.error('Error fetching assistant config:', error);
+    }
+  };
+
+  const makePhoneCall = async () => {
+    if (!phoneNumber.trim() || !message.trim()) {
+      toast.error('Please enter phone number and message');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await axios.post(`${API}/phone/call/make`, {
+        to_number: phoneNumber,
+        message: message,
+        voice_id: selectedVoice,
+        personality: 'professional counselor'
+      });
+
+      toast.success(`Call initiated! Call ID: ${response.data.call_sid}`);
+      setPhoneNumber('');
+      setMessage('');
+      fetchCallHistory(); // Refresh history
+    } catch (error) {
+      console.error('Error making phone call:', error);
+      toast.error('Failed to make phone call. Please check your Twilio configuration.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const configureAssistant = async () => {
+    try {
+      const config = {
+        user_id: currentUser,
+        voice_id: selectedVoice,
+        personality: 'professional counselor',
+        greeting_message: message || 'Hello! I\'m an AI counseling assistant. How can I help you today?',
+        system_prompt: 'You are a professional relationship counselor AI assistant.',
+        is_active: true
+      };
+
+      await axios.post(`${API}/phone/assistant/config`, config);
+      toast.success('Voice assistant configured successfully!');
+      fetchAssistantConfig();
+    } catch (error) {
+      console.error('Error configuring assistant:', error);
+      toast.error('Failed to configure voice assistant');
+    }
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <PhoneCall className="w-6 h-6 text-green-600" />
+            Phone Assistant with Voice Cloning
+          </DialogTitle>
+        </DialogHeader>
+
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="call" className="flex items-center gap-2">
+              <PhoneOutgoing className="w-4 h-4" />
+              Make Call
+            </TabsTrigger>
+            <TabsTrigger value="assistant" className="flex items-center gap-2">
+              <Settings className="w-4 h-4" />
+              Assistant Config
+            </TabsTrigger>
+            <TabsTrigger value="history" className="flex items-center gap-2">
+              <History className="w-4 h-4" />
+              Call History
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="call" className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Make AI Phone Call</h3>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium mb-2">Phone Number</label>
+                  <Input
+                    type="tel"
+                    placeholder="+1234567890"
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    className="w-full"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Voice Selection</label>
+                  <select 
+                    value={selectedVoice}
+                    onChange={(e) => setSelectedVoice(e.target.value)}
+                    className="w-full px-3 py-2 border rounded-md"
+                  >
+                    {availableVoices.map(voice => (
+                      <option key={voice.voice_id} value={voice.voice_id}>
+                        {voice.name} {voice.type === 'cloned' ? '(Your Cloned Voice)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Message to Deliver</label>
+                  <Textarea
+                    placeholder="Hi, this is an AI assistant calling on behalf of the counseling service..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    rows={4}
+                    className="w-full"
+                  />
+                </div>
+
+                <Button
+                  onClick={makePhoneCall}
+                  disabled={isLoading || !phoneNumber.trim() || !message.trim()}
+                  className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
+                >
+                  {isLoading ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+                      Making Call...
+                    </>
+                  ) : (
+                    <>
+                      <PhoneCall className="w-4 h-4 mr-2" />
+                      Make Phone Call
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="assistant" className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Configure Voice Assistant</h3>
+              <p className="text-gray-600 mb-4">
+                Set up your AI assistant to answer incoming calls using your cloned voice
+              </p>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium mb-2">Assistant Voice</label>
+                  <select 
+                    value={selectedVoice}
+                    onChange={(e) => setSelectedVoice(e.target.value)}
+                    className="w-full px-3 py-2 border rounded-md"
+                  >
+                    {availableVoices.map(voice => (
+                      <option key={voice.voice_id} value={voice.voice_id}>
+                        {voice.name} {voice.type === 'cloned' ? '(Your Cloned Voice)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Greeting Message</label>
+                  <Textarea
+                    placeholder="Hello! I'm an AI counseling assistant. How can I help you today?"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    rows={3}
+                    className="w-full"
+                  />
+                </div>
+
+                {assistantConfig && (
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-2">Current Configuration</h4>
+                    <p className="text-blue-600 text-sm">
+                      Voice: {availableVoices.find(v => v.voice_id === assistantConfig.voice_id)?.name || 'Default'}
+                    </p>
+                    <p className="text-blue-600 text-sm">
+                      Status: {assistantConfig.is_active ? 'Active' : 'Inactive'}
+                    </p>
+                  </div>
+                )}
+
+                <Button
+                  onClick={configureAssistant}
+                  className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
+                >
+                  <Settings className="w-4 h-4 mr-2" />
+                  Configure Assistant
+                </Button>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="history" className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Recent Phone Calls</h3>
+              
+              {callHistory.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  <Phone className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                  <p>No phone calls yet</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {callHistory.map((call, index) => (
+                    <div key={index} className="border rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          {call.direction === 'inbound' ? (
+                            <PhoneIncoming className="w-4 h-4 text-blue-500" />
+                          ) : (
+                            <PhoneOutgoing className="w-4 h-4 text-green-500" />
+                          )}
+                          <span className="font-medium">
+                            {call.direction === 'inbound' ? call.from_number : call.to_number}
+                          </span>
+                        </div>
+                        <Badge variant={call.status === 'completed' ? 'default' : 'secondary'}>
+                          {call.status}
+                        </Badge>
+                      </div>
+                      
+                      {call.message && (
+                        <p className="text-sm text-gray-600 mb-2">{call.message}</p>
+                      )}
+                      
+                      <div className="flex justify-between items-center text-xs text-gray-500">
+                        <span>{new Date(call.created_at).toLocaleString()}</span>
+                        {call.duration && <span>{call.duration}s</span>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </TabsContent>
+        </Tabs>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 // Main Dashboard Component
 const Dashboard = ({ currentUser, onSessionSelect }) => {
   const [sessions, setSessions] = useState([]);
