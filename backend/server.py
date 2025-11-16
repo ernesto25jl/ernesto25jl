@@ -115,6 +115,33 @@ class TTSResponse(BaseModel):
     text: str
     voice_id: str
 
+class PhoneCallRequest(BaseModel):
+    to_number: str
+    message: str
+    voice_id: Optional[str] = None
+    personality: Optional[str] = "professional counselor"
+
+class PhoneCallResponse(BaseModel):
+    call_sid: str
+    status: str
+    to_number: str
+    message: str
+
+class CallStatusUpdate(BaseModel):
+    call_sid: str
+    status: str
+    duration: Optional[int] = None
+    recording_url: Optional[str] = None
+
+class VoiceAssistantConfig(BaseModel):
+    user_id: str
+    voice_id: str
+    personality: str
+    greeting_message: str
+    system_prompt: str
+    phone_number: Optional[str] = None
+    is_active: bool = True
+
 class STTResponse(BaseModel):
     transcribed_text: str
     filename: str
