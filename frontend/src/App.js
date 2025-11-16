@@ -262,6 +262,13 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
             </div>
           )}
         </div>
+
+        {/* Phone Assistant Dialog */}
+        <PhoneAssistantDialog 
+          isOpen={showPhoneDialog}
+          onClose={() => setShowPhoneDialog(false)}
+          currentUser={currentUser}
+        />
       </div>
     </div>
   );
