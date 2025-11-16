@@ -477,9 +477,12 @@ async def get_available_voices():
             {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Dr. Emma (Professional Female)", "gender": "female", "type": "preset"},
         ]
         
-        # Try to add cloned voices from database
+        # Try to add cloned voices from database (optimized query)
         try:
-            cloned_voices = await db.cloned_voices.find().to_list(1000)
+            cloned_voices = await db.cloned_voices.find(
+                {},
+                {"voice_id": 1, "voice_name": 1, "_id": 0}  # Only fetch needed fields
+            ).limit(100).to_list(100)  # Reasonable limit
             for voice in cloned_voices:
                 voices.append({
                     "voice_id": voice["voice_id"],
