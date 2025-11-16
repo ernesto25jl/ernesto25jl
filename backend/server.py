@@ -196,7 +196,11 @@ async def create_session(session_data: SessionCreate):
 async def get_user_sessions(user_id: str):
     """Get all sessions for a user"""
     try:
-        sessions = await db.counseling_sessions.find({"user_id": user_id}).to_list(1000)
+        # Optimized query: exclude large messages array, limit results, sort by newest first
+        sessions = await db.counseling_sessions.find(
+            {"user_id": user_id},
+            {"messages": 0}  # Exclude messages array for performance
+        ).sort("created_at", -1).limit(50).to_list(50)
         return [CounselingSession(**parse_from_mongo(session)) for session in sessions]
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error fetching sessions: {str(e)}")
