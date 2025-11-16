@@ -850,8 +850,11 @@ async def get_voice_assistant_config(user_id: str):
 async def get_user_call_history(user_id: str):
     """Get call history for a user"""
     try:
-        # In a real app, you'd associate calls with user IDs
-        calls = await db.phone_calls.find().sort("created_at", -1).limit(50).to_list(50)
+        # Optimized query with proper filtering and projection
+        calls = await db.phone_calls.find(
+            {},  # In production, filter by user_id when implementing user association
+            {"call_sid": 1, "to_number": 1, "from_number": 1, "status": 1, "direction": 1, "created_at": 1, "duration": 1, "_id": 0}
+        ).sort("created_at", -1).limit(25).to_list(25)  # Reduced limit for performance
         return {"calls": [parse_from_mongo(call) for call in calls]}
         
     except Exception as e:
