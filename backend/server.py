@@ -36,7 +36,13 @@ db = client[os.environ['DB_NAME']]
 # Initialize LLM and Voice clients
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
 ELEVEN_LABS_API_KEY = os.environ.get('ELEVEN_LABS_API_KEY')
+TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID')
+TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN')
+TWILIO_PHONE_NUMBER = os.environ.get('TWILIO_PHONE_NUMBER')
+
 eleven_client = ElevenLabs(api_key=ELEVEN_LABS_API_KEY) if ELEVEN_LABS_API_KEY else None
+twilio_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN) if TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN else None
+request_validator = RequestValidator(TWILIO_AUTH_TOKEN) if TWILIO_AUTH_TOKEN else None
 
 # Create the main app without a prefix
 app = FastAPI(title="CoupleAI - Relationship Counseling Platform")
