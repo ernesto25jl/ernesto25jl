@@ -51,6 +51,7 @@ const API = `${BACKEND_URL}/api`;
 const Dashboard = ({ currentUser, onSessionSelect }) => {
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showPhoneDialog, setShowPhoneDialog] = useState(false);
 
   useEffect(() => {
     fetchSessions();
