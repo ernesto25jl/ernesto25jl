@@ -668,6 +668,221 @@ async def get_user_cloned_voices(user_id: str):
         logger.error(f"Error fetching cloned voices: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error fetching cloned voices: {str(e)}")
 
+@api_router.post("/phone/call/make", response_model=PhoneCallResponse)
+async def make_phone_call(call_request: PhoneCallRequest):
+    """Make an outbound phone call using cloned voice"""
+    try:
+        if not twilio_client:
+            raise HTTPException(status_code=503, detail="Twilio not configured")
+        
+        # Use provided voice or default
+        voice_id = call_request.voice_id or "21m00Tcm4TlVGMLaFGOy"
+        
+        # Generate TwiML for the call with voice message
+        twiml_response = VoiceResponse()
+        
+        # Use cloned voice to deliver the message
+        try:
+            if eleven_client and call_request.message:
+                # Generate speech using ElevenLabs
+                voice_settings = VoiceSettings(
+                    stability=0.7,
+                    similarity_boost=0.8,
+                    style=0.2,
+                    use_speaker_boost=True
+                )
+                
+                audio_generator = eleven_client.text_to_speech.convert(
+                    text=call_request.message,
+                    voice_id=voice_id,
+                    model_id="eleven_multilingual_v2",
+                    voice_settings=voice_settings
+                )
+                
+                # For now, use TwiML Say with the message
+                # In production, you'd host the generated audio and use Play
+                twiml_response.say(call_request.message, voice="alice")
+            else:
+                twiml_response.say(call_request.message, voice="alice")
+                
+        except Exception as voice_error:
+            logger.warning(f"Voice generation failed, using default: {str(voice_error)}")
+            twiml_response.say(call_request.message, voice="alice")
+        
+        # Make the call
+        call = twilio_client.calls.create(
+            from_=TWILIO_PHONE_NUMBER,
+            to=call_request.to_number,
+            twiml=str(twiml_response)
+        )
+        
+        # Save call record to database
+        call_record = {
+            "call_sid": call.sid,
+            "to_number": call_request.to_number,
+            "from_number": TWILIO_PHONE_NUMBER,
+            "message": call_request.message,
+            "voice_id": voice_id,
+            "personality": call_request.personality,
+            "status": "initiated",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        await db.phone_calls.insert_one(call_record)
+        
+        return PhoneCallResponse(
+            call_sid=call.sid,
+            status="initiated",
+            to_number=call_request.to_number,
+            message=call_request.message
+        )
+        
+    except Exception as e:
+        logger.error(f"Error making phone call: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error making phone call: {str(e)}")
+
+@api_router.post("/phone/webhook/incoming")
+async def handle_incoming_call(request: Request):
+    """Handle incoming phone calls"""
+    try:
+        # Get form data from Twilio
+        form_data = await request.form()
+        
+        # Validate Twilio signature if configured
+        if request_validator:
+            signature = request.headers.get("X-Twilio-Signature", "")
+            if not request_validator.validate(str(request.url), dict(form_data), signature):
+                raise HTTPException(status_code=403, detail="Invalid Twilio signature")
+        
+        # Extract call information
+        from_number = form_data.get('From')
+        to_number = form_data.get('To')
+        call_sid = form_data.get('CallSid')
+        
+        logger.info(f"Incoming call from {from_number} to {to_number}, CallSID: {call_sid}")
+        
+        # Create TwiML response for AI assistant
+        twiml_response = VoiceResponse()
+        
+        # Greeting message using cloned voice
+        greeting = "Hello! This is an AI assistant for relationship counseling support. I'm here to help you. How can I assist you today?"
+        
+        # For demo, use TwiML Say - in production you'd use generated audio
+        twiml_response.say(greeting, voice="alice")
+        
+        # Add capability for interactive conversation
+        # This would connect to a WebSocket for real-time AI conversation
+        # twiml_response.connect().stream(url="wss://your-domain.com/phone/stream")
+        
+        # Save incoming call record
+        call_record = {
+            "call_sid": call_sid,
+            "from_number": from_number,
+            "to_number": to_number,
+            "direction": "inbound",
+            "status": "answered",
+            "greeting": greeting,
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        await db.phone_calls.insert_one(call_record)
+        
+        # Return TwiML response
+        return Response(content=str(twiml_response), media_type="application/xml")
+        
+    except Exception as e:
+        logger.error(f"Error handling incoming call: {str(e)}")
+        # Return a simple error message to caller
+        error_response = VoiceResponse()
+        error_response.say("Sorry, there was an error. Please try again later.")
+        return Response(content=str(error_response), media_type="application/xml")
+
+@api_router.post("/phone/assistant/config")
+async def configure_voice_assistant(config: VoiceAssistantConfig):
+    """Configure AI voice assistant for answering calls"""
+    try:
+        # Save or update assistant configuration
+        config_dict = prepare_for_mongo(config.dict())
+        
+        # Update existing config or create new one
+        await db.voice_assistant_configs.update_one(
+            {"user_id": config.user_id},
+            {"$set": config_dict},
+            upsert=True
+        )
+        
+        return {"message": "Voice assistant configured successfully", "config": config}
+        
+    except Exception as e:
+        logger.error(f"Error configuring voice assistant: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error configuring assistant: {str(e)}")
+
+@api_router.get("/phone/assistant/config/{user_id}")
+async def get_voice_assistant_config(user_id: str):
+    """Get voice assistant configuration for a user"""
+    try:
+        config = await db.voice_assistant_configs.find_one({"user_id": user_id})
+        if not config:
+            # Return default configuration
+            return {
+                "user_id": user_id,
+                "voice_id": "21m00Tcm4TlVGMLaFGOy",
+                "personality": "professional counselor",
+                "greeting_message": "Hello! I'm an AI counseling assistant. How can I help you today?",
+                "system_prompt": "You are a professional relationship counselor AI assistant.",
+                "is_active": False
+            }
+        
+        return parse_from_mongo(config)
+        
+    except Exception as e:
+        logger.error(f"Error getting assistant config: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error getting config: {str(e)}")
+
+@api_router.get("/phone/calls/{user_id}")
+async def get_user_call_history(user_id: str):
+    """Get call history for a user"""
+    try:
+        # In a real app, you'd associate calls with user IDs
+        calls = await db.phone_calls.find().sort("created_at", -1).limit(50).to_list(50)
+        return {"calls": [parse_from_mongo(call) for call in calls]}
+        
+    except Exception as e:
+        logger.error(f"Error getting call history: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error getting call history: {str(e)}")
+
+@api_router.post("/phone/webhook/status")
+async def handle_call_status_update(request: Request):
+    """Handle call status updates from Twilio"""
+    try:
+        form_data = await request.form()
+        
+        call_sid = form_data.get('CallSid')
+        call_status = form_data.get('CallStatus')
+        call_duration = form_data.get('CallDuration')
+        
+        logger.info(f"Call status update: {call_sid} - {call_status}")
+        
+        # Update call record in database
+        update_data = {
+            "status": call_status,
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        if call_duration:
+            update_data["duration"] = int(call_duration)
+        
+        await db.phone_calls.update_one(
+            {"call_sid": call_sid},
+            {"$set": update_data}
+        )
+        
+        return {"message": "Status updated successfully"}
+        
+    except Exception as e:
+        logger.error(f"Error updating call status: {str(e)}")
+        return {"error": str(e)}
+
 # Include the router in the main app
 app.include_router(api_router)
 
