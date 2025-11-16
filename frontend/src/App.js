@@ -170,7 +170,7 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
           <Card 
             className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-blue-50/95 to-indigo-50/95 backdrop-blur-sm"
             onClick={() => createSession('general_counseling', 'Counseling Session')}
