@@ -37,7 +37,11 @@ import {
   User,
   Waves,
   Settings,
-  Plus
+  Plus,
+  PhoneCall,
+  PhoneIncoming,
+  PhoneOutgoing,
+  History
 } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
