@@ -481,7 +481,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                     </div>
                   </div>
                   
-                  {/* Quick Actions - Green Glass Style */}
+                  {/* Quick Actions - Compact */}
                   <div className="flex gap-1 justify-center mt-1">
                     <Button 
                       onClick={deleteDigit}
