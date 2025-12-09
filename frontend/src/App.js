@@ -182,7 +182,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                     placeholder="+1234567890"
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
-                    className="w-full"
+                    className="w-full h-12 text-base md:text-sm"
                   />
                 </div>
 
