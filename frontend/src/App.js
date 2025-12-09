@@ -383,15 +383,15 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* Voice & Message Settings */}
-              <Card className="bg-white shadow-lg">
-                <CardContent className="p-6 space-y-4">
+              {/* Voice & Message Settings - Compact */}
+              <Card className="bg-white shadow-sm">
+                <CardContent className="p-3 space-y-3">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">AI Voice</label>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">AI Voice</label>
                     <select 
                       value={selectedVoice}
                       onChange={(e) => setSelectedVoice(e.target.value)}
-                      className="w-full px-4 py-3 h-12 border rounded-lg text-base focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      className="w-full px-3 py-2 h-9 text-sm border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     >
                       {availableVoices.map(voice => (
                         <option key={voice.voice_id} value={voice.voice_id}>
@@ -402,13 +402,13 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Message Script</label>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Message Script</label>
                     <Textarea
-                      placeholder="Hi! I'm calling on behalf of our relationship counseling service. How are you doing today?"
+                      placeholder="Hi! I'm calling on behalf of our relationship counseling service..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      rows={3}
-                      className="w-full text-base p-4 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
+                      rows={2}
+                      className="w-full text-sm p-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
                     />
                   </div>
                 </CardContent>
