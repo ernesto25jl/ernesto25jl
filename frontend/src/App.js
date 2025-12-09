@@ -395,50 +395,60 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             </div>
           )}
 
-          <TabsContent value="history" className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Recent Phone Calls</h3>
-              
-              {callHistory.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
-                  <Phone className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                  <p>No phone calls yet</p>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {callHistory.map((call, index) => (
-                    <div key={index} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          {call.direction === 'inbound' ? (
-                            <PhoneIncoming className="w-4 h-4 text-blue-500" />
-                          ) : (
-                            <PhoneOutgoing className="w-4 h-4 text-green-500" />
-                          )}
-                          <span className="font-medium">
-                            {call.direction === 'inbound' ? call.from_number : call.to_number}
-                          </span>
-                        </div>
-                        <Badge variant={call.status === 'completed' ? 'default' : 'secondary'}>
-                          {call.status}
-                        </Badge>
-                      </div>
-                      
-                      {call.message && (
-                        <p className="text-sm text-gray-600 mb-2">{call.message}</p>
-                      )}
-                      
-                      <div className="flex justify-between items-center text-xs text-gray-500">
-                        <span>{new Date(call.created_at).toLocaleString()}</span>
-                        {call.duration && <span>{call.duration}s</span>}
-                      </div>
+          {activeView === 'history' && (
+            <div className="p-4 space-y-6">
+              <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 shadow-lg">
+                <CardContent className="p-6">
+                  <div className="text-center mb-6">
+                    <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-full w-fit mx-auto mb-4">
+                      <History className="w-6 h-6 text-white" />
                     </div>
-                  ))}
-                </div>
-              )}
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">Call History</h3>
+                    <p className="text-gray-600">Review your recent phone calls</p>
+                  </div>
+                  
+                  {callHistory.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      <Phone className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                      <p>No phone calls yet</p>
+                      <p className="text-sm mt-2">Your call history will appear here</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {callHistory.map((call, index) => (
+                        <div key={index} className="bg-white/80 border border-blue-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              {call.direction === 'inbound' ? (
+                                <PhoneIncoming className="w-4 h-4 text-blue-500" />
+                              ) : (
+                                <PhoneOutgoing className="w-4 h-4 text-green-500" />
+                              )}
+                              <span className="font-medium">
+                                {call.direction === 'inbound' ? call.from_number : call.to_number}
+                              </span>
+                            </div>
+                            <Badge variant={call.status === 'completed' ? 'default' : 'secondary'}>
+                              {call.status}
+                            </Badge>
+                          </div>
+                          
+                          {call.message && (
+                            <p className="text-sm text-gray-600 mb-2 bg-gray-50 p-2 rounded">{call.message}</p>
+                          )}
+                          
+                          <div className="flex justify-between items-center text-xs text-gray-500">
+                            <span>{new Date(call.created_at).toLocaleString()}</span>
+                            {call.duration && <span>{call.duration}s</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
             </div>
-          </TabsContent>
-        </Tabs>
+          )}
       </DialogContent>
     </Dialog>
   );
