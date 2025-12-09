@@ -278,7 +278,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
         className="mobile-dialog-content bg-gradient-to-br from-slate-50 to-blue-50"
         style={{
           position: 'fixed',
-          left: `${position.x}px`,
+          left: `${Math.max(52, position.x)}px`,  // Ensure minimum 52px from left edge
           top: `${position.y}px`,
           transform: 'none',
           margin: 0,
