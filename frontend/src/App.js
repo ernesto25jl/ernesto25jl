@@ -217,7 +217,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
         </div>
 
           {activeView === 'dialer' && (
-            <div className="p-4 space-y-6">
+            <div className="p-4 space-y-6 pb-48 md:pb-40">
               {/* Phone Number Display */}
               <Card className="bg-white shadow-lg">
                 <CardContent className="p-6">
