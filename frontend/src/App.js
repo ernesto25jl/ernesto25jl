@@ -532,6 +532,27 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
+              {/* Call Button - Prominent */}
+              <div className="flex justify-center pt-2">
+                <Button
+                  onClick={makePhoneCall}
+                  disabled={!phoneNumber || isLoading}
+                  className="h-12 px-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-sm rounded-xl shadow-lg"
+                >
+                  {isLoading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                      Calling...
+                    </>
+                  ) : (
+                    <>
+                      <Phone className="w-4 h-4 mr-2" />
+                      Make Call
+                    </>
+                  )}
+                </Button>
+              </div>
+
               {/* Voice & Message Settings - Compact */}
               <Card className="bg-white shadow-sm">
                 <CardContent className="p-3 space-y-3">
