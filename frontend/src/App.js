@@ -888,9 +888,21 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
         <div>
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-gray-900">Recent Sessions</h2>
-            <Badge variant="outline" className="px-3 py-1">
-              {sessions.length} total sessions
-            </Badge>
+            <div className="flex items-center gap-3">
+              <Badge variant="outline" className="px-3 py-1">
+                {sessions.length} total sessions
+              </Badge>
+              {sessions.length > 0 && (
+                <Button 
+                  onClick={clearAllSessions}
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-3 text-xs text-red-600 hover:text-red-700 hover:bg-red-50"
+                >
+                  Clear All Sessions
+                </Button>
+              )}
+            </div>
           </div>
           
           {sessions.length === 0 ? (
