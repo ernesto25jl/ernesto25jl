@@ -75,14 +75,25 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
       const dialogWidth = isMobile ? 250 : 350;
       const dialogHeight = isMobile ? 450 : 500;
       
-      // Force bottom right corner positioning
-      const rightX = window.innerWidth - dialogWidth - 10;  // 10px from right edge
-      const bottomY = window.innerHeight - dialogHeight - 10;  // 10px from bottom
-      
-      setPosition({
-        x: Math.max(window.innerWidth - dialogWidth - 15, rightX),
-        y: Math.max(window.innerHeight - dialogHeight - 15, bottomY)
-      });
+      if (isMobile) {
+        // Mobile: Push further down and right (closer to edges)
+        const rightX = window.innerWidth - dialogWidth - 5;  // Only 5px from right edge
+        const bottomY = window.innerHeight - dialogHeight - 5;  // Only 5px from bottom
+        
+        setPosition({
+          x: Math.max(window.innerWidth - dialogWidth - 8, rightX),
+          y: Math.max(window.innerHeight - dialogHeight - 8, bottomY)
+        });
+      } else {
+        // Desktop: Keep more conservative positioning
+        const rightX = window.innerWidth - dialogWidth - 15;
+        const bottomY = window.innerHeight - dialogHeight - 15;
+        
+        setPosition({
+          x: Math.max(window.innerWidth - dialogWidth - 20, rightX),
+          y: Math.max(window.innerHeight - dialogHeight - 20, bottomY)
+        });
+      }
     }
   }, [isOpen, position]);
 
