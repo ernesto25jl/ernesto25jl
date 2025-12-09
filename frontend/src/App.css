@@ -292,10 +292,6 @@ h1, h2, h3, h4, h5, h6 {
     max-height: 85vh !important;
     border-radius: 20px !important;
     overflow-y: auto !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
   }
 }
 
