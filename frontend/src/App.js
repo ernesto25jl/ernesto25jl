@@ -532,8 +532,46 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                           
                           <div className="flex justify-between items-center text-xs text-gray-500">
                             <span>{new Date(call.created_at).toLocaleString()}</span>
-                            {call.duration && <span>{call.duration}s</span>}
+                            <div className="flex items-center gap-2">
+                              {call.duration && <span>{call.duration}s</span>}
+                              {call.recording_url && (
+                                <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                                  🎙️ Recorded
+                                </Badge>
+                              )}
+                            </div>
                           </div>
+                          
+                          {/* Recording Controls */}
+                          {call.recording_url && (
+                            <div className="mt-2 pt-2 border-t border-gray-200">
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs text-gray-600">
+                                  Recording ({call.recording_duration}s)
+                                </span>
+                                <div className="flex gap-1">
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    className="h-7 px-2 text-xs"
+                                    onClick={() => window.open(call.recording_url, '_blank')}
+                                  >
+                                    <ExternalLink className="w-3 h-3 mr-1" />
+                                    Play
+                                  </Button>
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    className="h-7 px-2 text-xs"
+                                    onClick={() => navigator.clipboard.writeText(call.recording_url)}
+                                  >
+                                    <Copy className="w-3 h-3 mr-1" />
+                                    Copy URL
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
