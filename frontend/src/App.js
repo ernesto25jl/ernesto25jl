@@ -359,23 +359,23 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                     </div>
                   </div>
                   
-                  {/* Quick Actions - Compact */}
+                  {/* Quick Actions - Ultra Compact */}
                   <div className="flex gap-1 justify-center mt-1">
                     <Button 
                       onClick={deleteDigit}
                       variant="outline" 
                       size="sm"
                       disabled={!phoneNumber}
-                      className="h-7 px-2 text-xs"
+                      className="h-6 px-1.5 text-xs"
                     >
-                      <span className="text-sm">⌫</span>
+                      <span className="text-xs">⌫</span>
                     </Button>
                     <Button 
                       onClick={clearNumber}
                       variant="outline" 
                       size="sm"
                       disabled={!phoneNumber}
-                      className="h-7 px-2 text-xs"
+                      className="h-6 px-1.5 text-xs"
                     >
                       Clear
                     </Button>
