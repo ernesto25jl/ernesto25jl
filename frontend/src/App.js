@@ -376,8 +376,8 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* Stylish Number Pad - Fully Visible on Mobile */}
-              <div className="stylish-card rounded-2xl p-3 ml-20">
+              {/* Stylish Number Pad - Optimized Position with ml-30 */}
+              <div className="stylish-card rounded-2xl p-3 ml-30">
                 <div className="grid grid-cols-3 gap-1 w-full max-w-[150px]">
                   {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((digit) => (
                     <Button
