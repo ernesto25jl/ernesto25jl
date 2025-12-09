@@ -358,13 +358,13 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
           {activeView === 'dialer' && (
             <div className="p-2 space-y-2 pb-4 overflow-y-auto max-h-[60vh]">
-              {/* Phone Number Display - Ultra Compact */}
-              <div className="stylish-card rounded-lg">
+              {/* Phone Number Display - Custom Styled Compact */}
+              <div className="bg-gradient-to-r from-white/90 to-slate-50/90 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
                 <div className="p-1.5">
                   <div className="text-center">
-                    <label className="text-xs font-medium text-gray-600 mb-1 block">Phone Number</label>
-                    <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-1.5 min-h-[32px] flex items-center justify-center">
-                      <span className="text-xs font-mono text-gray-900 md:text-lg">
+                    <label className="text-xs font-semibold text-gray-700 mb-1 block">Phone Number</label>
+                    <div className="bg-gradient-to-r from-gray-50/90 to-blue-50/90 rounded-md p-1.5 min-h-[28px] flex items-center justify-center border border-gray-200/50">
+                      <span className="text-sm font-mono font-bold text-gray-900 md:text-lg">
                         {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number...'}
                       </span>
                     </div>
