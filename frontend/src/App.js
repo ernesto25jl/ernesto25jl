@@ -589,22 +589,17 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             </Button>
           </div>
 
-          {/* Call Status Text */}
-          <div className="text-center mt-4">
-            <p className="text-white text-sm font-medium">
+          {/* Compact Status */}
+          <div className="text-center mt-2">
+            <p className="text-white text-xs font-medium">
               {isLoading ? (
-                <span className="animate-pulse">Connecting call...</span>
-              ) : phoneNumber.trim() && message.trim() ? (
-                'Ready to call'
+                <span className="animate-pulse">Calling...</span>
+              ) : phoneNumber.trim() ? (
+                <span className="text-green-300">Ready</span>
               ) : (
-                'Enter phone number and message'
+                'Enter number'
               )}
             </p>
-            {!isLoading && phoneNumber.trim() && message.trim() && (
-              <p className="text-green-300 text-xs mt-1 animate-pulse">
-                Tap green button to start AI call
-              </p>
-            )}
           </div>
         </div>
       </DialogContent>
