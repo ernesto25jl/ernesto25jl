@@ -283,15 +283,19 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Mobile override - ultra mini for extreme bottom right */
+/* Mobile override - compact panel with bigger buttons */
 @media (max-width: 767px) {
   [data-radix-dialog-content] {
-    width: 220px !important;
+    width: 230px !important;
     height: auto !important;
-    max-width: 220px !important;
-    max-height: 380px !important;
-    border-radius: 16px !important;
+    max-width: 230px !important;
+    max-height: 400px !important;
+    border-radius: 20px !important;
     overflow-y: auto !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.90)) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
   }
 }
 
