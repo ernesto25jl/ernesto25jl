@@ -351,11 +351,14 @@ class CoupleAITester:
     def test_recording_webhook(self):
         """Test recording webhook endpoint with simulated Twilio data"""
         try:
+            # Use the existing call SID or a test one
+            call_sid = getattr(self, 'call_sid', 'CAc92f73da3a8efbdf8524356f0a1fd0e7')
+            
             # Simulate Twilio recording webhook data
             webhook_data = {
-                "CallSid": getattr(self, 'call_sid', 'test_call_sid_123'),
-                "RecordingSid": "test_recording_sid_456",
-                "RecordingUrl": "https://api.twilio.com/2010-04-01/Accounts/test/Recordings/test_recording_sid_456",
+                "CallSid": call_sid,
+                "RecordingSid": "RE_test_recording_sid_456",
+                "RecordingUrl": "https://api.twilio.com/2010-04-01/Accounts/test/Recordings/RE_test_recording_sid_456",
                 "RecordingStatus": "completed",
                 "RecordingDuration": "45"
             }
@@ -368,7 +371,7 @@ class CoupleAITester:
             success = response.status_code == 200
             
             if success:
-                details = f"Webhook processed successfully"
+                details = f"Webhook processed for call {call_sid}"
             else:
                 details = f"Status: {response.status_code}"
             
