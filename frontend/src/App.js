@@ -281,7 +281,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
                 <Button
                   onClick={configureAssistant}
-                  className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
+                  className="w-full h-12 text-base bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
                 >
                   <Settings className="w-4 h-4 mr-2" />
                   Configure Assistant
