@@ -283,16 +283,16 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Mobile override - compact panel with bigger buttons */
+/* Mobile override - 180px compact panel with green glass effect */
 @media (max-width: 767px) {
   [data-radix-dialog-content] {
-    width: 230px !important;
+    width: 180px !important;
     height: auto !important;
-    max-width: 230px !important;
+    max-width: 180px !important;
     max-height: 400px !important;
     border-radius: 20px !important;
     overflow-y: auto !important;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.90)) !important;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 197, 94, 0.2)) !important;
     backdrop-filter: blur(20px) !important;
     border: 1px solid rgba(255, 255, 255, 0.3) !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
