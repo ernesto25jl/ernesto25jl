@@ -59,11 +59,23 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   const [assistantConfig, setAssistantConfig] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   
-  // Draggable functionality
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  // Draggable functionality - Start centered
+  const [position, setPosition] = useState({ x: -1, y: -1 }); // -1 means center initially
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const dialogRef = useRef(null);
+
+  // Center dialog when first opened
+  useEffect(() => {
+    if (isOpen && position.x === -1 && position.y === -1) {
+      const centerX = (window.innerWidth - 350) / 2; // 350 is dialog width
+      const centerY = (window.innerHeight - 500) / 2; // 500 is dialog height
+      setPosition({
+        x: Math.max(10, centerX),
+        y: Math.max(10, centerY)
+      });
+    }
+  }, [isOpen, position]);
 
   useEffect(() => {
     if (isOpen) {
