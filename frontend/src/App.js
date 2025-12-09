@@ -473,7 +473,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
               <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
                 <div className="p-1.5">
                   <div className="text-center">
-                    <label className="text-xs font-semibold text-pink-600 mb-1 block" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}>Phone Number</label>
+                    {/* Phone Number label removed for cleaner UI */}
                     <div className="bg-gradient-to-r from-white/80 to-green-50/80 rounded-md p-1.5 min-h-[28px] flex items-center justify-center border border-green-200/50">
                       <span className="text-sm font-mono font-bold text-pink-600 md:text-lg" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.3)'}}>
                         {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number...'}
