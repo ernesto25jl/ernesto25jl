@@ -807,6 +807,24 @@ async def handle_incoming_call(request: Request):
         error_response.say("Sorry, there was an error. Please try again later.")
         return Response(content=str(error_response), media_type="application/xml")
 
+@api_router.delete("/phone/calls/clear")
+async def clear_call_history():
+    """Clear all call history"""
+    try:
+        # Delete all phone call records
+        result = await db.phone_calls.delete_many({})
+        
+        logger.info(f"Cleared {result.deleted_count} call records")
+        
+        return {
+            "message": "Call history cleared successfully",
+            "deleted_count": result.deleted_count
+        }
+        
+    except Exception as e:
+        logger.error(f"Error clearing call history: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error clearing call history: {str(e)}")
+
 @api_router.post("/phone/recording-webhook")
 async def handle_recording_webhook(request: Request):
     """Handle Twilio recording status callbacks"""
