@@ -386,7 +386,7 @@ class CoupleAITester:
     def test_get_call_recording(self):
         """Test retrieving recording information for a specific call"""
         try:
-            call_sid = getattr(self, 'call_sid', 'test_call_sid_123')
+            call_sid = getattr(self, 'call_sid', 'CAc92f73da3a8efbdf8524356f0a1fd0e7')
             
             response = requests.get(f"{self.api_url}/phone/recording/{call_sid}", timeout=10)
             success = response.status_code == 200
@@ -395,14 +395,17 @@ class CoupleAITester:
                 recording_data = response.json()
                 recording_url = recording_data.get("recording_url", "")
                 recording_status = recording_data.get("recording_status", "")
-                details = f"Recording Status: {recording_status}"
+                details = f"Call found, Recording Status: {recording_status or 'None'}"
                 if recording_url:
                     details += f", URL available: {bool(recording_url)}"
+                else:
+                    details += ", No recording URL (expected if recording not completed)"
             else:
                 details = f"Status: {response.status_code}"
                 # If 404, it might be because call doesn't exist yet
                 if response.status_code == 404:
-                    details += " (Call not found - expected for test data)"
+                    details += " (Call not found)"
+                    success = False  # This should be a failure if call doesn't exist
             
             self.log_test("Recording Retrieval API", success, details, 
                         response.json() if success else response.text)
