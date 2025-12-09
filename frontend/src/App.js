@@ -141,23 +141,49 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     }
   };
 
+  const addDigit = (digit) => {
+    setPhoneNumber(prev => prev + digit);
+  };
+
+  const deleteDigit = () => {
+    setPhoneNumber(prev => prev.slice(0, -1));
+  };
+
+  const clearNumber = () => {
+    setPhoneNumber('');
+  };
+
+  const formatPhoneNumber = (number) => {
+    const cleaned = number.replace(/\D/g, '');
+    if (cleaned.length >= 10) {
+      return `(${cleaned.slice(0, 3)}) ${cleaned.slice(3, 6)}-${cleaned.slice(6, 10)}`;
+    }
+    return cleaned;
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="mobile-dialog-content">
-        <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b md:block md:border-b-0">
-          <DialogTitle className="flex items-center gap-2 text-lg md:text-xl">
-            <PhoneCall className="w-5 h-5 md:w-6 md:h-6 text-green-600" />
-            <span className="text-base md:text-lg">Phone Assistant</span>
-          </DialogTitle>
+      <DialogContent className="mobile-dialog-content bg-gradient-to-br from-slate-50 to-blue-50">
+        {/* Modern Phone Header */}
+        <div className="flex items-center justify-between p-4 bg-white rounded-t-lg shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-2 rounded-full">
+              <PhoneCall className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-gray-900">AI Phone Assistant</h2>
+              <p className="text-sm text-gray-500">Smart calling with your voice</p>
+            </div>
+          </div>
           <Button 
             onClick={onClose}
             variant="ghost"
             size="sm"
-            className="md:hidden h-10 w-10 p-0 rounded-full"
+            className="h-10 w-10 p-0 rounded-full hover:bg-gray-100"
           >
-            <Plus className="w-5 h-5 rotate-45" />
+            <Plus className="w-5 h-5 rotate-45 text-gray-600" />
           </Button>
-        </DialogHeader>
+        </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mt-4">
           <TabsList className="grid w-full grid-cols-3 h-12 mb-6">
