@@ -302,30 +302,30 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           </Button>
         </div>
 
-        {/* Stylish Navigation Pills */}
-        <div className="flex gap-1 p-3 bg-transparent">
+        {/* Stylish Navigation Pills - Compact */}
+        <div className="flex gap-1 p-2 bg-transparent">
           <Button
             onClick={() => setActiveView('dialer')}
             size="sm"
-            className={`flex-1 h-8 text-xs nav-pill ${activeView === 'dialer' ? 'nav-pill active text-white' : 'text-gray-700'}`}
+            className={`flex-1 h-7 text-xs nav-pill ${activeView === 'dialer' ? 'nav-pill active text-white' : 'text-gray-700'}`}
           >
-            <PhoneCall className="w-3 h-3 mr-1" />
+            <PhoneCall className="w-2.5 h-2.5 mr-1" />
             Dial
           </Button>
           <Button
             onClick={() => setActiveView('voice')}
             size="sm"
-            className={`flex-1 h-8 text-xs nav-pill ${activeView === 'voice' ? 'nav-pill active text-white' : 'text-gray-700'}`}
+            className={`flex-1 h-7 text-xs nav-pill ${activeView === 'voice' ? 'nav-pill active text-white' : 'text-gray-700'}`}
           >
-            <User className="w-3 h-3 mr-1" />
+            <User className="w-2.5 h-2.5 mr-1" />
             Voice
           </Button>
           <Button
             onClick={() => setActiveView('history')}
             size="sm"
-            className={`flex-1 h-8 text-xs nav-pill ${activeView === 'history' ? 'nav-pill active text-white' : 'text-gray-700'}`}
+            className={`flex-1 h-7 text-xs nav-pill ${activeView === 'history' ? 'nav-pill active text-white' : 'text-gray-700'}`}
           >
-            <History className="w-3 h-3 mr-1" />
+            <History className="w-2.5 h-2.5 mr-1" />
             Log
           </Button>
         </div>
