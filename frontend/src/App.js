@@ -381,14 +381,15 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                     </div>
                   </div>
                   
-                  {/* Quick Actions - Styled Compact */}
+                  {/* Quick Actions - Green Glass Style */}
                   <div className="flex gap-1 justify-center mt-1">
                     <Button 
                       onClick={deleteDigit}
                       variant="outline" 
                       size="sm"
                       disabled={!phoneNumber}
-                      className="h-6 px-1.5 text-xs bg-white/70 hover:bg-white/90 border-gray-300/50"
+                      className="h-6 px-1.5 text-xs bg-white/70 hover:bg-white/90 border-green-300/50 text-pink-600 font-semibold"
+                      style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}
                     >
                       <span className="text-xs">⌫</span>
                     </Button>
@@ -397,7 +398,8 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                       variant="outline" 
                       size="sm"
                       disabled={!phoneNumber}
-                      className="h-6 px-1.5 text-xs bg-white/70 hover:bg-white/90 border-gray-300/50"
+                      className="h-6 px-1.5 text-xs bg-white/70 hover:bg-white/90 border-green-300/50 text-pink-600 font-semibold"
+                      style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}
                     >
                       Clear
                     </Button>
