@@ -264,19 +264,29 @@ h1, h2, h3, h4, h5, h6 {
 /* Desktop override */
 @media (min-width: 768px) {
   [data-radix-dialog-overlay] {
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 20px !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
   }
   
   [data-radix-dialog-content] {
-    width: 90vw !important;
-    height: auto !important;
-    max-width: 900px !important;
-    max-height: 90vh !important;
-    border-radius: 12px !important;
+    width: 400px !important;
+    height: 600px !important;
+    max-width: 400px !important;
+    max-height: 600px !important;
+    border-radius: 16px !important;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
-    border: 1px solid #e5e7eb !important;
+    border: 2px solid #e5e7eb !important;
+  }
+}
+
+/* Mobile override for draggable */
+@media (max-width: 767px) {
+  [data-radix-dialog-content] {
+    width: 95vw !important;
+    height: 85vh !important;
+    max-width: 95vw !important;
+    max-height: 85vh !important;
   }
 }
 
