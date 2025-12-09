@@ -431,6 +431,77 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
               </Card>
             </div>
           )}
+        {/* Stylish Bottom Call Section - Fixed to Bottom */}
+        <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 via-gray-800 to-transparent p-6 pt-12 md:absolute md:bottom-0 md:left-0 md:right-0">
+          {/* Phone Number Display */}
+          <div className="bg-black/20 backdrop-blur-sm rounded-2xl p-4 mb-4 border border-white/10">
+            <div className="text-center">
+              <p className="text-xs text-gray-400 mb-1">Calling</p>
+              <p className="text-xl font-mono text-white">
+                {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number to call'}
+              </p>
+              <p className="text-xs text-gray-300 mt-1">
+                Voice: {availableVoices.find(v => v.voice_id === selectedVoice)?.name || 'AI Voice'}
+              </p>
+            </div>
+          </div>
+
+          {/* Call Actions */}
+          <div className="flex items-center justify-center gap-6">
+            {/* Decline/Cancel Button */}
+            <Button
+              onClick={onClose}
+              className="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 shadow-2xl border-4 border-white/20 transition-all duration-300 hover:scale-105"
+              disabled={isLoading}
+            >
+              <Plus className="w-6 h-6 rotate-45 text-white" />
+            </Button>
+
+            {/* Main Call Button */}
+            <Button
+              onClick={makePhoneCall}
+              disabled={isLoading || !phoneNumber.trim() || !message.trim()}
+              className={`w-20 h-20 rounded-full shadow-2xl border-4 border-white/30 transition-all duration-300 hover:scale-105 ${
+                isLoading 
+                  ? 'bg-yellow-500 hover:bg-yellow-600 animate-pulse' 
+                  : 'bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700'
+              }`}
+            >
+              {isLoading ? (
+                <div className="animate-spin rounded-full h-8 w-8 border-4 border-white border-t-transparent" />
+              ) : (
+                <PhoneCall className="w-8 h-8 text-white" />
+              )}
+            </Button>
+
+            {/* Settings Button */}
+            <Button
+              onClick={() => setActiveView('voice')}
+              className="w-16 h-16 rounded-full bg-blue-500 hover:bg-blue-600 shadow-2xl border-4 border-white/20 transition-all duration-300 hover:scale-105"
+              disabled={isLoading}
+            >
+              <Settings className="w-6 h-6 text-white" />
+            </Button>
+          </div>
+
+          {/* Call Status Text */}
+          <div className="text-center mt-4">
+            <p className="text-white text-sm font-medium">
+              {isLoading ? (
+                <span className="animate-pulse">Connecting call...</span>
+              ) : phoneNumber.trim() && message.trim() ? (
+                'Ready to call'
+              ) : (
+                'Enter phone number and message'
+              )}
+            </p>
+            {!isLoading && phoneNumber.trim() && message.trim() && (
+              <p className="text-green-300 text-xs mt-1 animate-pulse">
+                Tap green button to start AI call
+              </p>
+            )}
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   );
