@@ -152,18 +152,21 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
         </DialogHeader>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="call" className="flex items-center gap-2">
-              <PhoneOutgoing className="w-4 h-4" />
-              Make Call
+          <TabsList className="grid w-full grid-cols-3 h-12 md:h-10">
+            <TabsTrigger value="call" className="flex items-center gap-1 text-xs md:text-sm px-2 md:px-4">
+              <PhoneOutgoing className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Make Call</span>
+              <span className="sm:hidden">Call</span>
             </TabsTrigger>
-            <TabsTrigger value="assistant" className="flex items-center gap-2">
-              <Settings className="w-4 h-4" />
-              Assistant Config
+            <TabsTrigger value="assistant" className="flex items-center gap-1 text-xs md:text-sm px-2 md:px-4">
+              <Settings className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Assistant Config</span>
+              <span className="sm:hidden">Config</span>
             </TabsTrigger>
-            <TabsTrigger value="history" className="flex items-center gap-2">
-              <History className="w-4 h-4" />
-              Call History
+            <TabsTrigger value="history" className="flex items-center gap-1 text-xs md:text-sm px-2 md:px-4">
+              <History className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Call History</span>
+              <span className="sm:hidden">History</span>
             </TabsTrigger>
           </TabsList>
 
