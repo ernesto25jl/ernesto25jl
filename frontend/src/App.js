@@ -303,26 +303,8 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </CardContent>
               </Card>
 
-              {/* Call Button */}
-              <div className="flex gap-3">
-                <Button
-                  onClick={makePhoneCall}
-                  disabled={isLoading || !phoneNumber.trim() || !message.trim()}
-                  className="flex-1 h-16 text-lg font-semibold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 shadow-lg"
-                >
-                  {isLoading ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3" />
-                      Calling...
-                    </>
-                  ) : (
-                    <>
-                      <PhoneCall className="w-5 h-5 mr-3" />
-                      Start AI Call
-                    </>
-                  )}
-                </Button>
-              </div>
+              {/* Spacer to push call button to bottom */}
+              <div className="flex-1"></div>
             </div>
           )}
 
