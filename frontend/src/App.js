@@ -61,6 +61,15 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   const [assistantConfig, setAssistantConfig] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   
+  // Voice recording state
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingTime, setRecordingTime] = useState(0);
+  const [recordedAudio, setRecordedAudio] = useState(null);
+  const [isProcessingVoice, setIsProcessingVoice] = useState(false);
+  const recordingTimerRef = useRef(null);
+  const mediaRecorderRef = useRef(null);
+  const audioChunksRef = useRef([]);
+  
   // Draggable functionality - Start centered
   const [position, setPosition] = useState({ x: -1, y: -1 }); // -1 means center initially
   const [isDragging, setIsDragging] = useState(false);
