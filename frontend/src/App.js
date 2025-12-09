@@ -461,10 +461,12 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             <Button
               onClick={makePhoneCall}
               disabled={isLoading || !phoneNumber.trim() || !message.trim()}
-              className={`w-20 h-20 rounded-full shadow-2xl border-4 border-white/30 transition-all duration-300 hover:scale-105 ${
+              className={`w-20 h-20 rounded-full shadow-2xl border-4 border-white/30 transition-all duration-300 hover:scale-105 call-button-ripple ${
                 isLoading 
                   ? 'bg-yellow-500 hover:bg-yellow-600 animate-pulse' 
-                  : 'bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700'
+                  : !phoneNumber.trim() || !message.trim()
+                  ? 'bg-gray-500 cursor-not-allowed'
+                  : 'bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700 call-button-glow'
               }`}
             >
               {isLoading ? (
