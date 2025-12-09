@@ -216,68 +216,115 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           </Button>
         </div>
 
-          <TabsContent value="call" className="space-y-4 md:space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-3 md:mb-4">Make AI Phone Call</h3>
-              
-              <div className="space-y-3 md:space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Phone Number</label>
-                  <Input
-                    type="tel"
-                    placeholder="+1234567890"
-                    value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
-                    className="w-full h-12 text-base md:text-sm"
-                  />
-                </div>
+          {activeView === 'dialer' && (
+            <div className="p-4 space-y-6">
+              {/* Phone Number Display */}
+              <Card className="bg-white shadow-lg">
+                <CardContent className="p-6">
+                  <div className="text-center mb-4">
+                    <label className="text-sm font-medium text-gray-600 mb-2 block">Phone Number</label>
+                    <div className="bg-gray-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center">
+                      <span className="text-2xl font-mono text-gray-900">
+                        {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number...'}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {/* Quick Actions */}
+                  <div className="flex gap-2 justify-center">
+                    <Button 
+                      onClick={deleteDigit}
+                      variant="outline" 
+                      size="sm"
+                      disabled={!phoneNumber}
+                      className="h-10 px-4"
+                    >
+                      <span className="text-lg">⌫</span>
+                    </Button>
+                    <Button 
+                      onClick={clearNumber}
+                      variant="outline" 
+                      size="sm"
+                      disabled={!phoneNumber}
+                      className="h-10 px-4"
+                    >
+                      Clear
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2">Voice Selection</label>
-                  <select 
-                    value={selectedVoice}
-                    onChange={(e) => setSelectedVoice(e.target.value)}
-                    className="w-full px-4 py-3 h-12 border rounded-md text-base md:text-sm"
-                  >
-                    {availableVoices.map(voice => (
-                      <option key={voice.voice_id} value={voice.voice_id}>
-                        {voice.name} {voice.type === 'cloned' ? '(Your Cloned Voice)' : ''}
-                      </option>
+              {/* Number Pad */}
+              <Card className="bg-white shadow-lg">
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-3 gap-4">
+                    {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((digit) => (
+                      <Button
+                        key={digit}
+                        onClick={() => addDigit(digit)}
+                        variant="outline"
+                        className="h-14 text-xl font-semibold hover:bg-green-50 hover:border-green-300 transition-colors"
+                      >
+                        {digit}
+                      </Button>
                     ))}
-                  </select>
-                </div>
+                  </div>
+                </CardContent>
+              </Card>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2">Message to Deliver</label>
-                  <Textarea
-                    placeholder="Hi, this is an AI assistant calling on behalf of the counseling service..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    rows={4}
-                    className="w-full min-h-[96px] text-base md:text-sm p-4"
-                  />
-                </div>
+              {/* Voice & Message Settings */}
+              <Card className="bg-white shadow-lg">
+                <CardContent className="p-6 space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">AI Voice</label>
+                    <select 
+                      value={selectedVoice}
+                      onChange={(e) => setSelectedVoice(e.target.value)}
+                      className="w-full px-4 py-3 h-12 border rounded-lg text-base focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    >
+                      {availableVoices.map(voice => (
+                        <option key={voice.voice_id} value={voice.voice_id}>
+                          {voice.name} {voice.type === 'cloned' ? '(Your Voice)' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Message Script</label>
+                    <Textarea
+                      placeholder="Hi! I'm calling on behalf of our relationship counseling service. How are you doing today?"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      rows={3}
+                      className="w-full text-base p-4 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Call Button */}
+              <div className="flex gap-3">
                 <Button
                   onClick={makePhoneCall}
                   disabled={isLoading || !phoneNumber.trim() || !message.trim()}
-                  className="w-full h-12 text-base bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
+                  className="flex-1 h-16 text-lg font-semibold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 shadow-lg"
                 >
                   {isLoading ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
-                      Making Call...
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3" />
+                      Calling...
                     </>
                   ) : (
                     <>
-                      <PhoneCall className="w-4 h-4 mr-2" />
-                      Make Phone Call
+                      <PhoneCall className="w-5 h-5 mr-3" />
+                      Start AI Call
                     </>
                   )}
                 </Button>
               </div>
             </div>
-          </TabsContent>
+          )}
 
           <TabsContent value="assistant" className="space-y-6">
             <div>
