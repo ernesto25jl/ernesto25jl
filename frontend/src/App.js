@@ -190,6 +190,17 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     }
   };
 
+  const clearAllSessions = async () => {
+    try {
+      await axios.delete(`${API}/sessions/clear`);
+      setSessions([]);
+      toast.success('All sessions cleared successfully!');
+    } catch (error) {
+      console.error('Error clearing sessions:', error);
+      toast.error('Failed to clear sessions');
+    }
+  };
+
   const addDigit = (digit) => {
     setPhoneNumber(prev => prev + digit);
   };
