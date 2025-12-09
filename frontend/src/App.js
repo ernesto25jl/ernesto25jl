@@ -326,62 +326,74 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             </div>
           )}
 
-          <TabsContent value="assistant" className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Configure Voice Assistant</h3>
-              <p className="text-gray-600 mb-4">
-                Set up your AI assistant to answer incoming calls using your cloned voice
-              </p>
-
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Assistant Voice</label>
-                  <select 
-                    value={selectedVoice}
-                    onChange={(e) => setSelectedVoice(e.target.value)}
-                    className="w-full px-4 py-3 h-12 border rounded-md text-base md:text-sm"
-                  >
-                    {availableVoices.map(voice => (
-                      <option key={voice.voice_id} value={voice.voice_id}>
-                        {voice.name} {voice.type === 'cloned' ? '(Your Cloned Voice)' : ''}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2">Greeting Message</label>
-                  <Textarea
-                    placeholder="Hello! I'm an AI counseling assistant. How can I help you today?"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    rows={3}
-                    className="w-full"
-                  />
-                </div>
-
-                {assistantConfig && (
-                  <div className="p-4 bg-blue-50 rounded-lg">
-                    <h4 className="font-semibold text-blue-800 mb-2">Current Configuration</h4>
-                    <p className="text-blue-600 text-sm">
-                      Voice: {availableVoices.find(v => v.voice_id === assistantConfig.voice_id)?.name || 'Default'}
-                    </p>
-                    <p className="text-blue-600 text-sm">
-                      Status: {assistantConfig.is_active ? 'Active' : 'Inactive'}
-                    </p>
+          {activeView === 'voice' && (
+            <div className="p-4 space-y-6">
+              <Card className="bg-gradient-to-br from-purple-50 to-indigo-50 shadow-lg">
+                <CardContent className="p-6">
+                  <div className="text-center mb-6">
+                    <div className="bg-gradient-to-r from-purple-500 to-indigo-600 p-3 rounded-full w-fit mx-auto mb-4">
+                      <User className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">Voice Assistant Setup</h3>
+                    <p className="text-gray-600">Configure your AI to answer calls using your voice</p>
                   </div>
-                )}
 
-                <Button
-                  onClick={configureAssistant}
-                  className="w-full h-12 text-base bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
-                >
-                  <Settings className="w-4 h-4 mr-2" />
-                  Configure Assistant
-                </Button>
-              </div>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Assistant Voice</label>
+                      <select 
+                        value={selectedVoice}
+                        onChange={(e) => setSelectedVoice(e.target.value)}
+                        className="w-full px-4 py-3 h-12 border rounded-lg text-base focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      >
+                        {availableVoices.map(voice => (
+                          <option key={voice.voice_id} value={voice.voice_id}>
+                            {voice.name} {voice.type === 'cloned' ? '(Your Voice)' : ''}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Auto-Response Greeting</label>
+                      <Textarea
+                        placeholder="Hello! I'm your AI assistant. I help with relationship counseling. How can I help you today?"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        rows={4}
+                        className="w-full text-base p-4 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                      />
+                    </div>
+
+                    {assistantConfig && (
+                      <div className="bg-white/80 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-semibold text-purple-800 mb-2 flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4" />
+                          Current Settings
+                        </h4>
+                        <div className="space-y-1 text-sm">
+                          <p className="text-purple-700">
+                            Voice: {availableVoices.find(v => v.voice_id === assistantConfig.voice_id)?.name || 'Default'}
+                          </p>
+                          <p className="text-purple-700">
+                            Status: {assistantConfig.is_active ? '🟢 Active' : '🔴 Inactive'}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    <Button
+                      onClick={configureAssistant}
+                      className="w-full h-12 text-base bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 shadow-lg"
+                    >
+                      <Settings className="w-4 h-4 mr-2" />
+                      Save Configuration
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-          </TabsContent>
+          )}
 
           <TabsContent value="history" className="space-y-6">
             <div>
