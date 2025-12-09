@@ -368,14 +368,14 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* Stylish Number Pad */}
-              <div className="stylish-card rounded-2xl p-3">
-                <div className="grid grid-cols-3 gap-2">
+              {/* Stylish Number Pad - Compact */}
+              <div className="stylish-card rounded-2xl p-2">
+                <div className="grid grid-cols-3 gap-1.5">
                   {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((digit) => (
                     <Button
                       key={digit}
                       onClick={() => addDigit(digit)}
-                      className="h-12 text-lg font-semibold number-pad-button border-0 text-gray-800"
+                      className="h-10 text-base font-semibold number-pad-button border-0 text-gray-800 md:h-12 md:text-lg"
                     >
                       {digit}
                     </Button>
