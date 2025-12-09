@@ -394,14 +394,14 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* Stylish Number Pad - Mini for Extreme Mobile */}
-              <div className="stylish-card rounded-lg p-1">
-                <div className="grid grid-cols-3 gap-0.5 w-full max-w-[120px] mx-auto">
+              {/* Stylish Number Pad - X2 Bigger Numbers, Compact Panel */}
+              <div className="stylish-card rounded-lg p-1 bg-gradient-to-br from-slate-100/90 to-blue-100/90 border border-white/20 shadow-xl backdrop-blur-sm">
+                <div className="grid grid-cols-3 gap-1 w-full max-w-[140px] mx-auto">
                   {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((digit) => (
                     <Button
                       key={digit}
                       onClick={() => addDigit(digit)}
-                      className="h-6 w-full min-w-[28px] text-xs font-semibold number-pad-button border-0 text-gray-800 flex items-center justify-center md:h-10 md:text-base md:min-w-[40px]"
+                      className="h-12 w-full min-w-[35px] text-lg font-bold number-pad-button border-0 text-gray-800 bg-white/80 hover:bg-white/90 shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center md:h-10 md:text-base md:min-w-[40px]"
                     >
                       {digit}
                     </Button>
