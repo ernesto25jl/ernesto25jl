@@ -187,6 +187,8 @@ metadata:
   version: "1.0"
   test_sequence: 1
   run_ui: false
+  last_tested: "2025-12-09T10:38:30Z"
+  test_completion_status: "completed"
 
 test_plan:
   current_focus: []
