@@ -1,29 +1,15 @@
 {
   "total_tests": 17,
-  "passed_tests": 14,
-  "failed_tests": 3,
-  "success_rate": 82.35294117647058,
+  "passed_tests": 16,
+  "failed_tests": 1,
+  "success_rate": 94.11764705882352,
   "failed_test_details": [
     {
       "test_name": "Audio Transcription (STT)",
       "success": false,
       "details": "Status: 500",
-      "response_data": "{\"detail\":\"Error transcribing audio: headers: {'date': 'Tue, 09 Dec 2025 10:37:23 GMT', 'server': 'uvicorn', 'content-length': '113', 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=31536000; includeSubDomains', 'x-trace-id': 'b29f3998d7d02fc364c9354debd60261', 'x-region': 'us-central1', 'via': '1.1 google, 1.1 google', 'alt-svc': 'h3=\\\":443\\\"; ma=2592000,h3-29=\\\":443\\\"; ma=2592000'}, status_code: 400, body: {'detail': {'status': 'invalid_content', 'message': 'File upload is corrupted. Please ensure it is playable audio.'}}\"}",
-      "timestamp": "2025-12-09T10:37:23.341182"
-    },
-    {
-      "test_name": "Phone Call with Recording",
-      "success": false,
-      "details": "Status: 500",
-      "response_data": "{\"detail\":\"Error making phone call: HTTP 400 error: Unable to create record: The phone number you are attempting to call, +1234567890, is not valid.\"}",
-      "timestamp": "2025-12-09T10:37:33.118445"
-    },
-    {
-      "test_name": "Recording Retrieval API",
-      "success": false,
-      "details": "Status: 404 (Call not found - expected for test data)",
-      "response_data": "{\"detail\":\"Call not found\"}",
-      "timestamp": "2025-12-09T10:37:33.197441"
+      "response_data": "{\"detail\":\"Error transcribing audio: headers: {'date': 'Tue, 09 Dec 2025 10:38:21 GMT', 'server': 'uvicorn', 'content-length': '113', 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=31536000; includeSubDomains', 'x-trace-id': '109caeb9eea2762969e59f99001078a4', 'x-region': 'us-central1', 'via': '1.1 google, 1.1 google', 'alt-svc': 'h3=\\\":443\\\"; ma=2592000,h3-29=\\\":443\\\"; ma=2592000'}, status_code: 400, body: {'detail': {'status': 'invalid_content', 'message': 'File upload is corrupted. Please ensure it is playable audio.'}}\"}",
+      "timestamp": "2025-12-09T10:38:21.896845"
     }
   ],
   "passed_test_names": [
@@ -38,7 +24,9 @@
     "Audio Analysis",
     "Crisis Support",
     "Get Available Voices",
+    "Phone Call with Recording",
     "Recording Webhook Handler",
+    "Recording Retrieval API",
     "Call History with Recordings",
     "Database Recording Schema"
   ],
@@ -50,67 +38,103 @@
       "response_data": {
         "message": "CoupleAI - Relationship Counseling Platform"
       },
-      "timestamp": "2025-12-09T10:37:20.798204"
+      "timestamp": "2025-12-09T10:38:20.102519"
     },
     {
       "test_name": "Create general_counseling Session",
       "success": true,
-      "details": "Created session ID: 5dad7fee-eca9-4641-8db6-5a8347afb006",
+      "details": "Created session ID: bf6cd706-b22f-44c1-b385-f463171728dd",
       "response_data": {
-        "id": "5dad7fee-eca9-4641-8db6-5a8347afb006",
+        "id": "bf6cd706-b22f-44c1-b385-f463171728dd",
         "user_id": "test_user_001",
         "session_type": "general_counseling",
         "title": "Test General Counseling Session",
-        "created_at": "2025-12-09T10:37:20.834497Z",
-        "updated_at": "2025-12-09T10:37:20.834499Z",
+        "created_at": "2025-12-09T10:38:20.138686Z",
+        "updated_at": "2025-12-09T10:38:20.138690Z",
         "status": "active",
         "messages": [],
         "analysis_results": null,
         "recommendations": []
       },
-      "timestamp": "2025-12-09T10:37:20.846699"
+      "timestamp": "2025-12-09T10:38:20.142793"
     },
     {
       "test_name": "Create argument_analysis Session",
       "success": true,
-      "details": "Created session ID: b4433ff8-fba0-41c6-8cfb-6f9cc81e4ea0",
+      "details": "Created session ID: 548a3616-1921-4083-b384-4ff01c82556b",
       "response_data": {
-        "id": "b4433ff8-fba0-41c6-8cfb-6f9cc81e4ea0",
+        "id": "548a3616-1921-4083-b384-4ff01c82556b",
         "user_id": "test_user_001",
         "session_type": "argument_analysis",
         "title": "Test Argument Analysis Session",
-        "created_at": "2025-12-09T10:37:20.884229Z",
-        "updated_at": "2025-12-09T10:37:20.884233Z",
+        "created_at": "2025-12-09T10:38:20.177266Z",
+        "updated_at": "2025-12-09T10:38:20.177269Z",
         "status": "active",
         "messages": [],
         "analysis_results": null,
         "recommendations": []
       },
-      "timestamp": "2025-12-09T10:37:20.888497"
+      "timestamp": "2025-12-09T10:38:20.182151"
     },
     {
       "test_name": "Create crisis_support Session",
       "success": true,
-      "details": "Created session ID: 40372eaf-483b-4ea8-a97e-4c8f7bb84485",
+      "details": "Created session ID: df8e7842-49f3-410d-b71b-38cd79120853",
       "response_data": {
-        "id": "40372eaf-483b-4ea8-a97e-4c8f7bb84485",
+        "id": "df8e7842-49f3-410d-b71b-38cd79120853",
         "user_id": "test_user_001",
         "session_type": "crisis_support",
         "title": "Test Crisis Support Session",
-        "created_at": "2025-12-09T10:37:20.922008Z",
-        "updated_at": "2025-12-09T10:37:20.922012Z",
+        "created_at": "2025-12-09T10:38:20.217498Z",
+        "updated_at": "2025-12-09T10:38:20.217502Z",
         "status": "active",
         "messages": [],
         "analysis_results": null,
         "recommendations": []
       },
-      "timestamp": "2025-12-09T10:37:20.926074"
+      "timestamp": "2025-12-09T10:38:20.222607"
     },
     {
       "test_name": "Get User Sessions",
       "success": true,
-      "details": "Found 3 sessions",
+      "details": "Found 6 sessions",
       "response_data": [
+        {
+          "id": "df8e7842-49f3-410d-b71b-38cd79120853",
+          "user_id": "test_user_001",
+          "session_type": "crisis_support",
+          "title": "Test Crisis Support Session",
+          "created_at": "2025-12-09T10:38:20.217498Z",
+          "updated_at": "2025-12-09T10:38:20.217502Z",
+          "status": "active",
+          "messages": [],
+          "analysis_results": null,
+          "recommendations": []
+        },
+        {
+          "id": "548a3616-1921-4083-b384-4ff01c82556b",
+          "user_id": "test_user_001",
+          "session_type": "argument_analysis",
+          "title": "Test Argument Analysis Session",
+          "created_at": "2025-12-09T10:38:20.177266Z",
+          "updated_at": "2025-12-09T10:38:20.177269Z",
+          "status": "active",
+          "messages": [],
+          "analysis_results": null,
+          "recommendations": []
+        },
+        {
+          "id": "bf6cd706-b22f-44c1-b385-f463171728dd",
+          "user_id": "test_user_001",
+          "session_type": "general_counseling",
+          "title": "Test General Counseling Session",
+          "created_at": "2025-12-09T10:38:20.138686Z",
+          "updated_at": "2025-12-09T10:38:20.138690Z",
+          "status": "active",
+          "messages": [],
+          "analysis_results": null,
+          "recommendations": []
+        },
         {
           "id": "40372eaf-483b-4ea8-a97e-4c8f7bb84485",
           "user_id": "test_user_001",
@@ -141,52 +165,65 @@
           "session_type": "general_counseling",
           "title": "Test General Counseling Session",
           "created_at": "2025-12-09T10:37:20.834497Z",
-          "updated_at": "2025-12-09T10:37:20.834499Z",
+          "updated_at": "2025-12-09T10:37:28.975440Z",
           "status": "active",
           "messages": [],
-          "analysis_results": null,
+          "analysis_results": {
+            "tone": "Analysis completed",
+            "patterns": [
+              "Detailed analysis provided"
+            ],
+            "triggers": [
+              "Various factors identified"
+            ],
+            "strategies": [
+              "```json\n{\n  \"tone\": {\n    \"emotional\": \"frustrated but open\",\n    \"underlying\": \"concerned about connection\"\n  },\n  \"patterns\": {\n    \"communication_issues\": \"indicated by lack of understanding\",\n    ..."
+            ],
+            "health_score": 7,
+            "full_analysis": "```json\n{\n  \"tone\": {\n    \"emotional\": \"frustrated but open\",\n    \"underlying\": \"concerned about connection\"\n  },\n  \"patterns\": {\n    \"communication_issues\": \"indicated by lack of understanding\",\n    \"expressing_needs\": \"subtle request for dialogue improvement\",\n    \"vulnerability\": \"sharing feelings of disconnection\"\n  },\n  \"triggers\": {\n    \"miscommunication\": \"previous misunderstandings may cause frustration\",\n    \"neglect of emotions\": \"if feelings are not validated, it can escalate conflict\",\n    \"expectations\": \"unspoken expectations about communication styles\"\n  },\n  \"strategies\": {\n    \"active_listening\": \"encouraging both parties to listen without interrupting\",\n    \"clarifying_questions\": \"asking for clarification to ensure understanding\",\n    \"time_out\": \"taking breaks during heated discussions to cool down\",\n    \"scheduled check-ins\": \"regularly scheduled discussions to address issues proactively\"\n  },\n  \"health_score\": 6\n}\n```"
+          },
           "recommendations": []
         }
       ],
-      "timestamp": "2025-12-09T10:37:20.966068"
+      "timestamp": "2025-12-09T10:38:20.259754"
     },
     {
       "test_name": "Get Session Detail",
       "success": true,
       "details": "Session: Test General Counseling Session, Type: general_counseling",
       "response_data": {
-        "id": "5dad7fee-eca9-4641-8db6-5a8347afb006",
+        "id": "bf6cd706-b22f-44c1-b385-f463171728dd",
         "user_id": "test_user_001",
         "session_type": "general_counseling",
         "title": "Test General Counseling Session",
-        "created_at": "2025-12-09T10:37:20.834497Z",
-        "updated_at": "2025-12-09T10:37:20.834499Z",
+        "created_at": "2025-12-09T10:38:20.138686Z",
+        "updated_at": "2025-12-09T10:38:20.138690Z",
         "status": "active",
         "messages": [],
         "analysis_results": null,
         "recommendations": []
       },
-      "timestamp": "2025-12-09T10:37:21.006955"
+      "timestamp": "2025-12-09T10:38:20.295776"
     },
     {
       "test_name": "Chat Functionality",
       "success": true,
-      "details": "AI Response length: 351 chars",
+      "details": "AI Response length: 279 chars",
       "response_data": {
-        "session_id": "5dad7fee-eca9-4641-8db6-5a8347afb006",
-        "message": "Hello! I\u2019m glad you reached out for help. Relationships can be challenging, and it's completely normal to encounter bumps along the way. Can you share a bit more about what specific challenges you\u2019re facing? The more detail you provide, the better I can assist you. Remember, it\u2019s important that you feel safe and comfortable discussing your feelings.",
+        "session_id": "bf6cd706-b22f-44c1-b385-f463171728dd",
+        "message": "Hello! I\u2019m glad you reached out. It\u2019s completely normal to face challenges in a relationship, and seeking guidance is a positive step toward resolution. Could you share a little bit more about the specific issues you\u2019re facing? This will help me provide you with tailored advice.",
         "sender": "ai",
-        "timestamp": "2025-12-09T10:37:23.119521Z",
+        "timestamp": "2025-12-09T10:38:21.738889Z",
         "audio_url": null
       },
-      "timestamp": "2025-12-09T10:37:23.124920"
+      "timestamp": "2025-12-09T10:38:21.744297"
     },
     {
       "test_name": "Audio Transcription (STT)",
       "success": false,
       "details": "Status: 500",
-      "response_data": "{\"detail\":\"Error transcribing audio: headers: {'date': 'Tue, 09 Dec 2025 10:37:23 GMT', 'server': 'uvicorn', 'content-length': '113', 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=31536000; includeSubDomains', 'x-trace-id': 'b29f3998d7d02fc364c9354debd60261', 'x-region': 'us-central1', 'via': '1.1 google, 1.1 google', 'alt-svc': 'h3=\\\":443\\\"; ma=2592000,h3-29=\\\":443\\\"; ma=2592000'}, status_code: 400, body: {'detail': {'status': 'invalid_content', 'message': 'File upload is corrupted. Please ensure it is playable audio.'}}\"}",
-      "timestamp": "2025-12-09T10:37:23.341182"
+      "response_data": "{\"detail\":\"Error transcribing audio: headers: {'date': 'Tue, 09 Dec 2025 10:38:21 GMT', 'server': 'uvicorn', 'content-length': '113', 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=31536000; includeSubDomains', 'x-trace-id': '109caeb9eea2762969e59f99001078a4', 'x-region': 'us-central1', 'via': '1.1 google, 1.1 google', 'alt-svc': 'h3=\\\":443\\\"; ma=2592000,h3-29=\\\":443\\\"; ma=2592000'}, status_code: 400, body: {'detail': {'status': 'invalid_content', 'message': 'File upload is corrupted. Please ensure it is playable audio.'}}\"}",
+      "timestamp": "2025-12-09T10:38:21.896845"
     },
     {
       "test_name": "Text-to-Speech (TTS)",
@@ -197,7 +234,7 @@
         "text": "Hello, this is a test of the text-to-speech functionality.",
         "voice_id": "21m00Tcm4TlVGMLaFGOy"
       },
-      "timestamp": "2025-12-09T10:37:23.449676"
+      "timestamp": "2025-12-09T10:38:21.987486"
     },
     {
       "test_name": "Audio Analysis",
@@ -212,12 +249,12 @@
           "Various factors identified"
         ],
         "strategies": [
-          "```json\n{\n  \"tone\": {\n    \"emotional\": \"frustrated but open\",\n    \"underlying\": \"concerned about connection\"\n  },\n  \"patterns\": {\n    \"communication_issues\": \"indicated by lack of understanding\",\n    ..."
+          "```json\n{\n    \"tone\": {\n        \"emotional\": \"concerned\",\n        \"intensity\": \"moderate\"\n    },\n    \"patterns\": {\n        \"assertiveness\": \"low\",\n        \"vulnerability\": \"moderate\",\n        \"complai..."
         ],
         "health_score": 7,
-        "full_analysis": "```json\n{\n  \"tone\": {\n    \"emotional\": \"frustrated but open\",\n    \"underlying\": \"concerned about connection\"\n  },\n  \"patterns\": {\n    \"communication_issues\": \"indicated by lack of understanding\",\n    \"expressing_needs\": \"subtle request for dialogue improvement\",\n    \"vulnerability\": \"sharing feelings of disconnection\"\n  },\n  \"triggers\": {\n    \"miscommunication\": \"previous misunderstandings may cause frustration\",\n    \"neglect of emotions\": \"if feelings are not validated, it can escalate conflict\",\n    \"expectations\": \"unspoken expectations about communication styles\"\n  },\n  \"strategies\": {\n    \"active_listening\": \"encouraging both parties to listen without interrupting\",\n    \"clarifying_questions\": \"asking for clarification to ensure understanding\",\n    \"time_out\": \"taking breaks during heated discussions to cool down\",\n    \"scheduled check-ins\": \"regularly scheduled discussions to address issues proactively\"\n  },\n  \"health_score\": 6\n}\n```"
+        "full_analysis": "```json\n{\n    \"tone\": {\n        \"emotional\": \"concerned\",\n        \"intensity\": \"moderate\"\n    },\n    \"patterns\": {\n        \"assertiveness\": \"low\",\n        \"vulnerability\": \"moderate\",\n        \"complaint vs. solution-oriented\": \"complaint-focused\"\n    },\n    \"triggers\": [\n        \"misunderstanding of intentions\",\n        \"lack of clarity in communication\",\n        \"potential avoidance of deeper issues\"\n    ],\n    \"strategies\": [\n        \"actively listen without interrupting\",\n        \"clarify specific points of confusion\",\n        \"set aside dedicated time for open conversation\",\n        \"reassure each other about intentions and feelings\"\n    ],\n    \"health_score\": 5\n}\n```"
       },
-      "timestamp": "2025-12-09T10:37:28.979906"
+      "timestamp": "2025-12-09T10:38:25.225545"
     },
     {
       "test_name": "Crisis Support",
@@ -235,7 +272,7 @@
         "voice_response": "I understand you're going through a difficult time right now. Let's work together to find a path forward that honors both of your feelings.",
         "follow_up_needed": true
       },
-      "timestamp": "2025-12-09T10:37:32.734187"
+      "timestamp": "2025-12-09T10:38:29.931066"
     },
     {
       "test_name": "Get Available Voices",
@@ -263,35 +300,64 @@
           }
         ]
       },
-      "timestamp": "2025-12-09T10:37:32.814021"
+      "timestamp": "2025-12-09T10:38:29.969949"
     },
     {
       "test_name": "Phone Call with Recording",
-      "success": false,
-      "details": "Status: 500",
-      "response_data": "{\"detail\":\"Error making phone call: HTTP 400 error: Unable to create record: The phone number you are attempting to call, +1234567890, is not valid.\"}",
-      "timestamp": "2025-12-09T10:37:33.118445"
+      "success": true,
+      "details": "Call SID: CAb5d263b1a2cb52a65dde3dc6e904b23a, Status: initiated",
+      "response_data": {
+        "call_sid": "CAb5d263b1a2cb52a65dde3dc6e904b23a",
+        "status": "initiated",
+        "to_number": "+15005550006",
+        "message": "Hello, this is a test call from CoupleAI with recording enabled."
+      },
+      "timestamp": "2025-12-09T10:38:30.196214"
     },
     {
       "test_name": "Recording Webhook Handler",
       "success": true,
-      "details": "Webhook processed successfully",
+      "details": "Webhook processed for call CAb5d263b1a2cb52a65dde3dc6e904b23a",
       "response_data": "OK",
-      "timestamp": "2025-12-09T10:37:33.157734"
+      "timestamp": "2025-12-09T10:38:30.233236"
     },
     {
       "test_name": "Recording Retrieval API",
-      "success": false,
-      "details": "Status: 404 (Call not found - expected for test data)",
-      "response_data": "{\"detail\":\"Call not found\"}",
-      "timestamp": "2025-12-09T10:37:33.197441"
+      "success": true,
+      "details": "Call found, Recording Status: completed, URL available: True",
+      "response_data": {
+        "call_sid": "CAb5d263b1a2cb52a65dde3dc6e904b23a",
+        "to_number": "+15005550006",
+        "from_number": "+18888638047",
+        "message": "Hello, this is a test call from CoupleAI with recording enabled.",
+        "created_at": "2025-12-09T10:38:30.189755+00:00",
+        "recording_completed_at": "2025-12-09T10:38:30.228982+00:00",
+        "recording_duration": 45,
+        "recording_sid": "RE_test_recording_sid_456",
+        "recording_status": "completed",
+        "recording_url": "https://api.twilio.com/2010-04-01/Accounts/test/Recordings/RE_test_recording_sid_456"
+      },
+      "timestamp": "2025-12-09T10:38:30.287239"
     },
     {
       "test_name": "Call History with Recordings",
       "success": true,
-      "details": "Found 1 calls, No recording fields (may be expected if no recorded calls)",
+      "details": "Found 2 calls, Recording fields present",
       "response_data": {
         "calls": [
+          {
+            "call_sid": "CAb5d263b1a2cb52a65dde3dc6e904b23a",
+            "to_number": "+15005550006",
+            "from_number": "+18888638047",
+            "message": "Hello, this is a test call from CoupleAI with recording enabled.",
+            "status": "initiated",
+            "created_at": "2025-12-09T10:38:30.189755+00:00",
+            "recording_completed_at": "2025-12-09T10:38:30.228982+00:00",
+            "recording_duration": 45,
+            "recording_sid": "RE_test_recording_sid_456",
+            "recording_status": "completed",
+            "recording_url": "https://api.twilio.com/2010-04-01/Accounts/test/Recordings/RE_test_recording_sid_456"
+          },
           {
             "call_sid": "CAc92f73da3a8efbdf8524356f0a1fd0e7",
             "to_number": "+15551234567",
@@ -302,14 +368,14 @@
           }
         ]
       },
-      "timestamp": "2025-12-09T10:37:33.237982"
+      "timestamp": "2025-12-09T10:38:30.328455"
     },
     {
       "test_name": "Database Recording Schema",
       "success": true,
-      "details": "Database schema supports recording fields, Missing fields in response: ['recording_sid', 'recording_url', 'recording_duration', 'recording_status', 'recording_completed_at']",
+      "details": "Database schema supports recording fields, All recording fields present in response",
       "response_data": null,
-      "timestamp": "2025-12-09T10:37:33.278571"
+      "timestamp": "2025-12-09T10:38:30.369105"
     }
   ]
 }
