@@ -893,16 +893,46 @@ async def get_voice_assistant_config(user_id: str):
 async def get_user_call_history(user_id: str):
     """Get call history for a user"""
     try:
-        # Optimized query with proper filtering and projection
+        # Include recording information in the projection
         calls = await db.phone_calls.find(
             {},  # In production, filter by user_id when implementing user association
-            {"call_sid": 1, "to_number": 1, "from_number": 1, "status": 1, "direction": 1, "created_at": 1, "duration": 1, "_id": 0}
-        ).sort("created_at", -1).limit(25).to_list(25)  # Reduced limit for performance
+            {
+                "call_sid": 1, "to_number": 1, "from_number": 1, "status": 1, 
+                "direction": 1, "created_at": 1, "duration": 1, "message": 1,
+                "recording_sid": 1, "recording_url": 1, "recording_duration": 1,
+                "recording_status": 1, "recording_completed_at": 1, "_id": 0
+            }
+        ).sort("created_at", -1).limit(25).to_list(25)
         return {"calls": [parse_from_mongo(call) for call in calls]}
         
     except Exception as e:
         logger.error(f"Error getting call history: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error getting call history: {str(e)}")
+
+@api_router.get("/phone/recording/{call_sid}")
+async def get_call_recording(call_sid: str):
+    """Get recording information for a specific call"""
+    try:
+        call = await db.phone_calls.find_one(
+            {"call_sid": call_sid},
+            {
+                "call_sid": 1, "recording_sid": 1, "recording_url": 1, 
+                "recording_duration": 1, "recording_status": 1, 
+                "recording_completed_at": 1, "to_number": 1, "from_number": 1,
+                "created_at": 1, "message": 1, "_id": 0
+            }
+        )
+        
+        if not call:
+            raise HTTPException(status_code=404, detail="Call not found")
+        
+        return parse_from_mongo(call)
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting call recording: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error getting recording: {str(e)}")
 
 @api_router.post("/phone/webhook/status")
 async def handle_call_status_update(request: Request):
