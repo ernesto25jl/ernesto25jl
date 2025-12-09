@@ -67,7 +67,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const dialogRef = useRef(null);
 
-  // Center dialog when first opened
+  // Position dialog at bottom right when first opened
   useEffect(() => {
     if (isOpen && position.x === -1 && position.y === -1) {
       // Use smaller dimensions for mobile, larger for desktop
@@ -75,17 +75,13 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
       const dialogWidth = isMobile ? 270 : 380;
       const dialogHeight = isMobile ? 500 : 520;
       
-      // Center properly within viewport
-      const centerX = (window.innerWidth - dialogWidth) / 2;
-      const centerY = Math.max(50, (window.innerHeight - dialogHeight) / 2);
-      
-      // Ensure dialog is fully within viewport
-      const finalX = Math.max(10, Math.min(centerX, window.innerWidth - dialogWidth - 10));
-      const finalY = Math.max(10, Math.min(centerY, window.innerHeight - dialogHeight - 10));
+      // Position at bottom right with margin
+      const rightX = window.innerWidth - dialogWidth - 20;
+      const bottomY = window.innerHeight - dialogHeight - 20;
       
       setPosition({
-        x: finalX,
-        y: finalY
+        x: Math.max(10, rightX),
+        y: Math.max(10, bottomY)
       });
     }
   }, [isOpen, position]);
