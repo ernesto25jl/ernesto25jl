@@ -378,7 +378,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           )}
 
           {activeView === 'history' && (
-            <div className="p-4 space-y-6">
+            <div className="p-4 space-y-6 pb-48 md:pb-40">
               <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 shadow-lg">
                 <CardContent className="p-6">
                   <div className="text-center mb-6">
