@@ -669,42 +669,89 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* Voice & Message Settings - Compact Green Style */}
-              <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
-                <div className="p-2 space-y-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-pink-600 mb-1" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}>AI Voice</label>
+              {/* AI Voice Settings - 3 Different Options */}
+              <div className="space-y-2">
+                <h4 className="text-sm font-bold text-pink-600 text-center mb-2" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.3)'}}>
+                  Choose AI Voice Settings Style:
+                </h4>
+                
+                {/* Option 1: Minimal Dropdown Only */}
+                <div className="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 rounded-lg border border-white/30 shadow-sm backdrop-blur-sm">
+                  <div className="p-2">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-semibold text-blue-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Option 1: Minimal</span>
+                      <Button 
+                        onClick={() => setAIVoiceOption(1)}
+                        size="sm"
+                        className="h-6 px-2 text-xs bg-blue-500 hover:bg-blue-600 text-white"
+                      >
+                        Select
+                      </Button>
+                    </div>
                     <select 
-                      value={selectedVoice}
-                      onChange={(e) => setSelectedVoice(e.target.value)}
-                      className="w-full px-2 py-1.5 h-8 text-xs border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/80"
+                      className="w-full px-2 py-1 h-6 text-xs border rounded bg-white/80 text-blue-700"
+                      disabled
                     >
-                      {availableVoices.map(voice => (
-                        <option key={voice.voice_id} value={voice.voice_id}>
-                          {voice.name} {voice.type === 'cloned' ? '(Your Voice)' : ''}
-                        </option>
-                      ))}
+                      <option>Dr. Sarah (Warm Female)</option>
                     </select>
                   </div>
+                </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-pink-600 mb-1" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}>Message Script</label>
-                    <Textarea
-                      placeholder="Hi! I'm calling on behalf of our relationship counseling service..."
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      rows={2}
-                      className="w-full text-xs p-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none bg-white/80"
-                    />
+                {/* Option 2: Dropdown + Message Script */}
+                <div className="bg-gradient-to-r from-purple-50/80 to-violet-50/80 rounded-lg border border-white/30 shadow-sm backdrop-blur-sm">
+                  <div className="p-2">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-semibold text-purple-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Option 2: Standard</span>
+                      <Button 
+                        onClick={() => setAIVoiceOption(2)}
+                        size="sm"
+                        className="h-6 px-2 text-xs bg-purple-500 hover:bg-purple-600 text-white"
+                      >
+                        Select
+                      </Button>
+                    </div>
+                    <div className="space-y-1">
+                      <select className="w-full px-2 py-1 h-6 text-xs border rounded bg-white/80 text-purple-700" disabled>
+                        <option>Dr. Sarah (Warm Female)</option>
+                      </select>
+                      <textarea 
+                        className="w-full px-2 py-1 text-xs border rounded resize-none bg-white/80 text-purple-700" 
+                        rows={2} 
+                        placeholder="Custom message..."
+                        disabled
+                      />
+                    </div>
                   </div>
-                  
-                  <div className="flex justify-center pt-1">
-                    <Button
-                      onClick={configureAssistant}
-                      className="h-7 px-3 text-xs bg-green-500 hover:bg-green-600 text-white font-semibold"
-                    >
-                      Save AI Settings
-                    </Button>
+                </div>
+
+                {/* Option 3: Full Settings Panel */}
+                <div className="bg-gradient-to-r from-orange-50/80 to-amber-50/80 rounded-lg border border-white/30 shadow-sm backdrop-blur-sm">
+                  <div className="p-2">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-semibold text-orange-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Option 3: Full Settings</span>
+                      <Button 
+                        onClick={() => setAIVoiceOption(3)}
+                        size="sm"
+                        className="h-6 px-2 text-xs bg-orange-500 hover:bg-orange-600 text-white"
+                      >
+                        Select
+                      </Button>
+                    </div>
+                    <div className="space-y-1">
+                      <select className="w-full px-2 py-1 h-6 text-xs border rounded bg-white/80 text-orange-700" disabled>
+                        <option>Dr. Sarah (Warm Female)</option>
+                      </select>
+                      <textarea 
+                        className="w-full px-2 py-1 text-xs border rounded resize-none bg-white/80 text-orange-700" 
+                        rows={2} 
+                        placeholder="Custom message..."
+                        disabled
+                      />
+                      <div className="flex gap-1">
+                        <Button size="sm" className="h-6 px-2 text-xs bg-orange-500 text-white" disabled>Save Settings</Button>
+                        <Button size="sm" variant="outline" className="h-6 px-2 text-xs text-orange-600 border-orange-300" disabled>Test Voice</Button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
