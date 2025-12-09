@@ -347,13 +347,13 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
           {activeView === 'dialer' && (
             <div className="p-2 space-y-2 pb-4 overflow-y-auto max-h-[60vh]">
-              {/* Phone Number Display - Compact */}
-              <div className="stylish-card rounded-xl">
-                <div className="p-2">
+              {/* Phone Number Display - Ultra Compact */}
+              <div className="stylish-card rounded-lg">
+                <div className="p-1.5">
                   <div className="text-center">
                     <label className="text-xs font-medium text-gray-600 mb-1 block">Phone Number</label>
-                    <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-2 min-h-[40px] flex items-center justify-center">
-                      <span className="text-sm font-mono text-gray-900 md:text-lg">
+                    <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-1.5 min-h-[32px] flex items-center justify-center">
+                      <span className="text-xs font-mono text-gray-900 md:text-lg">
                         {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number...'}
                       </span>
                     </div>
