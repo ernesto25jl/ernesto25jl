@@ -369,13 +369,13 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
           {activeView === 'dialer' && (
             <div className="p-2 space-y-2 pb-4 overflow-y-auto max-h-[60vh]">
-              {/* Phone Number Display - Custom Styled Compact */}
-              <div className="bg-gradient-to-r from-white/90 to-slate-50/90 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
+              {/* Phone Number Display - Green Glass with Pink Text */}
+              <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
                 <div className="p-1.5">
                   <div className="text-center">
-                    <label className="text-xs font-semibold text-gray-700 mb-1 block">Phone Number</label>
-                    <div className="bg-gradient-to-r from-gray-50/90 to-blue-50/90 rounded-md p-1.5 min-h-[28px] flex items-center justify-center border border-gray-200/50">
-                      <span className="text-sm font-mono font-bold text-gray-900 md:text-lg">
+                    <label className="text-xs font-semibold text-pink-600 mb-1 block" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}>Phone Number</label>
+                    <div className="bg-gradient-to-r from-white/80 to-green-50/80 rounded-md p-1.5 min-h-[28px] flex items-center justify-center border border-green-200/50">
+                      <span className="text-sm font-mono font-bold text-pink-600 md:text-lg" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.3)'}}>
                         {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number...'}
                       </span>
                     </div>
