@@ -248,7 +248,18 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="mobile-dialog-content bg-gradient-to-br from-slate-50 to-blue-50">
+      <DialogContent 
+        ref={dialogRef}
+        className="mobile-dialog-content bg-gradient-to-br from-slate-50 to-blue-50"
+        style={{
+          position: 'fixed',
+          left: `${position.x}px`,
+          top: `${position.y}px`,
+          transform: 'none',
+          margin: 0,
+          cursor: isDragging ? 'grabbing' : 'grab'
+        }}
+      >
         {/* Modern Phone Header */}
         <div className="flex items-center justify-between p-4 bg-white rounded-t-lg shadow-sm">
           <div className="flex items-center gap-3">
