@@ -210,6 +210,96 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     }
   };
 
+  // Voice recording functions
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      audioChunksRef.current = [];
+
+      mediaRecorder.ondataavailable = (event) => {
+        audioChunksRef.current.push(event.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        setRecordedAudio(audioUrl);
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      mediaRecorder.start();
+      setIsRecording(true);
+      setRecordingTime(0);
+      
+      recordingTimerRef.current = setInterval(() => {
+        setRecordingTime(prev => prev + 1);
+      }, 1000);
+
+      toast.success('Recording started');
+    } catch (error) {
+      console.error('Error starting recording:', error);
+      toast.error('Failed to start recording. Please check microphone permissions.');
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+      
+      if (recordingTimerRef.current) {
+        clearInterval(recordingTimerRef.current);
+      }
+      
+      toast.success('Recording stopped');
+    }
+  };
+
+  const saveVoiceRecording = async () => {
+    if (!recordedAudio) {
+      toast.error('No recording to save');
+      return;
+    }
+
+    setIsProcessingVoice(true);
+    try {
+      // Convert audio URL to blob
+      const response = await fetch(recordedAudio);
+      const audioBlob = await response.blob();
+      
+      const formData = new FormData();
+      formData.append('audio_file', audioBlob, 'voice_recording.wav');
+      formData.append('voice_name', `${currentUser}_voice_${Date.now()}`);
+      formData.append('description', 'User voice recording for AI cloning');
+      formData.append('user_id', currentUser);
+
+      const cloneResponse = await axios.post(`${API}/voices/clone`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      toast.success('Voice saved successfully! You can now use it for AI calls.');
+      setRecordedAudio(null);
+      setRecordingTime(0);
+      fetchVoices(); // Refresh available voices
+    } catch (error) {
+      console.error('Error saving voice recording:', error);
+      toast.error('Failed to save voice recording');
+    } finally {
+      setIsProcessingVoice(false);
+    }
+  };
+
+  const discardRecording = () => {
+    if (recordedAudio) {
+      URL.revokeObjectURL(recordedAudio);
+    }
+    setRecordedAudio(null);
+    setRecordingTime(0);
+    toast.success('Recording discarded');
+  };
+
   const addDigit = (digit) => {
     setPhoneNumber(prev => prev + digit);
   };
