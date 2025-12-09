@@ -58,6 +58,12 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   const [callHistory, setCallHistory] = useState([]);
   const [assistantConfig, setAssistantConfig] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  
+  // Draggable functionality
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
