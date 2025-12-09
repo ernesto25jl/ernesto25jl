@@ -68,8 +68,13 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   // Center dialog when first opened
   useEffect(() => {
     if (isOpen && position.x === -1 && position.y === -1) {
-      const centerX = (window.innerWidth - 350) / 2; // 350 is dialog width
-      const centerY = (window.innerHeight - 500) / 2; // 500 is dialog height
+      // Use smaller dimensions for mobile, larger for desktop
+      const isMobile = window.innerWidth < 768;
+      const dialogWidth = isMobile ? 280 : 380;
+      const dialogHeight = isMobile ? 500 : 520;
+      
+      const centerX = (window.innerWidth - dialogWidth) / 2;
+      const centerY = (window.innerHeight - dialogHeight) / 2;
       setPosition({
         x: Math.max(10, centerX),
         y: Math.max(10, centerY)
