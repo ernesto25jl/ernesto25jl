@@ -179,6 +179,17 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     }
   };
 
+  const clearCallHistory = async () => {
+    try {
+      await axios.delete(`${API}/phone/calls/clear`);
+      setCallHistory([]);
+      toast.success('Call history cleared successfully!');
+    } catch (error) {
+      console.error('Error clearing call history:', error);
+      toast.error('Failed to clear call history');
+    }
+  };
+
   const addDigit = (digit) => {
     setPhoneNumber(prev => prev + digit);
   };
