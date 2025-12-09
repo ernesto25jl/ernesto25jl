@@ -191,7 +191,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                   <select 
                     value={selectedVoice}
                     onChange={(e) => setSelectedVoice(e.target.value)}
-                    className="w-full px-3 py-2 border rounded-md"
+                    className="w-full px-4 py-3 h-12 border rounded-md text-base md:text-sm"
                   >
                     {availableVoices.map(voice => (
                       <option key={voice.voice_id} value={voice.voice_id}>
@@ -246,7 +246,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                   <select 
                     value={selectedVoice}
                     onChange={(e) => setSelectedVoice(e.target.value)}
-                    className="w-full px-3 py-2 border rounded-md"
+                    className="w-full px-4 py-3 h-12 border rounded-md text-base md:text-sm"
                   >
                     {availableVoices.map(voice => (
                       <option key={voice.voice_id} value={voice.voice_id}>
