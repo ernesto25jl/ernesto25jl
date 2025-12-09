@@ -716,11 +716,14 @@ async def make_phone_call(call_request: PhoneCallRequest):
             logger.warning(f"Voice generation failed, using default: {str(voice_error)}")
             twiml_response.say(call_request.message, voice="alice")
         
-        # Make the call
+        # Make the call with recording enabled
         call = twilio_client.calls.create(
             from_=TWILIO_PHONE_NUMBER,
             to=call_request.to_number,
-            twiml=str(twiml_response)
+            twiml=str(twiml_response),
+            record=True,  # Enable call recording
+            recording_status_callback=f"{os.environ.get('BASE_URL', 'http://localhost:8001')}/api/phone/recording-webhook",
+            recording_status_callback_event=['completed']  # Get notified when recording is completed
         )
         
         # Save call record to database
