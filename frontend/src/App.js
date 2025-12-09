@@ -549,43 +549,43 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             </div>
           </div>
 
-          {/* Call Actions */}
-          <div className="flex items-center justify-center gap-6">
-            {/* Decline/Cancel Button */}
+          {/* Compact Call Actions */}
+          <div className="flex items-center justify-center gap-4">
+            {/* Cancel Button */}
             <Button
               onClick={onClose}
-              className="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 shadow-2xl border-4 border-white/20 transition-all duration-300 hover:scale-105"
+              className="w-12 h-12 rounded-full bg-red-500/90 hover:bg-red-600 shadow-lg border-2 border-white/20 transition-all duration-200 hover:scale-105"
               disabled={isLoading}
             >
-              <Plus className="w-6 h-6 rotate-45 text-white" />
+              <Plus className="w-4 h-4 rotate-45 text-white" />
             </Button>
 
             {/* Main Call Button */}
             <Button
               onClick={makePhoneCall}
               disabled={isLoading || !phoneNumber.trim() || !message.trim()}
-              className={`w-20 h-20 rounded-full shadow-2xl border-4 border-white/30 transition-all duration-300 hover:scale-105 call-button-ripple ${
+              className={`w-14 h-14 rounded-full shadow-xl border-2 border-white/30 transition-all duration-200 hover:scale-105 call-button-ripple ${
                 isLoading 
-                  ? 'bg-yellow-500 hover:bg-yellow-600 animate-pulse' 
+                  ? 'bg-yellow-500/90 hover:bg-yellow-600 animate-pulse' 
                   : !phoneNumber.trim() || !message.trim()
-                  ? 'bg-gray-500 cursor-not-allowed'
-                  : 'bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700 call-button-glow'
+                  ? 'bg-gray-500/90 cursor-not-allowed'
+                  : 'bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700'
               }`}
             >
               {isLoading ? (
-                <div className="animate-spin rounded-full h-8 w-8 border-4 border-white border-t-transparent" />
+                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
               ) : (
-                <PhoneCall className="w-8 h-8 text-white" />
+                <PhoneCall className="w-5 h-5 text-white" />
               )}
             </Button>
 
             {/* Settings Button */}
             <Button
               onClick={() => setActiveView('voice')}
-              className="w-16 h-16 rounded-full bg-blue-500 hover:bg-blue-600 shadow-2xl border-4 border-white/20 transition-all duration-300 hover:scale-105"
+              className="w-12 h-12 rounded-full bg-blue-500/90 hover:bg-blue-600 shadow-lg border-2 border-white/20 transition-all duration-200 hover:scale-105"
               disabled={isLoading}
             >
-              <Settings className="w-6 h-6 text-white" />
+              <Settings className="w-4 h-4 text-white" />
             </Button>
           </div>
 
