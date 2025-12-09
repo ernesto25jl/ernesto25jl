@@ -537,17 +537,14 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
               </Card>
             </div>
           )}
-        {/* Stylish Bottom Call Section - Fixed to Bottom */}
-        <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900 via-gray-800 to-transparent p-6 pt-12 md:absolute md:bottom-0 md:left-0 md:right-0">
-          {/* Phone Number Display */}
-          <div className="bg-black/20 backdrop-blur-sm rounded-2xl p-4 mb-4 border border-white/10">
+        {/* Compact Bottom Call Section - Fixed to Bottom */}
+        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900/95 via-gray-800/90 to-transparent p-4 pt-8 rounded-b-3xl">
+          {/* Compact Phone Display */}
+          <div className="bg-black/30 backdrop-blur-md rounded-xl p-2 mb-3 border border-white/10">
             <div className="text-center">
-              <p className="text-xs text-gray-400 mb-1">Calling</p>
-              <p className="text-xl font-mono text-white">
-                {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number to call'}
-              </p>
-              <p className="text-xs text-gray-300 mt-1">
-                Voice: {availableVoices.find(v => v.voice_id === selectedVoice)?.name || 'AI Voice'}
+              <p className="text-xs text-gray-400">Ready to call</p>
+              <p className="text-sm font-mono text-white truncate">
+                {phoneNumber ? formatPhoneNumber(phoneNumber) : 'Enter number'}
               </p>
             </div>
           </div>
