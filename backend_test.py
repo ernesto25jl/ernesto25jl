@@ -499,6 +499,15 @@ class CoupleAITester:
         self.test_crisis_support()
         self.test_get_voices()
         
+        # Test new call recording functionality
+        print("\n📞 Testing Call Recording Functionality")
+        print("-" * 30)
+        self.test_phone_call_with_recording()
+        self.test_recording_webhook()
+        self.test_get_call_recording()
+        self.test_call_history_with_recordings()
+        self.test_database_recording_schema()
+        
         # Print summary
         print("=" * 50)
         print(f"📊 Test Summary: {self.tests_passed}/{self.tests_run} tests passed")
