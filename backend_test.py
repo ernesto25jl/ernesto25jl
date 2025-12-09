@@ -315,8 +315,9 @@ class CoupleAITester:
     def test_phone_call_with_recording(self):
         """Test making phone call with recording enabled"""
         try:
+            # Use Twilio's verified test number for sandbox accounts
             payload = {
-                "to_number": "+1234567890",  # Test phone number
+                "to_number": "+15005550006",  # Twilio test number that simulates a valid number
                 "message": "Hello, this is a test call from CoupleAI with recording enabled.",
                 "voice_id": "21m00Tcm4TlVGMLaFGOy",
                 "personality": "professional counselor"
@@ -334,6 +335,8 @@ class CoupleAITester:
                 self.call_sid = call_sid
             else:
                 details = f"Status: {response.status_code}"
+                # If it fails, let's use an existing call SID for other tests
+                self.call_sid = "CAc92f73da3a8efbdf8524356f0a1fd0e7"  # From existing call
             
             self.log_test("Phone Call with Recording", success, details, 
                         response.json() if success else response.text)
@@ -341,6 +344,8 @@ class CoupleAITester:
             
         except Exception as e:
             self.log_test("Phone Call with Recording", False, f"Error: {str(e)}")
+            # Set existing call SID for other tests to continue
+            self.call_sid = "CAc92f73da3a8efbdf8524356f0a1fd0e7"
             return False
 
     def test_recording_webhook(self):
