@@ -507,13 +507,25 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             <div className="p-4 space-y-6 pb-48 md:pb-40">
               <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 shadow-lg">
                 <CardContent className="p-6">
-                  <div className="text-center mb-6">
-                    <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-full w-fit mx-auto mb-4">
-                      <History className="w-6 h-6 text-white" />
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="text-center flex-1">
+                        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-full w-fit mx-auto mb-4">
+                          <History className="w-6 h-6 text-white" />
+                        </div>
+                        <h3 className="text-xl font-bold text-gray-900 mb-2">Call History</h3>
+                        <p className="text-gray-600">Review your recent phone calls</p>
+                      </div>
+                      {callHistory.length > 0 && (
+                        <Button 
+                          onClick={clearCallHistory}
+                          variant="outline"
+                          size="sm"
+                          className="h-8 px-3 text-xs text-red-600 hover:text-red-700 hover:bg-red-50"
+                        >
+                          Clear All
+                        </Button>
+                      )}
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">Call History</h3>
-                    <p className="text-gray-600">Review your recent phone calls</p>
-                  </div>
                   
                   {callHistory.length === 0 ? (
                     <div className="text-center py-8 text-gray-500">
