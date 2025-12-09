@@ -363,23 +363,20 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* Number Pad */}
-              <Card className="bg-white shadow-lg">
-                <CardContent className="p-6">
-                  <div className="grid grid-cols-3 gap-4">
-                    {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((digit) => (
-                      <Button
-                        key={digit}
-                        onClick={() => addDigit(digit)}
-                        variant="outline"
-                        className="h-14 text-xl font-semibold hover:bg-green-50 hover:border-green-300 transition-colors"
-                      >
-                        {digit}
-                      </Button>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              {/* Stylish Number Pad */}
+              <div className="stylish-card rounded-2xl p-3">
+                <div className="grid grid-cols-3 gap-2">
+                  {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((digit) => (
+                    <Button
+                      key={digit}
+                      onClick={() => addDigit(digit)}
+                      className="h-12 text-lg font-semibold number-pad-button border-0 text-gray-800"
+                    >
+                      {digit}
+                    </Button>
+                  ))}
+                </div>
+              </div>
 
               {/* Voice & Message Settings */}
               <Card className="bg-white shadow-lg">
