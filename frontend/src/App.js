@@ -505,7 +505,10 @@ const Dashboard = ({ currentUser, onSessionSelect }) => {
 
           <Card 
             className="cursor-pointer hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-green-50/95 to-emerald-50/95 backdrop-blur-sm"
-            onClick={() => setShowPhoneDialog(true)}
+            onClick={() => {
+              console.log('Phone Assistant clicked'); // Debug log
+              setShowPhoneDialog(true);
+            }}
             data-testid="phone-assistant"
           >
             <CardContent className="p-8 text-center">
