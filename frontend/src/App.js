@@ -67,21 +67,21 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const dialogRef = useRef(null);
 
-  // Position dialog at bottom right when first opened
+  // Position dialog firmly in bottom right corner
   useEffect(() => {
     if (isOpen && position.x === -1 && position.y === -1) {
       // Use smaller dimensions for mobile, larger for desktop
       const isMobile = window.innerWidth < 768;
-      const dialogWidth = isMobile ? 270 : 380;
-      const dialogHeight = isMobile ? 500 : 520;
+      const dialogWidth = isMobile ? 250 : 350;
+      const dialogHeight = isMobile ? 450 : 500;
       
-      // Position at bottom right with margin
-      const rightX = window.innerWidth - dialogWidth - 20;
-      const bottomY = window.innerHeight - dialogHeight - 20;
+      // Force bottom right corner positioning
+      const rightX = window.innerWidth - dialogWidth - 10;  // 10px from right edge
+      const bottomY = window.innerHeight - dialogHeight - 10;  // 10px from bottom
       
       setPosition({
-        x: Math.max(10, rightX),
-        y: Math.max(10, bottomY)
+        x: Math.max(window.innerWidth - dialogWidth - 15, rightX),
+        y: Math.max(window.innerHeight - dialogHeight - 15, bottomY)
       });
     }
   }, [isOpen, position]);
