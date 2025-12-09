@@ -49,6 +49,7 @@ const API = `${BACKEND_URL}/api`;
 
 // Phone Assistant Dialog Component
 const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
+  console.log('PhoneAssistantDialog render:', { isOpen, currentUser }); // Debug log
   const [activeTab, setActiveTab] = useState('call');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [message, setMessage] = useState('');
