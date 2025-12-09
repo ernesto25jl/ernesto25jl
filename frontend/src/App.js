@@ -143,7 +143,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+      <DialogContent className="w-[95vw] max-w-4xl h-[90vh] max-h-[90vh] overflow-y-auto sm:w-[90vw] md:w-[80vw] lg:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <PhoneCall className="w-6 h-6 text-green-600" />
