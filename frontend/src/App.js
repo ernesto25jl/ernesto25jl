@@ -260,22 +260,26 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           cursor: isDragging ? 'grabbing' : 'grab'
         }}
       >
-        {/* Modern Phone Header */}
-        <div className="flex items-center justify-between p-4 bg-white rounded-t-lg shadow-sm">
-          <div className="flex items-center gap-3">
+        {/* Modern Phone Header - Draggable */}
+        <div 
+          className="flex items-center justify-between p-4 bg-white rounded-t-lg shadow-sm cursor-move select-none"
+          onMouseDown={handleMouseDown}
+          onTouchStart={handleTouchStart}
+        >
+          <div className="flex items-center gap-3 pointer-events-none">
             <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-2 rounded-full">
               <PhoneCall className="w-5 h-5 text-white" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-gray-900">AI Phone Assistant</h2>
-              <p className="text-sm text-gray-500">Smart calling with your voice</p>
+              <p className="text-sm text-gray-500">📱 Drag me anywhere</p>
             </div>
           </div>
           <Button 
             onClick={onClose}
             variant="ghost"
             size="sm"
-            className="h-10 w-10 p-0 rounded-full hover:bg-gray-100"
+            className="h-10 w-10 p-0 rounded-full hover:bg-gray-100 pointer-events-auto"
           >
             <Plus className="w-5 h-5 rotate-45 text-gray-600" />
           </Button>
