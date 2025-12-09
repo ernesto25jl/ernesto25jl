@@ -185,21 +185,36 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           </Button>
         </div>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mt-4">
-          <TabsList className="grid w-full grid-cols-3 h-12 mb-6">
-            <TabsTrigger value="call" className="flex items-center justify-center gap-1 text-sm px-2">
-              <PhoneOutgoing className="w-4 h-4" />
-              <span>Call</span>
-            </TabsTrigger>
-            <TabsTrigger value="assistant" className="flex items-center justify-center gap-1 text-sm px-2">
-              <Settings className="w-4 h-4" />
-              <span>Config</span>
-            </TabsTrigger>
-            <TabsTrigger value="history" className="flex items-center justify-center gap-1 text-sm px-2">
-              <History className="w-4 h-4" />
-              <span>History</span>
-            </TabsTrigger>
-          </TabsList>
+        {/* Navigation Pills */}
+        <div className="flex gap-2 p-4 bg-white">
+          <Button
+            onClick={() => setActiveView('dialer')}
+            variant={activeView === 'dialer' ? 'default' : 'outline'}
+            size="sm"
+            className={`flex-1 h-10 ${activeView === 'dialer' ? 'bg-green-500 hover:bg-green-600' : ''}`}
+          >
+            <PhoneCall className="w-4 h-4 mr-2" />
+            Dialer
+          </Button>
+          <Button
+            onClick={() => setActiveView('voice')}
+            variant={activeView === 'voice' ? 'default' : 'outline'}
+            size="sm"
+            className={`flex-1 h-10 ${activeView === 'voice' ? 'bg-purple-500 hover:bg-purple-600' : ''}`}
+          >
+            <User className="w-4 h-4 mr-2" />
+            Voice
+          </Button>
+          <Button
+            onClick={() => setActiveView('history')}
+            variant={activeView === 'history' ? 'default' : 'outline'}
+            size="sm"
+            className={`flex-1 h-10 ${activeView === 'history' ? 'bg-blue-500 hover:bg-blue-600' : ''}`}
+          >
+            <History className="w-4 h-4 mr-2" />
+            History
+          </Button>
+        </div>
 
           <TabsContent value="call" className="space-y-4 md:space-y-6">
             <div>
