@@ -72,16 +72,20 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     if (isOpen && position.x === -1 && position.y === -1) {
       // Use smaller dimensions for mobile, larger for desktop
       const isMobile = window.innerWidth < 768;
-      const dialogWidth = isMobile ? 280 : 380;
+      const dialogWidth = isMobile ? 270 : 380;
       const dialogHeight = isMobile ? 500 : 520;
       
-      // Ensure dialog stays within viewport with proper margins
-      const centerX = Math.max(20, (window.innerWidth - dialogWidth) / 2);
-      const centerY = Math.max(20, (window.innerHeight - dialogHeight) / 2);
+      // Center properly within viewport
+      const centerX = (window.innerWidth - dialogWidth) / 2;
+      const centerY = Math.max(50, (window.innerHeight - dialogHeight) / 2);
+      
+      // Ensure dialog is fully within viewport
+      const finalX = Math.max(10, Math.min(centerX, window.innerWidth - dialogWidth - 10));
+      const finalY = Math.max(10, Math.min(centerY, window.innerHeight - dialogHeight - 10));
       
       setPosition({
-        x: Math.min(centerX, window.innerWidth - dialogWidth - 20),
-        y: Math.min(centerY, window.innerHeight - dialogHeight - 20)
+        x: finalX,
+        y: finalY
       });
     }
   }, [isOpen, position]);
