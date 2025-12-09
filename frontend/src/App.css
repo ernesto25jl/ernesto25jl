@@ -281,22 +281,40 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Force mobile-friendly inputs */
-input, select, textarea, button {
+.mobile-dialog-content input, 
+.mobile-dialog-content select, 
+.mobile-dialog-content textarea, 
+.mobile-dialog-content button {
   font-size: 16px !important;
-  min-height: 44px !important;
+  min-height: 48px !important;
   -webkit-appearance: none !important;
   -webkit-border-radius: 8px !important;
   border-radius: 8px !important;
+  touch-action: manipulation !important;
 }
 
 /* Prevent zoom on input focus for mobile Safari */
 @media screen and (-webkit-min-device-pixel-ratio: 0) {
-  input[type="tel"], 
-  input[type="text"], 
-  textarea, 
-  select {
+  .mobile-dialog-content input[type="tel"], 
+  .mobile-dialog-content input[type="text"], 
+  .mobile-dialog-content textarea, 
+  .mobile-dialog-content select {
     font-size: 16px !important;
     -webkit-text-size-adjust: 100% !important;
+    transform: translateZ(0) !important;
+  }
+}
+
+/* Better mobile scrolling */
+.mobile-dialog-content {
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+}
+
+/* Mobile keyboard handling */
+@media screen and (max-height: 500px) {
+  [data-radix-dialog-content] {
+    padding-bottom: 100px !important;
   }
 }
 
