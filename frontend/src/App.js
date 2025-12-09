@@ -561,71 +561,124 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           )}
 
           {activeView === 'voice' && (
-            <div className="p-4 space-y-6 pb-48 md:pb-40">
-              <Card className="bg-gradient-to-br from-purple-50 to-indigo-50 shadow-lg">
-                <CardContent className="p-6">
-                  <div className="text-center mb-6">
-                    <div className="bg-gradient-to-r from-purple-500 to-indigo-600 p-3 rounded-full w-fit mx-auto mb-4">
-                      <User className="w-6 h-6 text-white" />
+            <div className="p-2 space-y-3 pb-20 overflow-y-auto max-h-[60vh]">
+              
+              {/* Voice Recording Section - Green Glass Style */}
+              <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
+                <div className="p-3">
+                  <div className="text-center mb-3">
+                    <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-2 rounded-full w-fit mx-auto mb-2">
+                      <Mic className="w-4 h-4 text-white" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">Voice Assistant Setup</h3>
-                    <p className="text-gray-600">Configure your AI to answer calls using your voice</p>
+                    <h3 className="text-sm font-bold text-pink-600 mb-1" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.3)'}}>Record Your Voice</h3>
+                    <p className="text-xs text-pink-500" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Create AI speaker for calls & conversations</p>
                   </div>
 
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Assistant Voice</label>
-                      <select 
-                        value={selectedVoice}
-                        onChange={(e) => setSelectedVoice(e.target.value)}
-                        className="w-full px-4 py-3 h-12 border rounded-lg text-base focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  <div className="space-y-2">
+                    <div className="flex justify-center">
+                      <Button
+                        onClick={isRecording ? stopRecording : startRecording}
+                        className={`h-12 px-4 font-semibold text-sm rounded-xl transition-all duration-200 ${
+                          isRecording 
+                            ? 'bg-red-500 hover:bg-red-600 text-white animate-pulse' 
+                            : 'bg-green-500 hover:bg-green-600 text-white'
+                        }`}
+                        disabled={isProcessingVoice}
                       >
-                        {availableVoices.map(voice => (
-                          <option key={voice.voice_id} value={voice.voice_id}>
-                            {voice.name} {voice.type === 'cloned' ? '(Your Voice)' : ''}
-                          </option>
-                        ))}
-                      </select>
+                        {isRecording ? (
+                          <>
+                            <MicOff className="w-4 h-4 mr-2" />
+                            Stop Recording
+                          </>
+                        ) : (
+                          <>
+                            <Mic className="w-4 h-4 mr-2" />
+                            Start Recording
+                          </>
+                        )}
+                      </Button>
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Auto-Response Greeting</label>
-                      <Textarea
-                        placeholder="Hello! I'm your AI assistant. I help with relationship counseling. How can I help you today?"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        rows={4}
-                        className="w-full text-base p-4 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
-                      />
-                    </div>
-
-                    {assistantConfig && (
-                      <div className="bg-white/80 rounded-lg p-4 border border-purple-200">
-                        <h4 className="font-semibold text-purple-800 mb-2 flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4" />
-                          Current Settings
-                        </h4>
-                        <div className="space-y-1 text-sm">
-                          <p className="text-purple-700">
-                            Voice: {availableVoices.find(v => v.voice_id === assistantConfig.voice_id)?.name || 'Default'}
-                          </p>
-                          <p className="text-purple-700">
-                            Status: {assistantConfig.is_active ? '🟢 Active' : '🔴 Inactive'}
-                          </p>
-                        </div>
+                    {recordingTime > 0 && (
+                      <div className="text-center">
+                        <span className="text-xs font-mono text-pink-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>
+                          Recording: {Math.floor(recordingTime / 60)}:{(recordingTime % 60).toString().padStart(2, '0')}
+                        </span>
                       </div>
                     )}
 
+                    {recordedAudio && (
+                      <div className="space-y-2">
+                        <div className="bg-white/70 rounded-lg p-2 border border-green-200/50">
+                          <audio 
+                            controls 
+                            src={recordedAudio} 
+                            className="w-full h-8"
+                            style={{fontSize: '12px'}}
+                          />
+                        </div>
+                        
+                        <div className="flex gap-1 justify-center">
+                          <Button
+                            onClick={saveVoiceRecording}
+                            disabled={isProcessingVoice}
+                            className="h-7 px-3 text-xs bg-green-500 hover:bg-green-600 text-white font-semibold"
+                          >
+                            {isProcessingVoice ? 'Processing...' : 'Save as AI Voice'}
+                          </Button>
+                          <Button
+                            onClick={discardRecording}
+                            variant="outline"
+                            className="h-7 px-3 text-xs text-red-600 hover:text-red-700 hover:bg-red-50 border-red-300/50"
+                          >
+                            Discard
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Voice & Message Settings - Compact Green Style */}
+              <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
+                <div className="p-2 space-y-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-pink-600 mb-1" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}>AI Voice</label>
+                    <select 
+                      value={selectedVoice}
+                      onChange={(e) => setSelectedVoice(e.target.value)}
+                      className="w-full px-2 py-1.5 h-8 text-xs border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/80"
+                    >
+                      {availableVoices.map(voice => (
+                        <option key={voice.voice_id} value={voice.voice_id}>
+                          {voice.name} {voice.type === 'cloned' ? '(Your Voice)' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-pink-600 mb-1" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.2)'}}>Message Script</label>
+                    <Textarea
+                      placeholder="Hi! I'm calling on behalf of our relationship counseling service..."
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      rows={2}
+                      className="w-full text-xs p-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none bg-white/80"
+                    />
+                  </div>
+                  
+                  <div className="flex justify-center pt-1">
                     <Button
                       onClick={configureAssistant}
-                      className="w-full h-12 text-base bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 shadow-lg"
+                      className="h-7 px-3 text-xs bg-green-500 hover:bg-green-600 text-white font-semibold"
                     >
-                      <Settings className="w-4 h-4 mr-2" />
-                      Save Configuration
+                      Save AI Settings
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           )}
 
