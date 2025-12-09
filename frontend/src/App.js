@@ -1161,7 +1161,6 @@ const SessionDetail = ({ session, onBack }) => {
                         <Brain className="w-4 h-4 mr-2" />
                         Run AI Analysis
                       </Button>
-                    </TabsContent>
                 </div>
               </CardContent>
             </Card>
