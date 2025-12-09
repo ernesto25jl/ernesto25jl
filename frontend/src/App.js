@@ -208,7 +208,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     rows={4}
-                    className="w-full"
+                    className="w-full min-h-[96px] text-base md:text-sm p-4"
                   />
                 </div>
 
