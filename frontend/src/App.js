@@ -277,18 +277,18 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           cursor: isDragging ? 'grabbing' : 'grab'
         }}
       >
-        {/* Stylish Glass Header - Draggable */}
+        {/* Stylish Glass Header - Compact */}
         <div 
-          className="glass-header flex items-center justify-between p-3 rounded-t-3xl cursor-move select-none"
+          className="glass-header flex items-center justify-between p-2 rounded-t-3xl cursor-move select-none"
           onMouseDown={handleMouseDown}
           onTouchStart={handleTouchStart}
         >
           <div className="flex items-center gap-2 pointer-events-none">
-            <div className="bg-gradient-to-br from-green-400 to-emerald-500 p-2 rounded-full shadow-lg floating">
-              <PhoneCall className="w-4 h-4 text-white" />
+            <div className="bg-gradient-to-br from-green-400 to-emerald-500 p-1.5 rounded-full shadow-lg floating">
+              <PhoneCall className="w-3 h-3 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-gray-900">AI Phone</h2>
+              <h2 className="text-sm font-bold text-gray-900">AI Phone</h2>
               <p className="text-xs text-gray-500">📱 Drag to move</p>
             </div>
           </div>
@@ -296,9 +296,9 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             onClick={onClose}
             variant="ghost"
             size="sm"
-            className="h-8 w-8 p-0 rounded-full hover:bg-white/50 pointer-events-auto transition-all duration-200"
+            className="h-6 w-6 p-0 rounded-full hover:bg-white/50 pointer-events-auto transition-all duration-200"
           >
-            <Plus className="w-4 h-4 rotate-45 text-gray-600" />
+            <Plus className="w-3 h-3 rotate-45 text-gray-600" />
           </Button>
         </div>
 
