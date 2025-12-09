@@ -807,6 +807,34 @@ async def handle_incoming_call(request: Request):
         error_response.say("Sorry, there was an error. Please try again later.")
         return Response(content=str(error_response), media_type="application/xml")
 
+@api_router.delete("/sessions/clear")
+async def clear_all_sessions():
+    """Clear all counseling sessions and related data"""
+    try:
+        # Delete all counseling sessions
+        sessions_result = await db.counseling_sessions.delete_many({})
+        
+        # Delete all chat messages
+        messages_result = await db.chat_messages.delete_many({})
+        
+        # Delete all voice conversations
+        voice_result = await db.voice_conversations.delete_many({})
+        
+        logger.info(f"Cleared {sessions_result.deleted_count} sessions, {messages_result.deleted_count} messages, {voice_result.deleted_count} voice conversations")
+        
+        return {
+            "message": "All sessions cleared successfully",
+            "deleted": {
+                "sessions": sessions_result.deleted_count,
+                "messages": messages_result.deleted_count,
+                "voice_conversations": voice_result.deleted_count
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"Error clearing sessions: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error clearing sessions: {str(e)}")
+
 @api_router.delete("/phone/calls/clear")
 async def clear_call_history():
     """Clear all call history"""
