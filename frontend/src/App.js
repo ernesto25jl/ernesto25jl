@@ -215,7 +215,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 <Button
                   onClick={makePhoneCall}
                   disabled={isLoading || !phoneNumber.trim() || !message.trim()}
-                  className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
+                  className="w-full h-12 text-base bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
                 >
                   {isLoading ? (
                     <>
