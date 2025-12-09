@@ -1162,7 +1162,6 @@ const SessionDetail = ({ session, onBack }) => {
                         Run AI Analysis
                       </Button>
                     </TabsContent>
-                  </Tabs>
                 </div>
               </CardContent>
             </Card>
