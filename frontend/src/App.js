@@ -698,75 +698,114 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           {activeView === 'voice' && (
             <div className="p-2 space-y-3 pb-20 overflow-y-auto max-h-[60vh]">
               
-              {/* Voice Recording Section - Green Glass Style */}
-              <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
-                <div className="p-3">
-                  <div className="text-center mb-3">
-                    <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-2 rounded-full w-fit mx-auto mb-2">
-                      <Mic className="w-4 h-4 text-white" />
+              {/* FUTURISTIC VOICE RECORDING - PINK NEON THEME */}
+              <div className="relative bg-gradient-to-br from-pink-900/20 via-fuchsia-800/30 to-purple-900/20 rounded-2xl border-2 border-pink-400/30 shadow-2xl backdrop-blur-md overflow-hidden">
+                {/* Animated Background Pattern */}
+                <div className="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-transparent to-fuchsia-500/5 animate-pulse"></div>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(236,72,153,0.1),transparent_70%)]"></div>
+                
+                <div className="relative p-4">
+                  <div className="text-center mb-4">
+                    {/* Futuristic Icon with Glow */}
+                    <div className="relative mx-auto mb-3 w-14 h-14">
+                      <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-fuchsia-500 rounded-full animate-pulse blur-lg opacity-60"></div>
+                      <div className="relative bg-gradient-to-r from-pink-600 to-fuchsia-600 rounded-full p-3 shadow-lg border border-pink-300/50">
+                        <Mic className="w-8 h-8 text-white drop-shadow-lg" />
+                      </div>
                     </div>
-                    <h3 className="text-sm font-bold text-pink-600 mb-1" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.3)'}}>Record Your Voice</h3>
-                    <p className="text-xs text-pink-500" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Create AI speaker for calls & conversations</p>
+                    
+                    <h3 className="text-lg font-bold bg-gradient-to-r from-pink-400 to-fuchsia-300 bg-clip-text text-transparent mb-2" 
+                        style={{textShadow: '0 0 20px rgba(236,72,153,0.5)', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'}}>
+                      Neural Voice Capture
+                    </h3>
+                    <p className="text-sm text-pink-200" style={{textShadow: '0 1px 2px rgba(0,0,0,0.5)'}}>
+                      Create quantum AI speaker consciousness
+                    </p>
                   </div>
 
-                  <div className="space-y-2">
+                  {/* Futuristic Recording Controls */}
+                  <div className="space-y-4">
+                    {/* Main Record Button with Holographic Effect */}
                     <div className="flex justify-center">
-                      <Button
-                        onClick={isRecording ? stopRecording : startRecording}
-                        className={`h-12 px-4 font-semibold text-sm rounded-xl transition-all duration-200 ${
-                          isRecording 
-                            ? 'bg-red-500 hover:bg-red-600 text-white animate-pulse' 
-                            : 'bg-green-500 hover:bg-green-600 text-white'
-                        }`}
-                        disabled={isProcessingVoice}
-                      >
-                        {isRecording ? (
-                          <>
-                            <MicOff className="w-4 h-4 mr-2" />
-                            Stop Recording
-                          </>
-                        ) : (
-                          <>
-                            <Mic className="w-4 h-4 mr-2" />
-                            Start Recording
-                          </>
-                        )}
-                      </Button>
+                      <div className="relative">
+                        <div className={`absolute inset-0 rounded-2xl ${isRecording ? 'bg-red-500/50 animate-ping' : 'bg-pink-500/30'} blur-xl`}></div>
+                        <Button
+                          onClick={isRecording ? stopRecording : startRecording}
+                          className={`relative h-16 px-8 font-bold text-lg rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl border-2 ${
+                            isRecording 
+                              ? 'bg-gradient-to-r from-red-600 to-pink-600 border-red-400/50 text-white animate-pulse' 
+                              : 'bg-gradient-to-r from-pink-600 to-fuchsia-600 border-pink-400/50 text-white hover:from-pink-500 hover:to-fuchsia-500'
+                          }`}
+                          disabled={isProcessingVoice}
+                          style={{
+                            boxShadow: isRecording 
+                              ? '0 0 30px rgba(239,68,68,0.6), inset 0 1px 0 rgba(255,255,255,0.2)'
+                              : '0 0 30px rgba(236,72,153,0.6), inset 0 1px 0 rgba(255,255,255,0.2)'
+                          }}
+                        >
+                          <div className="flex items-center gap-3">
+                            {isRecording ? (
+                              <>
+                                <div className="w-6 h-6 bg-red-500 rounded-full animate-pulse"></div>
+                                <span>STOP REC</span>
+                              </>
+                            ) : (
+                              <>
+                                <Mic className="w-6 h-6" />
+                                <span>START REC</span>
+                              </>
+                            )}
+                          </div>
+                        </Button>
+                      </div>
                     </div>
 
+                    {/* Recording Timer with Neon Effect */}
                     {recordingTime > 0 && (
                       <div className="text-center">
-                        <span className="text-xs font-mono text-pink-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>
-                          Recording: {Math.floor(recordingTime / 60)}:{(recordingTime % 60).toString().padStart(2, '0')}
-                        </span>
+                        <div className="inline-block bg-black/50 backdrop-blur-sm rounded-xl px-4 py-2 border border-pink-400/30">
+                          <span className="text-2xl font-mono bg-gradient-to-r from-pink-400 to-fuchsia-300 bg-clip-text text-transparent font-bold"
+                                style={{filter: 'drop-shadow(0 0 10px rgba(236,72,153,0.8))'}}>
+                            {Math.floor(recordingTime / 60)}:{(recordingTime % 60).toString().padStart(2, '0')}
+                          </span>
+                        </div>
                       </div>
                     )}
 
+                    {/* Audio Playback with Futuristic Controls */}
                     {recordedAudio && (
-                      <div className="space-y-2">
-                        <div className="bg-white/70 rounded-lg p-2 border border-green-200/50">
+                      <div className="space-y-3">
+                        <div className="bg-black/40 backdrop-blur-sm rounded-xl p-3 border border-pink-400/30">
                           <audio 
                             controls 
                             src={recordedAudio} 
-                            className="w-full h-8"
-                            style={{fontSize: '12px'}}
+                            className="w-full h-10 opacity-80 filter brightness-110"
                           />
                         </div>
                         
-                        <div className="flex gap-1 justify-center">
+                        <div className="flex gap-2 justify-center">
                           <Button
                             onClick={saveVoiceRecording}
                             disabled={isProcessingVoice}
-                            className="h-7 px-3 text-xs bg-green-500 hover:bg-green-600 text-white font-semibold"
+                            className="h-10 px-6 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-semibold rounded-xl shadow-lg border border-emerald-400/50"
+                            style={{boxShadow: '0 0 20px rgba(16,185,129,0.4)'}}
                           >
-                            {isProcessingVoice ? 'Processing...' : 'Save as AI Voice'}
+                            {isProcessingVoice ? (
+                              <>
+                                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                                Processing...
+                              </>
+                            ) : (
+                              <>
+                                ✨ Save AI Voice
+                              </>
+                            )}
                           </Button>
                           <Button
                             onClick={discardRecording}
-                            variant="outline"
-                            className="h-7 px-3 text-xs text-red-600 hover:text-red-700 hover:bg-red-50 border-red-300/50"
+                            className="h-10 px-4 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl shadow-lg border border-gray-600/50"
                           >
-                            Discard
+                            🗑️ Discard
                           </Button>
                         </div>
                       </div>
@@ -775,87 +814,140 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
                 </div>
               </div>
 
-              {/* AI Voice Settings - 3 Different Options */}
-              <div className="space-y-2">
-                <h4 className="text-sm font-bold text-pink-600 text-center mb-2" style={{textShadow: '1px 1px 2px rgba(0,0,0,0.3)'}}>
-                  Choose AI Voice Settings Style:
-                </h4>
+              {/* FUTURISTIC AI VOICE OPTIONS - PINK CYBERPUNK THEME */}
+              <div className="space-y-3">
+                <div className="text-center mb-3">
+                  <h4 className="text-lg font-bold bg-gradient-to-r from-pink-400 via-fuchsia-300 to-violet-400 bg-clip-text text-transparent" 
+                      style={{filter: 'drop-shadow(0 2px 8px rgba(236,72,153,0.6))'}}>
+                    🚀 Neural Interface Modes
+                  </h4>
+                  <p className="text-xs text-pink-200/80">Choose your AI consciousness level</p>
+                </div>
                 
-                {/* Option 1: Minimal Dropdown Only */}
-                <div className="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 rounded-lg border border-white/30 shadow-sm backdrop-blur-sm">
-                  <div className="p-2">
+                {/* Option 1: QUANTUM MINIMAL */}
+                <div className={`relative group cursor-pointer transition-all duration-300 transform hover:scale-105 ${aiVoiceOption === 1 ? 'ring-2 ring-pink-400 shadow-2xl' : ''}`}
+                     onClick={() => setAIVoiceOption(1)}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-xl blur-sm group-hover:blur-none transition-all duration-300"></div>
+                  <div className="relative bg-gradient-to-br from-blue-900/40 via-indigo-800/40 to-cyan-900/40 rounded-xl border border-cyan-400/30 p-3 backdrop-blur-md">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-blue-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Option 1: Minimal</span>
-                      <Button 
-                        onClick={() => setAIVoiceOption(1)}
-                        size="sm"
-                        className="h-6 px-2 text-xs bg-blue-500 hover:bg-blue-600 text-white"
-                      >
-                        Select
-                      </Button>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-cyan-400 rounded-full animate-pulse shadow-lg" style={{boxShadow: '0 0 10px rgba(34,211,238,0.8)'}}></div>
+                        <span className="text-sm font-bold bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+                          QUANTUM • MINIMAL
+                        </span>
+                      </div>
+                      <div className={`w-6 h-6 rounded-full border-2 ${aiVoiceOption === 1 ? 'bg-pink-500 border-pink-400' : 'border-cyan-400/50'} flex items-center justify-center`}>
+                        {aiVoiceOption === 1 && <div className="w-2 h-2 bg-white rounded-full"></div>}
+                      </div>
                     </div>
                     <select 
-                      className="w-full px-2 py-1 h-6 text-xs border rounded bg-white/80 text-blue-700"
-                      disabled
+                      value={selectedVoice}
+                      onChange={(e) => setSelectedVoice(e.target.value)}
+                      className="w-full px-3 py-2 h-8 text-xs bg-black/50 text-cyan-200 border border-cyan-400/30 rounded-lg backdrop-blur-sm"
+                      disabled={aiVoiceOption !== 1}
                     >
-                      <option>Dr. Sarah (Warm Female)</option>
+                      {availableVoices.map(voice => (
+                        <option key={voice.voice_id} value={voice.voice_id} className="bg-gray-900 text-cyan-200">
+                          {voice.name} {voice.type === 'cloned' ? '(Neural Clone)' : ''}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
-                {/* Option 2: Dropdown + Message Script */}
-                <div className="bg-gradient-to-r from-purple-50/80 to-violet-50/80 rounded-lg border border-white/30 shadow-sm backdrop-blur-sm">
-                  <div className="p-2">
+                {/* Option 2: NEURAL STANDARD */}
+                <div className={`relative group cursor-pointer transition-all duration-300 transform hover:scale-105 ${aiVoiceOption === 2 ? 'ring-2 ring-pink-400 shadow-2xl' : ''}`}
+                     onClick={() => setAIVoiceOption(2)}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-violet-500/20 rounded-xl blur-sm group-hover:blur-none transition-all duration-300"></div>
+                  <div className="relative bg-gradient-to-br from-purple-900/40 via-fuchsia-800/40 to-violet-900/40 rounded-xl border border-violet-400/30 p-3 backdrop-blur-md">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-purple-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Option 2: Standard</span>
-                      <Button 
-                        onClick={() => setAIVoiceOption(2)}
-                        size="sm"
-                        className="h-6 px-2 text-xs bg-purple-500 hover:bg-purple-600 text-white"
-                      >
-                        Select
-                      </Button>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-violet-400 rounded-full animate-pulse shadow-lg" style={{boxShadow: '0 0 10px rgba(139,92,246,0.8)'}}></div>
+                        <span className="text-sm font-bold bg-gradient-to-r from-violet-300 to-purple-300 bg-clip-text text-transparent">
+                          NEURAL • STANDARD
+                        </span>
+                      </div>
+                      <div className={`w-6 h-6 rounded-full border-2 ${aiVoiceOption === 2 ? 'bg-pink-500 border-pink-400' : 'border-violet-400/50'} flex items-center justify-center`}>
+                        {aiVoiceOption === 2 && <div className="w-2 h-2 bg-white rounded-full"></div>}
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <select className="w-full px-2 py-1 h-6 text-xs border rounded bg-white/80 text-purple-700" disabled>
-                        <option>Dr. Sarah (Warm Female)</option>
+                    <div className="space-y-2">
+                      <select 
+                        value={selectedVoice}
+                        onChange={(e) => setSelectedVoice(e.target.value)}
+                        className="w-full px-3 py-2 h-8 text-xs bg-black/50 text-violet-200 border border-violet-400/30 rounded-lg backdrop-blur-sm"
+                        disabled={aiVoiceOption !== 2}
+                      >
+                        {availableVoices.map(voice => (
+                          <option key={voice.voice_id} value={voice.voice_id} className="bg-gray-900 text-violet-200">
+                            {voice.name} {voice.type === 'cloned' ? '(Neural Clone)' : ''}
+                          </option>
+                        ))}
                       </select>
                       <textarea 
-                        className="w-full px-2 py-1 text-xs border rounded resize-none bg-white/80 text-purple-700" 
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        className="w-full px-3 py-2 text-xs bg-black/50 text-violet-200 border border-violet-400/30 rounded-lg resize-none backdrop-blur-sm"
                         rows={2} 
-                        placeholder="Custom message..."
-                        disabled
+                        placeholder="Neural message protocol..."
+                        disabled={aiVoiceOption !== 2}
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Option 3: Full Settings Panel */}
-                <div className="bg-gradient-to-r from-orange-50/80 to-amber-50/80 rounded-lg border border-white/30 shadow-sm backdrop-blur-sm">
-                  <div className="p-2">
+                {/* Option 3: CYBERPUNK FULL */}
+                <div className={`relative group cursor-pointer transition-all duration-300 transform hover:scale-105 ${aiVoiceOption === 3 ? 'ring-2 ring-pink-400 shadow-2xl' : ''}`}
+                     onClick={() => setAIVoiceOption(3)}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-pink-600/20 to-fuchsia-500/20 rounded-xl blur-sm group-hover:blur-none transition-all duration-300"></div>
+                  <div className="relative bg-gradient-to-br from-pink-900/40 via-fuchsia-800/40 to-rose-900/40 rounded-xl border border-pink-400/30 p-3 backdrop-blur-md">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-orange-600" style={{textShadow: '1px 1px 1px rgba(0,0,0,0.2)'}}>Option 3: Full Settings</span>
-                      <Button 
-                        onClick={() => setAIVoiceOption(3)}
-                        size="sm"
-                        className="h-6 px-2 text-xs bg-orange-500 hover:bg-orange-600 text-white"
-                      >
-                        Select
-                      </Button>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-pink-400 rounded-full animate-pulse shadow-lg" style={{boxShadow: '0 0 10px rgba(236,72,153,0.8)'}}></div>
+                        <span className="text-sm font-bold bg-gradient-to-r from-pink-300 to-fuchsia-300 bg-clip-text text-transparent">
+                          CYBERPUNK • FULL
+                        </span>
+                      </div>
+                      <div className={`w-6 h-6 rounded-full border-2 ${aiVoiceOption === 3 ? 'bg-pink-500 border-pink-400' : 'border-pink-400/50'} flex items-center justify-center`}>
+                        {aiVoiceOption === 3 && <div className="w-2 h-2 bg-white rounded-full"></div>}
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <select className="w-full px-2 py-1 h-6 text-xs border rounded bg-white/80 text-orange-700" disabled>
-                        <option>Dr. Sarah (Warm Female)</option>
+                    <div className="space-y-2">
+                      <select 
+                        value={selectedVoice}
+                        onChange={(e) => setSelectedVoice(e.target.value)}
+                        className="w-full px-3 py-2 h-8 text-xs bg-black/50 text-pink-200 border border-pink-400/30 rounded-lg backdrop-blur-sm"
+                        disabled={aiVoiceOption !== 3}
+                      >
+                        {availableVoices.map(voice => (
+                          <option key={voice.voice_id} value={voice.voice_id} className="bg-gray-900 text-pink-200">
+                            {voice.name} {voice.type === 'cloned' ? '(Neural Clone)' : ''}
+                          </option>
+                        ))}
                       </select>
                       <textarea 
-                        className="w-full px-2 py-1 text-xs border rounded resize-none bg-white/80 text-orange-700" 
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        className="w-full px-3 py-2 text-xs bg-black/50 text-pink-200 border border-pink-400/30 rounded-lg resize-none backdrop-blur-sm"
                         rows={2} 
-                        placeholder="Custom message..."
-                        disabled
+                        placeholder="Cyberpunk consciousness matrix..."
+                        disabled={aiVoiceOption !== 3}
                       />
-                      <div className="flex gap-1">
-                        <Button size="sm" className="h-6 px-2 text-xs bg-orange-500 text-white" disabled>Save Settings</Button>
-                        <Button size="sm" variant="outline" className="h-6 px-2 text-xs text-orange-600 border-orange-300" disabled>Test Voice</Button>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={configureAssistant}
+                          className="h-8 px-4 text-xs bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-500 hover:to-fuchsia-500 text-white font-semibold rounded-lg shadow-lg border border-pink-400/50"
+                          disabled={aiVoiceOption !== 3}
+                          style={{boxShadow: '0 0 15px rgba(236,72,153,0.4)'}}
+                        >
+                          ⚡ Deploy Neural
+                        </Button>
+                        <Button
+                          className="h-8 px-4 text-xs bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-lg shadow-lg border border-gray-600/50"
+                          disabled={aiVoiceOption !== 3}
+                        >
+                          🧪 Test Matrix
+                        </Button>
                       </div>
                     </div>
                   </div>
