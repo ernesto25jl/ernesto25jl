@@ -505,20 +505,16 @@ async def get_available_voices():
 
 @api_router.post("/voices/clone", response_model=VoiceCloneResponse)
 async def clone_voice(
-    files: List[UploadFile] = File(...),
+    audio_file: UploadFile = File(...),
     voice_name: str = Form(...),
     description: str = Form(""),
     user_id: str = Form(...)
 ):
-    """Clone a voice using uploaded audio samples"""
+    """Clone a voice using uploaded audio sample"""
     try:
-        if len(files) == 0:
-            raise HTTPException(status_code=400, detail="At least one audio file is required")
-        
-        # Validate audio files
-        for file in files:
-            if not file.content_type or not file.content_type.startswith('audio/'):
-                raise HTTPException(status_code=400, detail=f"File {file.filename} is not a valid audio file")
+        # Validate audio file
+        if not audio_file.content_type or not audio_file.content_type.startswith('audio/'):
+            raise HTTPException(status_code=400, detail=f"File {audio_file.filename} is not a valid audio file")
         
         # For demo purposes, simulate voice cloning since API permissions are limited
         if not eleven_client or not ELEVEN_LABS_API_KEY:
@@ -535,7 +531,7 @@ async def clone_voice(
                 "description": description,
                 "created_at": datetime.now(timezone.utc).isoformat(),
                 "status": "simulated",  # Mark as simulated
-                "file_count": len(files)
+                "file_count": 1
             }
             
             await db.cloned_voices.insert_one(voice_data)
