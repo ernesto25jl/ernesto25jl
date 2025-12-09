@@ -101,3 +101,89 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the new call recording functionality that includes recording parameters in phone calls, recording webhook handling, recording retrieval endpoints, and database updates for recording information."
+
+backend:
+  - task: "Phone Call with Recording"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Added record=True parameter to Twilio call creation and recording_status_callback webhook URL"
+
+  - task: "Recording Webhook Handler"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Created /api/phone/recording-webhook endpoint to handle Twilio recording callbacks"
+
+  - task: "Recording Retrieval API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Created /api/phone/recording/{call_sid} endpoint to retrieve recording info for specific calls"
+
+  - task: "Call History with Recordings"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Updated /api/phone/calls/{user_id} to include recording information in call history"
+
+  - task: "Database Recording Schema"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Updated database schema to store recording_sid, recording_url, recording_duration, recording_status, recording_completed_at"
+
+frontend:
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Phone Call with Recording"
+    - "Recording Webhook Handler"
+    - "Recording Retrieval API"
+    - "Call History with Recordings"
+    - "Database Recording Schema"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Implemented call recording functionality with Twilio integration. Need testing of all recording-related endpoints and database updates."
