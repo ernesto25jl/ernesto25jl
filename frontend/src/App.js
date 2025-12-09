@@ -66,6 +66,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   const [recordingTime, setRecordingTime] = useState(0);
   const [recordedAudio, setRecordedAudio] = useState(null);
   const [isProcessingVoice, setIsProcessingVoice] = useState(false);
+  const [aiVoiceOption, setAIVoiceOption] = useState(1); // 1=Minimal, 2=Standard, 3=Full
   const recordingTimerRef = useRef(null);
   const mediaRecorderRef = useRef(null);
   const audioChunksRef = useRef([]);
