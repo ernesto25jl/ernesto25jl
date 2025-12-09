@@ -535,7 +535,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
               {/* Call Button - Prominent */}
               <div className="flex justify-center pt-2">
                 <Button
-                  onClick={makePhoneCall}
+                  onClick={makeCall}
                   disabled={!phoneNumber || isLoading}
                   className="h-12 px-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-sm rounded-xl shadow-lg"
                 >
