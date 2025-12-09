@@ -144,11 +144,19 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="mobile-dialog-content">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <PhoneCall className="w-6 h-6 text-green-600" />
-            Phone Assistant with Voice Cloning
+        <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b md:block md:border-b-0">
+          <DialogTitle className="flex items-center gap-2 text-lg md:text-xl">
+            <PhoneCall className="w-5 h-5 md:w-6 md:h-6 text-green-600" />
+            <span className="text-base md:text-lg">Phone Assistant</span>
           </DialogTitle>
+          <Button 
+            onClick={onClose}
+            variant="ghost"
+            size="sm"
+            className="md:hidden h-10 w-10 p-0 rounded-full"
+          >
+            <Plus className="w-5 h-5 rotate-45" />
+          </Button>
         </DialogHeader>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
