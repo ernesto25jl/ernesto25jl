@@ -114,6 +114,18 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     }
   }, [isOpen]);
 
+  // Cleanup recording timer on unmount
+  useEffect(() => {
+    return () => {
+      if (recordingTimerRef.current) {
+        clearInterval(recordingTimerRef.current);
+      }
+      if (recordedAudio) {
+        URL.revokeObjectURL(recordedAudio);
+      }
+    };
+  }, [recordedAudio]);
+
   const fetchVoices = async () => {
     try {
       const response = await axios.get(`${API}/voices`);
