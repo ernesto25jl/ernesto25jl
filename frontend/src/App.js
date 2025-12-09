@@ -72,11 +72,11 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
     if (isOpen && position.x === -1 && position.y === -1) {
       // Use smaller dimensions for mobile, larger for desktop
       const isMobile = window.innerWidth < 768;
-      const dialogWidth = isMobile ? 220 : 350;  // Even smaller for mobile
-      const dialogHeight = isMobile ? 380 : 500;  // Even more compact
+      const dialogWidth = isMobile ? 230 : 350;  // Updated to match CSS
+      const dialogHeight = isMobile ? 400 : 500;  // Updated to match CSS
       
       if (isMobile) {
-        // Mobile: EXTREME bottom right - almost touching edges (x2 closer)
+        // Mobile: EXTREME bottom right - almost touching edges 
         const rightX = window.innerWidth - dialogWidth - 1;  // Only 1px from right edge
         const bottomY = window.innerHeight - dialogHeight - 1;  // Only 1px from bottom
         
