@@ -469,7 +469,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
 
           {activeView === 'dialer' && (
             <div className="p-2 space-y-2 pb-6 overflow-y-auto max-h-[60vh]">
-              {/* Phone Number Display - Green Glass with Pink Text */}
+              {/* Phone Number Display - Clean, No Blocking Text */}
               <div className="bg-gradient-to-r from-green-50/80 to-emerald-50/80 rounded-lg border border-white/30 shadow-lg backdrop-blur-sm">
                 <div className="p-1.5">
                   <div className="text-center">
