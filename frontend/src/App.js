@@ -170,11 +170,11 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="call" className="space-y-6">
+          <TabsContent value="call" className="space-y-4 md:space-y-6">
             <div>
-              <h3 className="text-lg font-semibold mb-4">Make AI Phone Call</h3>
+              <h3 className="text-lg font-semibold mb-3 md:mb-4">Make AI Phone Call</h3>
               
-              <div className="space-y-4">
+              <div className="space-y-3 md:space-y-4">
                 <div>
                   <label className="block text-sm font-medium mb-2">Phone Number</label>
                   <Input
