@@ -297,34 +297,31 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
           </Button>
         </div>
 
-        {/* Navigation Pills */}
-        <div className="flex gap-2 p-4 bg-white">
+        {/* Stylish Navigation Pills */}
+        <div className="flex gap-1 p-3 bg-transparent">
           <Button
             onClick={() => setActiveView('dialer')}
-            variant={activeView === 'dialer' ? 'default' : 'outline'}
             size="sm"
-            className={`flex-1 h-10 ${activeView === 'dialer' ? 'bg-green-500 hover:bg-green-600' : ''}`}
+            className={`flex-1 h-8 text-xs nav-pill ${activeView === 'dialer' ? 'nav-pill active text-white' : 'text-gray-700'}`}
           >
-            <PhoneCall className="w-4 h-4 mr-2" />
-            Dialer
+            <PhoneCall className="w-3 h-3 mr-1" />
+            Dial
           </Button>
           <Button
             onClick={() => setActiveView('voice')}
-            variant={activeView === 'voice' ? 'default' : 'outline'}
             size="sm"
-            className={`flex-1 h-10 ${activeView === 'voice' ? 'bg-purple-500 hover:bg-purple-600' : ''}`}
+            className={`flex-1 h-8 text-xs nav-pill ${activeView === 'voice' ? 'nav-pill active text-white' : 'text-gray-700'}`}
           >
-            <User className="w-4 h-4 mr-2" />
+            <User className="w-3 h-3 mr-1" />
             Voice
           </Button>
           <Button
             onClick={() => setActiveView('history')}
-            variant={activeView === 'history' ? 'default' : 'outline'}
             size="sm"
-            className={`flex-1 h-10 ${activeView === 'history' ? 'bg-blue-500 hover:bg-blue-600' : ''}`}
+            className={`flex-1 h-8 text-xs nav-pill ${activeView === 'history' ? 'nav-pill active text-white' : 'text-gray-700'}`}
           >
-            <History className="w-4 h-4 mr-2" />
-            History
+            <History className="w-3 h-3 mr-1" />
+            Log
           </Button>
         </div>
 
