@@ -20,6 +20,7 @@ class CoupleAITester:
         self.test_results = []
         self.session_id = None
         self.user_id = "test_user_001"
+        self.call_sid = None
 
     def log_test(self, name: str, success: bool, details: str = "", response_data: Any = None):
         """Log test results"""
