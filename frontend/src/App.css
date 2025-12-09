@@ -283,14 +283,14 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Mobile override - smaller dialog for bottom right corner */
+/* Mobile override - ultra compact for extreme bottom right */
 @media (max-width: 767px) {
   [data-radix-dialog-content] {
-    width: 250px !important;
+    width: 240px !important;
     height: auto !important;
-    max-width: 250px !important;
-    max-height: 450px !important;
-    border-radius: 20px !important;
+    max-width: 240px !important;
+    max-height: 420px !important;
+    border-radius: 18px !important;
     overflow-y: auto !important;
   }
 }
