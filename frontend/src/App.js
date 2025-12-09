@@ -331,7 +331,7 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
         </div>
 
           {activeView === 'dialer' && (
-            <div className="p-2 space-y-2 pb-20 overflow-y-auto">
+            <div className="p-2 space-y-2 pb-4 overflow-y-auto max-h-[60vh]">
               {/* Phone Number Display - Compact */}
               <div className="stylish-card rounded-xl">
                 <div className="p-2">
