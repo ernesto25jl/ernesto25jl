@@ -807,6 +807,46 @@ async def handle_incoming_call(request: Request):
         error_response.say("Sorry, there was an error. Please try again later.")
         return Response(content=str(error_response), media_type="application/xml")
 
+@api_router.post("/phone/recording-webhook")
+async def handle_recording_webhook(request: Request):
+    """Handle Twilio recording status callbacks"""
+    try:
+        # Get form data from Twilio
+        form_data = await request.form()
+        
+        # Extract recording information
+        call_sid = form_data.get('CallSid')
+        recording_sid = form_data.get('RecordingSid')
+        recording_url = form_data.get('RecordingUrl')
+        recording_status = form_data.get('RecordingStatus')
+        recording_duration = form_data.get('RecordingDuration')
+        
+        logger.info(f"Recording webhook: Call {call_sid}, Recording {recording_sid}, Status: {recording_status}")
+        
+        if recording_status == 'completed' and recording_url:
+            # Update the phone call record with recording information
+            await db.phone_calls.update_one(
+                {"call_sid": call_sid},
+                {
+                    "$set": {
+                        "recording_sid": recording_sid,
+                        "recording_url": recording_url,
+                        "recording_duration": int(recording_duration) if recording_duration else None,
+                        "recording_status": "completed",
+                        "recording_completed_at": datetime.now(timezone.utc).isoformat()
+                    }
+                }
+            )
+            
+            logger.info(f"Updated call {call_sid} with recording URL: {recording_url}")
+        
+        # Return success response to Twilio
+        return Response(content="OK", status_code=200)
+        
+    except Exception as e:
+        logger.error(f"Error handling recording webhook: {str(e)}")
+        return Response(content="Error", status_code=500)
+
 @api_router.post("/phone/assistant/config")
 async def configure_voice_assistant(config: VoiceAssistantConfig):
     """Configure AI voice assistant for answering calls"""
