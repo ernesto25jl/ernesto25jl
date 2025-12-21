@@ -86,13 +86,14 @@ const PhoneAssistantDialog = ({ isOpen, onClose, currentUser }) => {
       const dialogHeight = isMobile ? 400 : 500;  
       
       if (isMobile) {
-        // Mobile: EXTREME bottom right - almost touching edges 
+        // Mobile: Move down 10% more + extreme bottom right positioning
+        const downOffset = window.innerHeight * 0.1; // 10% down
         const rightX = window.innerWidth - dialogWidth - 1;  // Only 1px from right edge
-        const bottomY = window.innerHeight - dialogHeight - 1;  // Only 1px from bottom
+        const bottomY = window.innerHeight - dialogHeight - 1 + downOffset;  // 10% lower
         
         setPosition({
           x: Math.max(window.innerWidth - dialogWidth - 2, rightX),
-          y: Math.max(window.innerHeight - dialogHeight - 2, bottomY)
+          y: Math.max(window.innerHeight - dialogHeight - 2 + downOffset, bottomY)
         });
       } else {
         // Desktop: Keep more conservative positioning
